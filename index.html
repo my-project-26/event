@@ -523,7 +523,7 @@
     if (e.kinder === true) badges.push('<span class="badge">kinderfreundlich</span>');
     if (e.land && e.land !== "DE") badges.push('<span class="badge">' + esc(LAENDER[e.land] || e.land) + '</span>');
 
-    var metaParts = [esc(e.ort)];
+    var metaParts = [esc(e.ort) + (e.veranstaltungsort ? ", " + esc(e.veranstaltungsort) : "")];
     if (e.km != null) metaParts.push(e.km + " km");
     var fz = fmtFahrzeit(e.fahrzeit_min);
     if (fz) metaParts.push(fz + " Fahrt");

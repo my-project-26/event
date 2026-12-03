@@ -1,0 +1,447 @@
+{
+  "name": "Event-Finder: Events sammeln",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a19d93d2-fa9c-492a-97dc-e034f2648030",
+      "name": "Manuell starten",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1,3,5"
+            }
+          ]
+        }
+      },
+      "id": "ad5d7a94-2a53-4fee-8e81-0433488e4cb7",
+      "name": "Mo/Mi/Fr 9 Uhr",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== Einstellungen =====\nconst MODEL = 'gemini-3.5-flash';   // bei Bedarf ändern, z. B. 'gemini-3.1-flash-lite'\nconst TAGE_VORAUS = 120;            // wie weit in die Zukunft gesucht wird\n\nconst REGIONEN = [\n  'Schwarzwald-Baar-Kreis, Landkreis Rottweil und Landkreis Tuttlingen (z. B. Villingen-Schwenningen, Donaueschingen, Rottweil, Tuttlingen, Triberg, Schramberg)',\n  'Westlicher Bodensee und Hegau (z. B. Konstanz, Insel Mainau, Singen, Radolfzell, Überlingen, Stockach) sowie die Kantone Schaffhausen und Thurgau in der Schweiz',\n  'Östlicher Bodensee und Oberschwaben (z. B. Friedrichshafen, Meersburg, Lindau, Ravensburg, Wangen) sowie Vorarlberg in Österreich (Bregenz, Dornbirn) und der Kanton St. Gallen',\n  'Region Stuttgart, Tübingen, Reutlingen, Zollernalbkreis, Böblingen und Esslingen',\n  'Freiburg im Breisgau, Ortenau, Offenburg, Lörrach, Landkreis Waldshut sowie Zürich und Basel in der Schweiz'\n];\n\nconst THEMEN = [\n  'Stadtfeste, Dorffeste, Hocks, Straßenfeste, kleine Open-Air-Festivals sowie Konzerte kleiner Bands, Partybands und Coverbands mit Livemusik',\n  'Jahrmärkte, Volksfeste, Kirmes, Weihnachtsmärkte, Mittelaltermärkte und Kunsthandwerkermärkte',\n  'Lichterfeste, Illuminationen, Feuerwerke, Seenachtsfeste, Brauchtum (Fasnet, Sonnwendfeuer, Sommersonnenwende) und besondere Erlebnisse, die man als Paar unternehmen kann'\n];\n\nconst ARTEN = ['Stadtfest', 'Dorffest', 'Festival', 'Konzert', 'Jahrmarkt / Volksfest', 'Lichter & Shows', 'Markt', 'Spezial / Brauchtum'];\nconst MUSIK = ['Cover / Party', 'Rock', 'Mittelalter / Folk', 'Schlager', 'Blasmusik', 'Pop', 'Elektro', 'Jazz / Blues'];\n\nconst iso = d => d.toISOString().slice(0, 10);\nconst heute = new Date();\nconst bis = new Date(heute.getTime() + TAGE_VORAUS * 86400000);\n\nconst items = [];\nfor (const region of REGIONEN) {\n  for (const thema of THEMEN) {\n    const prompt = `Suche im Web nach Veranstaltungen.\n\nRegion: ${region}\nThema: ${thema}\nZeitraum: ${iso(heute)} bis ${iso(bis)}\n\nRegeln:\n- Nur Veranstaltungen mit konkretem Datum im Zeitraum, die wirklich auf einer Webseite angekündigt sind. Nichts erfinden.\n- Keine Großkonzerte in Arenen und Stadien.\n- \"link\" muss die Seite sein, auf der die Veranstaltung steht.\n- Antworte NUR mit einem JSON-Array, ohne Text davor oder danach. Wenn nichts gefunden wird: []\n\nFelder pro Veranstaltung:\n{\n  \"titel\": \"Name der Veranstaltung\",\n  \"art\": eine von ${JSON.stringify(ARTEN)},\n  \"start\": \"YYYY-MM-DD\",\n  \"ende\": \"YYYY-MM-DD\" (gleich start bei eintägigen Events),\n  \"ort\": \"Name der Stadt oder Gemeinde, ohne Zusatz\",\n  \"veranstaltungsort\": \"z. B. Marktplatz, Festhalle\" oder null,\n  \"land\": \"DE\", \"CH\" oder \"AT\",\n  \"eintritt\": Zahl in Euro (CHF etwa 1:1), 0 wenn kostenlos, null wenn unbekannt,\n  \"eintritt_text\": kurzer Text zum Eintritt oder null,\n  \"musik\": Liste aus ${JSON.stringify(MUSIK)}, [] wenn keine Musik, null wenn unbekannt,\n  \"bands\": Liste der auftretenden Bands oder [],\n  \"camping\": true, false oder null wenn unbekannt,\n  \"kinder\": true wenn kinderfreundlich, false wenn nicht, null wenn unbekannt,\n  \"beschreibung\": ein bis zwei Sätze auf Deutsch,\n  \"quelle\": Name der Webseite,\n  \"link\": \"https://...\"\n}`;\n    items.push({\n      json: {\n        model: MODEL,\n        region,\n        thema,\n        body: {\n          contents: [{ role: 'user', parts: [{ text: prompt }] }],\n          tools: [{ google_search: {} }]\n        }\n      }\n    });\n  }\n}\nreturn items;\n"
+      },
+      "id": "6bd992c7-de91-44e1-852b-6e30d7733181",
+      "name": "Suchanfragen bauen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $json.model }}:generateContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 6000
+            }
+          },
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "id": "c82d8b20-6fd1-4024-a1cd-a0c8efc7302d",
+      "name": "Gemini Websuche",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        100
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Antworten von Gemini auslesen und vereinheitlichen\nconst ARTEN = ['Stadtfest', 'Dorffest', 'Festival', 'Konzert', 'Jahrmarkt / Volksfest', 'Lichter & Shows', 'Markt', 'Spezial / Brauchtum'];\nconst MUSIK = ['Cover / Party', 'Rock', 'Mittelalter / Folk', 'Schlager', 'Blasmusik', 'Pop', 'Elektro', 'Jazz / Blues'];\nconst LAENDER = ['DE', 'CH', 'AT'];\nconst heute = new Date().toISOString().slice(0, 10);\nconst isDate = s => typeof s === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(s);\nconst str = v => (typeof v === 'string' && v.trim()) ? v.trim() : null;\nconst boolOrNull = v => v === true ? true : v === false ? false : null;\n\nfunction extractArray(text) {\n  if (!text) return [];\n  let t = text.replace(/```json/gi, '').replace(/```/g, '');\n  const a = t.indexOf('['), b = t.lastIndexOf(']');\n  if (a === -1 || b <= a) return [];\n  try {\n    const arr = JSON.parse(t.slice(a, b + 1));\n    return Array.isArray(arr) ? arr : [];\n  } catch (e) {\n    return [];\n  }\n}\n\nconst events = [];\nconst fehler = [];\n\nfor (const item of $input.all()) {\n  let res;\n  try {\n    res = typeof item.json.data === 'string' ? JSON.parse(item.json.data) : item.json;\n  } catch (e) {\n    fehler.push('Antwort nicht lesbar');\n    continue;\n  }\n  if (res.error) {\n    fehler.push(res.error.message || JSON.stringify(res.error));\n    continue;\n  }\n  const cand = (res.candidates || [])[0];\n  if (!cand || !cand.content) continue;\n\n  const text = (cand.content.parts || []).map(p => p.text || '').join('\\n');\n  const chunks = ((cand.groundingMetadata || {}).groundingChunks || [])\n    .map(c => c.web).filter(Boolean);\n  const fallbackLink = chunks.length ? chunks[0].uri : null;\n  const fallbackQuelle = chunks.length ? chunks[0].title : null;\n\n  for (const e of extractArray(text)) {\n    if (!e || typeof e !== 'object') continue;\n    const titel = str(e.titel);\n    const ort = str(e.ort);\n    if (!titel || !ort || !isDate(e.start)) continue;\n    const ende = isDate(e.ende) && e.ende >= e.start ? e.ende : e.start;\n    if (ende < heute) continue;\n\n    let eintritt = e.eintritt;\n    if (typeof eintritt === 'string') eintritt = parseFloat(eintritt.replace(',', '.'));\n    if (typeof eintritt !== 'number' || isNaN(eintritt) || eintritt < 0) eintritt = null;\n\n    let musik = e.musik;\n    if (Array.isArray(musik)) musik = musik.filter(m => MUSIK.includes(m));\n    else musik = null;\n\n    const link = (typeof e.link === 'string' && /^https?:\\/\\//.test(e.link)) ? e.link : fallbackLink;\n\n    events.push({\n      titel,\n      art: ARTEN.includes(e.art) ? e.art : 'Spezial / Brauchtum',\n      start: e.start,\n      ende,\n      ort,\n      veranstaltungsort: str(e.veranstaltungsort),\n      land: LAENDER.includes(e.land) ? e.land : 'DE',\n      eintritt,\n      eintritt_text: str(e.eintritt_text),\n      musik,\n      bands: Array.isArray(e.bands) ? e.bands.filter(b => typeof b === 'string' && b.trim()).map(b => b.trim()) : [],\n      mehrtaegig: ende !== e.start,\n      camping: boolOrNull(e.camping),\n      kinder: boolOrNull(e.kinder),\n      beschreibung: str(e.beschreibung),\n      quelle: str(e.quelle) || fallbackQuelle || 'Websuche',\n      link\n    });\n  }\n}\n\nreturn [{ json: { events, fehler, anfragen: $input.all().length } }];\n"
+      },
+      "id": "9fe70d5c-a9a9-4627-aa4e-b529773cd930",
+      "name": "Events auslesen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/my-project-26/event/contents/events.json?ref=main",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "9c7b53d7-8986-4bce-b27f-0f131cd7dae5",
+      "name": "GitHub: events.json laden",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        100
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Neue Events mit der bestehenden events.json zusammenführen\nconst neu = $('Events auslesen').first().json.events || [];\nconst fehler = $('Events auslesen').first().json.fehler || [];\nconst gh = $input.first().json;\nconst heute = new Date().toISOString().slice(0, 10);\nconst jetzt = new Date().toISOString();\n\nlet sha = null;\nlet alt = [];\nlet rawGh = gh;\nif (typeof gh.data === 'string') {\n  try { rawGh = JSON.parse(gh.data); } catch (e) { rawGh = {}; }\n}\nif (rawGh && rawGh.sha) sha = rawGh.sha;\nif (rawGh && rawGh.content) {\n  try {\n    const d = JSON.parse(Buffer.from(rawGh.content, 'base64').toString('utf8'));\n    // Beispieldaten werden verworfen\n    if (!(d.meta && d.meta.beispieldaten)) alt = d.events || [];\n  } catch (e) { /* Datei nicht lesbar -> neu anfangen */ }\n}\n\nconst norm = s => String(s || '').toLowerCase()\n  .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')\n  .replace(/[^a-z0-9]/g, '');\nconst key = e => norm(e.titel).slice(0, 24) + '|' + e.start + '|' + norm(e.ort);\nconst ortKey = e => norm(e.ort) + '|' + (e.land || 'DE');\n\nfunction hash(s) {\n  let h = 0;\n  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;\n  return 'ev-' + (h >>> 0).toString(36);\n}\n\nconst map = new Map();\nfor (const e of alt) {\n  if (!e || !e.start || (e.ende || e.start) < heute) continue;\n  map.set(key(e), e);\n}\n\nlet neuGezaehlt = 0;\nfor (const e of neu) {\n  const k = key(e);\n  if (map.has(k)) {\n    const old = map.get(k);\n    const merged = Object.assign({}, old);\n    for (const [f, v] of Object.entries(e)) {\n      if (v === null || v === undefined) continue;\n      if (Array.isArray(v) && v.length === 0 && Array.isArray(old[f]) && old[f].length) continue;\n      if ((f === 'quelle' || f === 'link') && old[f]) continue;          // erste Quelle behalten\n      if (f === 'ende' || f === 'mehrtaegig') continue;                   // wird unten berechnet\n      merged[f] = v;\n    }\n    merged.ende = [old.ende || old.start, e.ende || e.start].sort().pop(); // längsten Zeitraum behalten\n    merged.mehrtaegig = merged.ende !== merged.start;\n    map.set(k, merged);\n  } else {\n    neuGezaehlt++;\n    map.set(k, Object.assign({ id: hash(k), erfasst_am: jetzt, lat: null, lon: null, km: null, fahrzeit_min: null }, e));\n  }\n}\n\n// Koordinaten-Cache aus bestehenden Einträgen\nconst geo = {};\nfor (const e of map.values()) {\n  if (e.lat != null && e.lon != null) geo[ortKey(e)] = { lat: e.lat, lon: e.lon, km: e.km, fahrzeit_min: e.fahrzeit_min };\n}\n\nconst needGeo = [];\nconst gesehen = new Set();\nfor (const e of map.values()) {\n  const k = ortKey(e);\n  if (geo[k]) {\n    Object.assign(e, geo[k]);\n  } else if (!gesehen.has(k)) {\n    gesehen.add(k);\n    needGeo.push({ ortKey: k, ort: e.ort, land: e.land || 'DE' });\n  }\n}\n\nreturn [{\n  json: {\n    events: Array.from(map.values()),\n    sha,\n    needGeo: needGeo.slice(0, 120),\n    neu: neuGezaehlt,\n    fehler\n  }\n}];\n"
+      },
+      "id": "84d0eaae-f77e-4870-9654-1fc50d6186ad",
+      "name": "Zusammenführen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Ein Item pro Ort, der noch keine Koordinaten hat\nconst needGeo = $input.first().json.needGeo || [];\nif (!needGeo.length) {\n  // Platzhalter, damit der Ablauf weiterläuft\n  return [{ json: { ortKey: '__platzhalter__', ort: 'Villingen-Schwenningen', land: 'DE' } }];\n}\nreturn needGeo.map(g => ({ json: g }));\n"
+      },
+      "id": "521c45f1-db6b-4a61-b284-a9e0a9f19635",
+      "name": "Orte zum Geocoden",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://nominatim.openstreetmap.org/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "={{ $json.ort }}, {{ {DE:'Deutschland',CH:'Schweiz',AT:'Österreich'}[$json.land] || '' }}"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            },
+            {
+              "name": "limit",
+              "value": "1"
+            },
+            {
+              "name": "countrycodes",
+              "value": "de,ch,at"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "EventFinder-n8n/1.0 (privates Projekt)"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1200
+            }
+          },
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "id": "ec184695-d4ba-4134-bedb-4a494b94906a",
+      "name": "Nominatim Geocoding",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        100
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Nominatim-Ergebnisse auswerten und Luftlinie berechnen\nconst START = { lat: 48.0603, lon: 8.4586 };\nfunction km(lat, lon) {\n  const R = 6371, rad = x => x * Math.PI / 180;\n  const dLat = rad(lat - START.lat), dLon = rad(lon - START.lon);\n  const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(START.lat)) * Math.cos(rad(lat)) * Math.sin(dLon / 2) ** 2;\n  return Math.round(2 * R * Math.asin(Math.sqrt(a)));\n}\n\nconst orte = $('Orte zum Geocoden').all();\nconst antworten = $input.all();\nconst out = [];\n\norte.forEach((o, i) => {\n  let lat = null, lon = null;\n  try {\n    const d = antworten[i] && antworten[i].json.data;\n    const arr = typeof d === 'string' ? JSON.parse(d) : d;\n    if (Array.isArray(arr) && arr.length) {\n      lat = parseFloat(arr[0].lat);\n      lon = parseFloat(arr[0].lon);\n    }\n  } catch (e) { /* kein Treffer */ }\n  const ok = lat !== null && !isNaN(lat) && lon !== null && !isNaN(lon);\n  out.push({\n    json: {\n      ortKey: o.json.ortKey,\n      lat: ok ? lat : null,\n      lon: ok ? lon : null,\n      km: ok ? km(lat, lon) : null,\n      // für die Routen-URL: ohne Treffer auf den Startpunkt zeigen\n      routeLat: ok ? lat : START.lat,\n      routeLon: ok ? lon : START.lon\n    }\n  });\n});\nreturn out;\n"
+      },
+      "id": "7c514d28-889b-43c5-b478-dc9ec690ae71",
+      "name": "Geo auswerten",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://router.project-osrm.org/route/v1/driving/8.4586,48.0603;{{ $json.routeLon }},{{ $json.routeLat }}?overview=false",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1200
+            }
+          },
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "id": "0790f85e-903f-4648-92c3-a3736500b2fe",
+      "name": "OSRM Fahrzeit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2160,
+        100
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Fahrzeiten zuordnen und die fertige events.json bauen\nconst MAX_KM = 200;\nconst geoItems = $('Geo auswerten').all();\nconst routen = $input.all();\nconst basis = $('Zusammenführen').first().json;\n\nconst geo = {};\ngeoItems.forEach((g, i) => {\n  const gj = g.json;\n  if (gj.lat == null) return;\n  let fahrzeit = null;\n  try {\n    const d = routen[i] && routen[i].json.data;\n    const r = typeof d === 'string' ? JSON.parse(d) : d;\n    if (r && r.code === 'Ok' && r.routes && r.routes.length) fahrzeit = Math.round(r.routes[0].duration / 60);\n  } catch (e) { /* keine Route */ }\n  if (fahrzeit == null && gj.km != null) fahrzeit = Math.round(gj.km * 1.35 / 75 * 60 + 10); // grobe Schätzung\n  geo[gj.ortKey] = { lat: gj.lat, lon: gj.lon, km: gj.km, fahrzeit_min: fahrzeit };\n});\n\nconst norm = s => String(s || '').toLowerCase()\n  .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')\n  .replace(/[^a-z0-9]/g, '');\nconst ortKey = e => norm(e.ort) + '|' + (e.land || 'DE');\n\nconst events = basis.events\n  .map(e => {\n    const g = geo[ortKey(e)];\n    return g ? Object.assign({}, e, g) : e;\n  })\n  .filter(e => e.km == null || e.km <= MAX_KM)\n  .sort((a, b) => a.start.localeCompare(b.start));\n\nconst datei = {\n  meta: {\n    aktualisiert: new Date().toISOString(),\n    beispieldaten: false,\n    startort: '78050 Villingen-Schwenningen',\n    start_lat: 48.0603,\n    start_lon: 8.4586,\n    anzahl: events.length,\n    neu_in_diesem_lauf: basis.neu,\n    fehler: basis.fehler.slice(0, 5)\n  },\n  events\n};\n\nconst text = JSON.stringify(datei, null, 2);\nreturn [{\n  json: {\n    content64: Buffer.from(text, 'utf8').toString('base64'),\n    sha: basis.sha,\n    anzahl: events.length,\n    neu: basis.neu\n  }\n}];\n"
+      },
+      "id": "ea499f33-6514-43e8-80fe-5a3bc8625ce7",
+      "name": "events.json bauen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2400,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "https://api.github.com/repos/my-project-26/event/contents/events.json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify(Object.assign({ message: 'Events aktualisiert: ' + $json.anzahl + ' Events (' + $json.neu + ' neu)', content: $json.content64, branch: 'main' }, $json.sha ? { sha: $json.sha } : {})) }}",
+        "options": {}
+      },
+      "id": "580c0e97-c598-4ca9-8aeb-3b8053c08de0",
+      "name": "GitHub: events.json speichern",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2640,
+        100
+      ],
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Manuell starten": {
+      "main": [
+        [
+          {
+            "node": "Suchanfragen bauen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mo/Mi/Fr 9 Uhr": {
+      "main": [
+        [
+          {
+            "node": "Suchanfragen bauen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suchanfragen bauen": {
+      "main": [
+        [
+          {
+            "node": "Gemini Websuche",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Websuche": {
+      "main": [
+        [
+          {
+            "node": "Events auslesen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Events auslesen": {
+      "main": [
+        [
+          {
+            "node": "GitHub: events.json laden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub: events.json laden": {
+      "main": [
+        [
+          {
+            "node": "Zusammenführen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zusammenführen": {
+      "main": [
+        [
+          {
+            "node": "Orte zum Geocoden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Orte zum Geocoden": {
+      "main": [
+        [
+          {
+            "node": "Nominatim Geocoding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nominatim Geocoding": {
+      "main": [
+        [
+          {
+            "node": "Geo auswerten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Geo auswerten": {
+      "main": [
+        [
+          {
+            "node": "OSRM Fahrzeit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OSRM Fahrzeit": {
+      "main": [
+        [
+          {
+            "node": "events.json bauen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "events.json bauen": {
+      "main": [
+        [
+          {
+            "node": "GitHub: events.json speichern",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Berlin"
+  },
+  "pinData": {}
+}
