@@ -1,6 +1,6 @@
 {
   "meta": {
-    "aktualisiert": "2026-12-03T20:57:03.035Z",
+    "aktualisiert": "2026-12-03T21:17:00.818Z",
     "beispieldaten": false,
     "startort": "78050 Villingen-Schwenningen",
     "start_lat": 48.0603,
@@ -8,11 +8,271 @@
     "anzahl": 0,
     "neu_in_diesem_lauf": 0,
     "fehler": [
-      "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ",
-      "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ",
-      "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ",
-      "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. ",
-      "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. "
+      "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+      "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+      "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    ],
+    "quellen": [
+      {
+        "id": "q01",
+        "name": "Stadt Villingen-Schwenningen",
+        "url": "https://www.villingen-schwenningen.de/veranstaltungskalender",
+        "vorab": "geprueft",
+        "http": 200,
+        "zeichen": 838113,
+        "im_paket": true,
+        "events": 0
+      },
+      {
+        "id": "q02",
+        "name": "mvp.de VS – Konzerte",
+        "url": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/konzerte/",
+        "vorab": "geprueft",
+        "http": 200,
+        "zeichen": 385962,
+        "im_paket": true,
+        "events": 0
+      },
+      {
+        "id": "q03",
+        "name": "mvp.de VS – Feste/Festivals/Märkte",
+        "url": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/feste-festivals-maerkte/",
+        "vorab": "geprueft",
+        "http": 200,
+        "zeichen": 190550,
+        "im_paket": true,
+        "events": 0
+      },
+      {
+        "id": "q04",
+        "name": "mvp.de VS – Open-Airs/Erlebnisshows",
+        "url": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/open-airs-erlebnisshows/",
+        "vorab": "geprueft",
+        "http": 200,
+        "zeichen": 192808,
+        "im_paket": true,
+        "events": 0
+      },
+      {
+        "id": "q05",
+        "name": "meinestadt.de VS – Konzerte",
+        "url": "https://veranstaltungen.meinestadt.de/villingen-schwenningen/konzerte/alle",
+        "vorab": "muster",
+        "http": 403,
+        "zeichen": 386,
+        "im_paket": false,
+        "events": 0
+      },
+      {
+        "id": "q06",
+        "name": "meinestadt.de VS – Volksfeste",
+        "url": "https://veranstaltungen.meinestadt.de/villingen-schwenningen/volksfeste/alle",
+        "vorab": "muster",
+        "http": 403,
+        "zeichen": 386,
+        "im_paket": false,
+        "events": 0
+      },
+      {
+        "id": "q07",
+        "name": "meinestadt.de VS – Märkte",
+        "url": "https://veranstaltungen.meinestadt.de/villingen-schwenningen/maerkte/alle",
+        "vorab": "muster",
+        "http": 403,
+        "zeichen": 386,
+        "im_paket": false,
+        "events": 0
+      },
+      {
+        "id": "q08",
+        "name": "meinestadt.de Tuttlingen",
+        "url": "https://veranstaltungen.meinestadt.de/tuttlingen",
+        "vorab": "geprueft",
+        "http": 403,
+        "zeichen": 386,
+        "im_paket": false,
+        "events": 0
+      },
+      {
+        "id": "q09",
+        "name": "meinestadt.de Tuttlingen – Volksfeste",
+        "url": "https://veranstaltungen.meinestadt.de/tuttlingen/volksfeste/alle",
+        "vorab": "muster",
+        "http": 403,
+        "zeichen": 386,
+        "im_paket": false,
+        "events": 0
+      },
+      {
+        "id": "q10",
+        "name": "mvp.de Konstanz (Seite 1)",
+        "url": "https://www.mvp.de/konstanz/veranstaltungen/",
+        "vorab": "geprueft",
+        "http": 200,
+        "zeichen": 386465,
+        "im_paket": true,
+        "events": 0
+      },
+      {
+        "id": "q11",
+        "name": "mvp.de Konstanz (Seite 2)",
+        "url": "https://www.mvp.de/konstanz/veranstaltungen/?from=40",
+        "vorab": "muster",
+        "http": 200,
+        "zeichen": 388363,
+        "im_paket": true,
+        "events": 0
+      },
+      {
+        "id": "q12",
+        "name": "mvp.de Konstanz – Feste/Festivals/Märkte",
+        "url": "https://www.mvp.de/konstanz/veranstaltungen/feste-festivals-maerkte/",
+        "vorab": "muster",
+        "http": 200,
+        "zeichen": 193649,
+        "im_paket": true,
+        "events": 0
+      },
+      {
+        "id": "q13",
+        "name": "meinestadt.de Singen – Konzerte",
+        "url": "https://veranstaltungen.meinestadt.de/singen-hohentwiel/konzerte/alle",
+        "vorab": "muster",
+        "http": 403,
+        "zeichen": 386,
+        "im_paket": false,
+        "events": 0
+      },
+      {
+        "id": "q14",
+        "name": "meinestadt.de Singen – Volksfeste",
+        "url": "https://veranstaltungen.meinestadt.de/singen-hohentwiel/volksfeste/alle",
+        "vorab": "muster",
+        "http": 403,
+        "zeichen": 386,
+        "im_paket": false,
+        "events": 0
+      },
+      {
+        "id": "q15",
+        "name": "meinestadt.de Friedrichshafen – Konzerte",
+        "url": "https://veranstaltungen.meinestadt.de/friedrichshafen/konzerte/alle",
+        "vorab": "muster",
+        "http": 403,
+        "zeichen": 386,
+        "im_paket": false,
+        "events": 0
+      },
+      {
+        "id": "q16",
+        "name": "meinestadt.de Friedrichshafen – Volksfeste",
+        "url": "https://veranstaltungen.meinestadt.de/friedrichshafen/volksfeste/alle",
+        "vorab": "muster",
+        "http": 403,
+        "zeichen": 386,
+        "im_paket": false,
+        "events": 0
+      },
+      {
+        "id": "q17",
+        "name": "meinestadt.de Lindau – Konzerte",
+        "url": "https://veranstaltungen.meinestadt.de/lindau-bodensee/konzerte/alle",
+        "vorab": "muster",
+        "http": 403,
+        "zeichen": 386,
+        "im_paket": false,
+        "events": 0
+      },
+      {
+        "id": "q18",
+        "name": "meinestadt.de Lindau – Volksfeste",
+        "url": "https://veranstaltungen.meinestadt.de/lindau-bodensee/volksfeste/alle",
+        "vorab": "muster",
+        "http": 403,
+        "zeichen": 386,
+        "im_paket": false,
+        "events": 0
+      },
+      {
+        "id": "q19",
+        "name": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+        "url": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/",
+        "vorab": "muster",
+        "http": 200,
+        "zeichen": 356557,
+        "im_paket": true,
+        "events": 0
+      },
+      {
+        "id": "q20",
+        "name": "mvp.de Tübingen – Feste/Festivals/Märkte",
+        "url": "https://www.mvp.de/tuebingen/veranstaltungen/feste-festivals-maerkte/",
+        "vorab": "muster",
+        "http": 200,
+        "zeichen": 188665,
+        "im_paket": true,
+        "events": 0
+      },
+      {
+        "id": "q21",
+        "name": "meinestadt.de Stuttgart – Volksfeste",
+        "url": "https://veranstaltungen.meinestadt.de/stuttgart/volksfeste/alle",
+        "vorab": "muster",
+        "http": 403,
+        "zeichen": 386,
+        "im_paket": false,
+        "events": 0
+      },
+      {
+        "id": "q22",
+        "name": "MySwitzerland Schaffhausen",
+        "url": "https://www.myswitzerland.com/en-us/experiences/events/events-search/-/schaffhausen/",
+        "vorab": "geprueft",
+        "http": 406,
+        "zeichen": 0,
+        "im_paket": false,
+        "events": 0
+      },
+      {
+        "id": "q23",
+        "name": "regioactive Lindau – Party & Konzerte",
+        "url": "https://www.regioactive.de/events/20259/lindau/veranstaltungen-party-konzerte",
+        "vorab": "offen",
+        "http": 403,
+        "zeichen": 5868,
+        "im_paket": false,
+        "events": 0
+      },
+      {
+        "id": "q24",
+        "name": "regioactive Rottweil – Party & Konzerte",
+        "url": "https://www.regioactive.de/events/23372/rottweil/veranstaltungen-party-konzerte",
+        "vorab": "offen",
+        "http": 403,
+        "zeichen": 5874,
+        "im_paket": false,
+        "events": 0
+      },
+      {
+        "id": "q25",
+        "name": "regioactive Singen – Party & Konzerte",
+        "url": "https://www.regioactive.de/events/24302/singen/veranstaltungen-party-konzerte",
+        "vorab": "offen",
+        "http": 403,
+        "zeichen": 5868,
+        "im_paket": false,
+        "events": 0
+      },
+      {
+        "id": "q26",
+        "name": "eventfinder VS – nächster Monat",
+        "url": "https://www.eventfinder.de/villingen-schwenningen/veranstaltungen/naechsten-monat/",
+        "vorab": "offen",
+        "http": 403,
+        "zeichen": 5883,
+        "im_paket": false,
+        "events": 0
+      }
     ]
   },
   "events": []
