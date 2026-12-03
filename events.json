@@ -1,14 +1,13 @@
 {
   "meta": {
-    "aktualisiert": "2026-12-03T21:17:00.818Z",
+    "aktualisiert": "2026-12-03T21:30:34.925Z",
     "beispieldaten": false,
     "startort": "78050 Villingen-Schwenningen",
     "start_lat": 48.0603,
     "start_lon": 8.4586,
-    "anzahl": 0,
-    "neu_in_diesem_lauf": 0,
+    "anzahl": 20,
+    "neu_in_diesem_lauf": 20,
     "fehler": [
-      "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
       "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
       "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
     ],
@@ -111,7 +110,7 @@
         "http": 200,
         "zeichen": 386465,
         "im_paket": true,
-        "events": 0
+        "events": 11
       },
       {
         "id": "q11",
@@ -121,7 +120,7 @@
         "http": 200,
         "zeichen": 388363,
         "im_paket": true,
-        "events": 0
+        "events": 8
       },
       {
         "id": "q12",
@@ -131,7 +130,7 @@
         "http": 200,
         "zeichen": 193649,
         "im_paket": true,
-        "events": 0
+        "events": 1
       },
       {
         "id": "q13",
@@ -275,5 +274,597 @@
       }
     ]
   },
-  "events": []
+  "events": [
+    {
+      "id": "ev-1s3uxxc",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Luciakonzert",
+      "art": "Konzert",
+      "start": "2026-12-06",
+      "ende": "2026-12-06",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Münster, Konstanz",
+      "land": "DE",
+      "eintritt": 15,
+      "eintritt_text": "ab 15 €",
+      "musik": [],
+      "bands": [
+        "Kinder- und Jugendkantorei Konstanz",
+        "Vokalensemble Konstanz"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Ein Luciakonzert mit der Kinder- und Jugendkantorei Konstanz und dem Vokalensemble Konstanz im Münster.",
+      "quelle": "mvp.de Konstanz (Seite 1)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-15gm7ak",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Sitzkissenkonzert",
+      "art": "Konzert",
+      "start": "2027-01-08",
+      "ende": "2027-01-08",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 23,
+      "eintritt_text": "ab 23 €",
+      "musik": [
+        "Pop"
+      ],
+      "bands": [
+        "Lemony Rug",
+        "Nyla Tiara Love",
+        "Another Nguyen"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Sitzkissenkonzert mit Lemony Rug, Nyla Tiara Love und Another Nguyen im Kulturladen Konstanz.",
+      "quelle": "mvp.de Konstanz (Seite 1)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-u0bp04",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "RasgaRasga - XX-Jubiläumstour",
+      "art": "Konzert",
+      "start": "2027-01-15",
+      "ende": "2027-01-15",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 27.4,
+      "eintritt_text": "ab 27,40 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "RasgaRasga"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "RasgaRasga tritt im Rahmen ihrer XX-Jubiläumstour im Kulturladen Konstanz auf.",
+      "quelle": "mvp.de Konstanz (Seite 1)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-1t9uxg0",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Ich & Herr Meyer - Konzert - Zukunftsmusik",
+      "art": "Konzert",
+      "start": "2027-01-16",
+      "ende": "2027-01-16",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 19.7,
+      "eintritt_text": "ab 19,70 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "Ich & Herr Meyer"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Das Duo Ich & Herr Meyer spielt ein Konzert im Kulturladen Konstanz.",
+      "quelle": "mvp.de Konstanz (Seite 1)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-190i9h4",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Changing Tides (NL) + Castiel (AUT) - Frozen Crown Tour 2027",
+      "art": "Konzert",
+      "start": "2027-01-21",
+      "ende": "2027-01-21",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 23,
+      "eintritt_text": "ab 23 €",
+      "musik": [],
+      "bands": [
+        "Changing Tides",
+        "Castiel"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Changing Tides und Castiel kommen im Rahmen der Frozen Crown Tour 2027 in den Kulturladen.",
+      "quelle": "mvp.de Konstanz (Seite 1)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-8rt3",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "The Headlines (SWE/DK) - Antidote Tour 2027",
+      "art": "Konzert",
+      "start": "2027-02-18",
+      "ende": "2027-02-18",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 25.2,
+      "eintritt_text": "ab 25,20 €",
+      "musik": [
+        "Pop"
+      ],
+      "bands": [
+        "The Headlines"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "The Headlines spielen im Rahmen ihrer Antidote Tour 2027 im Kulturladen Konstanz.",
+      "quelle": "mvp.de Konstanz (Seite 1)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-1c42uwi",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Hinterlandgang - Keine Mitläufer",
+      "art": "Konzert",
+      "start": "2027-02-19",
+      "ende": "2027-02-19",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 23,
+      "eintritt_text": "ab 23 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "Hinterlandgang"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Die Hinterlandgang tritt mit ihrem Programm 'Keine Mitläufer' im Kulturladen Konstanz auf.",
+      "quelle": "mvp.de Konstanz (Seite 1)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-cxi11a",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Nikis Kindermusik - SUPERSTERN Tour",
+      "art": "Konzert",
+      "start": "2027-02-20",
+      "ende": "2027-02-20",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 19.7,
+      "eintritt_text": "ab 19,70 €",
+      "musik": [],
+      "bands": [
+        "Nikis Kindermusik"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": true,
+      "beschreibung": "Kinderkonzert mit Nikis Kindermusik im Rahmen der SUPERSTERN Tour.",
+      "quelle": "mvp.de Konstanz (Seite 1)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-1xlvss9",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "To Athena - ,Have I Lost My Magic?’ Tour",
+      "art": "Konzert",
+      "start": "2027-02-24",
+      "ende": "2027-02-24",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 30.15,
+      "eintritt_text": "ab 30,15 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "To Athena"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "To Athena präsentiert ihre Tour im Kulturladen Konstanz.",
+      "quelle": "mvp.de Konstanz (Seite 1)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-4czi92",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "The Busters - FETTE FIERZICH",
+      "art": "Konzert",
+      "start": "2027-02-26",
+      "ende": "2027-02-26",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 41.05,
+      "eintritt_text": "ab 41,05 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "The Busters"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "The Busters spielen im Rahmen ihrer 'FETTE FIERZICH'-Tour im Kulturladen.",
+      "quelle": "mvp.de Konstanz (Seite 1)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-19qu05q",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Dominik Hartz - verstr!ckt Tour 2027",
+      "art": "Konzert",
+      "start": "2027-03-06",
+      "ende": "2027-03-06",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": null,
+      "eintritt_text": null,
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "Dominik Hartz"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Dominik Hartz ist mit seiner verstr!ckt Tour 2027 in Konstanz zu Gast.",
+      "quelle": "mvp.de Konstanz (Seite 1)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-cirk9y",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Voodoo Jürgens - & die Ansa Panier live 2027",
+      "art": "Konzert",
+      "start": "2027-03-18",
+      "ende": "2027-03-18",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 32.9,
+      "eintritt_text": "ab 32,90 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "Voodoo Jürgens & die Ansa Panier"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Voodoo Jürgens & die Ansa Panier treten live im Kulturladen Konstanz auf.",
+      "quelle": "mvp.de Konstanz (Seite 2)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
+    },
+    {
+      "id": "ev-j2n6pu",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "herbst - bitte lieb mich - tourdrama 2027",
+      "art": "Konzert",
+      "start": "2027-04-02",
+      "ende": "2027-04-02",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 31.9,
+      "eintritt_text": "ab 31,90 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "herbst"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Konzert von herbst im Rahmen der tourdrama 2027 im Kulturladen.",
+      "quelle": "mvp.de Konstanz (Seite 2)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
+    },
+    {
+      "id": "ev-1hj6h1q",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Make A Move - Live 2027",
+      "art": "Konzert",
+      "start": "2027-04-08",
+      "ende": "2027-04-08",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 27.4,
+      "eintritt_text": "ab 27,40 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "Make A Move"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Make A Move tritt live im Kulturladen Konstanz auf.",
+      "quelle": "mvp.de Konstanz (Seite 2)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
+    },
+    {
+      "id": "ev-tzrwxu",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "RAUM27 - Live in Konstanz",
+      "art": "Konzert",
+      "start": "2027-04-11",
+      "ende": "2027-04-11",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 39.95,
+      "eintritt_text": "ab 39,95 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "RAUM27"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "RAUM27 spielt ein Live-Konzert im Kulturladen Konstanz.",
+      "quelle": "mvp.de Konstanz (Seite 2)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
+    },
+    {
+      "id": "ev-c8djcg",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Welthits von Queen – Tribute Show performed by One Vision Band",
+      "art": "Konzert",
+      "start": "2027-04-13",
+      "ende": "2027-04-13",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Bodenseeforum, KONSTANZ",
+      "land": "DE",
+      "eintritt": 42,
+      "eintritt_text": "ab 42 €",
+      "musik": [
+        "Rock"
+      ],
+      "bands": [
+        "One Vision Band"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Eine Queen-Tribute-Show mit der One Vision Band im Bodenseeforum.",
+      "quelle": "mvp.de Konstanz (Seite 2)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
+    },
+    {
+      "id": "ev-kq5cbx",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Fortuna Ehrenfeld - Jubiläumstour - 10 Jahre Fortuna",
+      "art": "Konzert",
+      "start": "2027-04-21",
+      "ende": "2027-04-21",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 40.5,
+      "eintritt_text": "ab 40,50 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "Fortuna Ehrenfeld"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Fortuna Ehrenfeld feiert ihr 10-jähriges Jubiläum mit einem Konzert im Kulturladen.",
+      "quelle": "mvp.de Konstanz (Seite 2)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
+    },
+    {
+      "id": "ev-151u8c0",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.7348858,
+      "lon": 9.2400277,
+      "km": 69,
+      "fahrzeit_min": 56,
+      "titel": "Bergitta Victor Trio - New Chapter Tour",
+      "art": "Festival",
+      "start": "2027-04-23",
+      "ende": "2027-04-23",
+      "ort": "Uhldingen-Mühlhofen",
+      "veranstaltungsort": "Alte Fabrik Mühlhofen, Uhldingen-Mühlhofen",
+      "land": "DE",
+      "eintritt": 18,
+      "eintritt_text": "ab 18 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "Bergitta Victor Trio"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Das Bergitta Victor Trio tritt im Rahmen der New Chapter Tour in der Alten Fabrik Mühlhofen auf.",
+      "quelle": "mvp.de Konstanz – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-jnc74t",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Larifari - Familienkonzert",
+      "art": "Konzert",
+      "start": "2027-04-24",
+      "ende": "2027-04-24",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 19.7,
+      "eintritt_text": "ab 19,70 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "Larifari"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": true,
+      "beschreibung": "Ein Familienkonzert mit Larifari im Kulturladen Konstanz.",
+      "quelle": "mvp.de Konstanz (Seite 2)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
+    },
+    {
+      "id": "ev-14957kf",
+      "erfasst_am": "2026-12-03T21:30:32.122Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Jazzrausch Bigband - Euphoria",
+      "art": "Konzert",
+      "start": "2027-05-07",
+      "ende": "2027-05-07",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 45,
+      "eintritt_text": "ab 45 €",
+      "musik": [
+        "Jazz / Blues"
+      ],
+      "bands": [
+        "Jazzrausch Bigband"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Die Jazzrausch Bigband präsentiert ihr Programm 'Euphoria' im Kulturladen Konstanz.",
+      "quelle": "mvp.de Konstanz (Seite 2)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
+    }
+  ]
 }
