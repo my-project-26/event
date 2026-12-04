@@ -1,16 +1,13 @@
 {
   "meta": {
-    "aktualisiert": "2026-12-03T21:30:34.925Z",
+    "aktualisiert": "2026-12-04T07:36:05.597Z",
     "beispieldaten": false,
     "startort": "78050 Villingen-Schwenningen",
     "start_lat": 48.0603,
     "start_lon": 8.4586,
-    "anzahl": 20,
-    "neu_in_diesem_lauf": 20,
-    "fehler": [
-      "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-      "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
-    ],
+    "anzahl": 75,
+    "neu_in_diesem_lauf": 55,
+    "fehler": [],
     "quellen": [
       {
         "id": "q01",
@@ -18,9 +15,9 @@
         "url": "https://www.villingen-schwenningen.de/veranstaltungskalender",
         "vorab": "geprueft",
         "http": 200,
-        "zeichen": 838113,
+        "zeichen": 838093,
         "im_paket": true,
-        "events": 0
+        "events": 4
       },
       {
         "id": "q02",
@@ -28,9 +25,9 @@
         "url": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/konzerte/",
         "vorab": "geprueft",
         "http": 200,
-        "zeichen": 385962,
+        "zeichen": 385954,
         "im_paket": true,
-        "events": 0
+        "events": 11
       },
       {
         "id": "q03",
@@ -38,9 +35,9 @@
         "url": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/feste-festivals-maerkte/",
         "vorab": "geprueft",
         "http": 200,
-        "zeichen": 190550,
+        "zeichen": 190590,
         "im_paket": true,
-        "events": 0
+        "events": 5
       },
       {
         "id": "q04",
@@ -48,7 +45,7 @@
         "url": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/open-airs-erlebnisshows/",
         "vorab": "geprueft",
         "http": 200,
-        "zeichen": 192808,
+        "zeichen": 192825,
         "im_paket": true,
         "events": 0
       },
@@ -108,9 +105,9 @@
         "url": "https://www.mvp.de/konstanz/veranstaltungen/",
         "vorab": "geprueft",
         "http": 200,
-        "zeichen": 386465,
+        "zeichen": 386593,
         "im_paket": true,
-        "events": 11
+        "events": 16
       },
       {
         "id": "q11",
@@ -120,7 +117,7 @@
         "http": 200,
         "zeichen": 388363,
         "im_paket": true,
-        "events": 8
+        "events": 12
       },
       {
         "id": "q12",
@@ -128,7 +125,7 @@
         "url": "https://www.mvp.de/konstanz/veranstaltungen/feste-festivals-maerkte/",
         "vorab": "muster",
         "http": 200,
-        "zeichen": 193649,
+        "zeichen": 193697,
         "im_paket": true,
         "events": 1
       },
@@ -198,9 +195,9 @@
         "url": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/",
         "vorab": "muster",
         "http": 200,
-        "zeichen": 356557,
+        "zeichen": 356567,
         "im_paket": true,
-        "events": 0
+        "events": 21
       },
       {
         "id": "q20",
@@ -208,9 +205,9 @@
         "url": "https://www.mvp.de/tuebingen/veranstaltungen/feste-festivals-maerkte/",
         "vorab": "muster",
         "http": 200,
-        "zeichen": 188665,
+        "zeichen": 199212,
         "im_paket": true,
-        "events": 0
+        "events": 2
       },
       {
         "id": "q21",
@@ -227,10 +224,10 @@
         "name": "MySwitzerland Schaffhausen",
         "url": "https://www.myswitzerland.com/en-us/experiences/events/events-search/-/schaffhausen/",
         "vorab": "geprueft",
-        "http": 406,
-        "zeichen": 0,
-        "im_paket": false,
-        "events": 0
+        "http": 200,
+        "zeichen": 509668,
+        "im_paket": true,
+        "events": 2
       },
       {
         "id": "q23",
@@ -276,6 +273,198 @@
   },
   "events": [
     {
+      "id": "ev-10u24ka",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.063152,
+      "lon": 8.4929618,
+      "km": 3,
+      "fahrzeit_min": 8,
+      "titel": "Weihnachtsmarkt Schwenningen",
+      "art": "Markt",
+      "start": "2026-12-04",
+      "ende": "2026-12-04",
+      "ort": "Villingen-Schwenningen",
+      "veranstaltungsort": "Innenstadt Schwenningen",
+      "land": "DE",
+      "eintritt": 0,
+      "eintritt_text": "Kostenfrei",
+      "musik": [],
+      "bands": [],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Weihnachtsmarkt in der Innenstadt von Schwenningen.",
+      "quelle": "Stadt Villingen-Schwenningen",
+      "link": "https://www.villingen-schwenningen.de/veranstaltungskalender"
+    },
+    {
+      "id": "ev-1a9izj8",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.063152,
+      "lon": 8.4929618,
+      "km": 3,
+      "fahrzeit_min": 8,
+      "titel": "Villinger Adventsfenster",
+      "art": "Markt",
+      "start": "2026-12-04",
+      "ende": "2026-12-04",
+      "ort": "Villingen-Schwenningen",
+      "veranstaltungsort": "Villingen-Schwenningen",
+      "land": "DE",
+      "eintritt": 0,
+      "eintritt_text": "Kostenfrei",
+      "musik": [],
+      "bands": [],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Tägliche Adventsveranstaltung.",
+      "quelle": "Stadt Villingen-Schwenningen",
+      "link": "https://www.villingen-schwenningen.de/veranstaltungskalender"
+    },
+    {
+      "id": "ev-i2lo3l",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.063152,
+      "lon": 8.4929618,
+      "km": 3,
+      "fahrzeit_min": 8,
+      "titel": "Kathy Kelly - Das Weihnachtskonzert",
+      "art": "Konzert",
+      "start": "2026-12-04",
+      "ende": "2026-12-04",
+      "ort": "Villingen-Schwenningen",
+      "veranstaltungsort": "Franziskaner Konzerthaus",
+      "land": "DE",
+      "eintritt": 50,
+      "eintritt_text": "50,40 €",
+      "musik": [
+        "Mittelalter / Folk"
+      ],
+      "bands": [
+        "Kathy Kelly"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Weihnachtskonzert von Kathy Kelly.",
+      "quelle": "Stadt Villingen-Schwenningen",
+      "link": "https://www.villingen-schwenningen.de/veranstaltungskalender"
+    },
+    {
+      "id": "ev-14kucc5",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "Gregor Meyle & Band - Unplugged 2026",
+      "art": "Konzert",
+      "start": "2026-12-04",
+      "ende": "2026-12-04",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T1",
+      "land": "DE",
+      "eintritt": 48.95,
+      "eintritt_text": "ab 48,95 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "Gregor Meyle & Band"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Das Wohnzimmerkonzert von Gregor Meyle & Band im Theaterhaus Stuttgart.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-u4xde4",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.063152,
+      "lon": 8.4929618,
+      "km": 3,
+      "fahrzeit_min": 8,
+      "titel": "18. Nikolausmarkt VS-Marbach",
+      "art": "Markt",
+      "start": "2026-12-05",
+      "ende": "2026-12-05",
+      "ort": "Villingen-Schwenningen",
+      "veranstaltungsort": "Schulhof der Grundschule Marbach",
+      "land": "DE",
+      "eintritt": 0,
+      "eintritt_text": "Kostenfrei",
+      "musik": [],
+      "bands": [],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Traditioneller Nikolausmarkt in Marbach.",
+      "quelle": "Stadt Villingen-Schwenningen",
+      "link": "https://www.villingen-schwenningen.de/veranstaltungskalender"
+    },
+    {
+      "id": "ev-gr5k54",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.063152,
+      "lon": 8.4929618,
+      "km": 3,
+      "fahrzeit_min": 8,
+      "titel": "Jonas Sorgenfrei Quartett",
+      "art": "Konzert",
+      "start": "2026-12-05",
+      "ende": "2026-12-05",
+      "ort": "Villingen-Schwenningen",
+      "veranstaltungsort": "Jazz-Club Villingen",
+      "land": "DE",
+      "eintritt": 20,
+      "eintritt_text": "ab 20 €",
+      "musik": [
+        "Jazz / Blues"
+      ],
+      "bands": [
+        "Jonas Sorgenfrei Quartett"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Modern Jazz Konzert.",
+      "quelle": "mvp.de VS – Konzerte",
+      "link": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/konzerte/"
+    },
+    {
+      "id": "ev-d7g3jz",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 47.6960491,
+      "lon": 8.634513,
+      "km": 43,
+      "fahrzeit_min": 53,
+      "titel": "SWISSMAS - I Quattro Christmas Concert",
+      "art": "Konzert",
+      "start": "2026-12-05",
+      "ende": "2026-12-05",
+      "ort": "Schaffhausen",
+      "veranstaltungsort": null,
+      "land": "CH",
+      "eintritt": null,
+      "eintritt_text": null,
+      "musik": [
+        "Pop"
+      ],
+      "bands": [
+        "I Quattro"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Weihnachtskonzert von I Quattro.",
+      "quelle": "MySwitzerland Schaffhausen",
+      "link": "https://www.myswitzerland.com/en-us/experiences/events/events-search/-/schaffhausen/"
+    },
+    {
       "id": "ev-1s3uxxc",
       "erfasst_am": "2026-12-03T21:30:32.122Z",
       "lat": 47.659216,
@@ -287,7 +476,7 @@
       "start": "2026-12-06",
       "ende": "2026-12-06",
       "ort": "Konstanz",
-      "veranstaltungsort": "Münster, Konstanz",
+      "veranstaltungsort": "Münster",
       "land": "DE",
       "eintritt": 15,
       "eintritt_text": "ab 15 €",
@@ -299,7 +488,389 @@
       "mehrtaegig": false,
       "camping": false,
       "kinder": null,
-      "beschreibung": "Ein Luciakonzert mit der Kinder- und Jugendkantorei Konstanz und dem Vokalensemble Konstanz im Münster.",
+      "beschreibung": "Luciakonzert mit der Kinder- und Jugendkantorei Konstanz und dem Vokalensemble Konstanz.",
+      "quelle": "mvp.de Konstanz (Seite 1)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-n9eaxj",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 47.9976839,
+      "lon": 8.6148302,
+      "km": 14,
+      "fahrzeit_min": 30,
+      "titel": "Nachtmusik und Morgendämmerung",
+      "art": "Konzert",
+      "start": "2026-12-06",
+      "ende": "2026-12-06",
+      "ort": "Bad Dürrheim",
+      "veranstaltungsort": "Kurhaus",
+      "land": "DE",
+      "eintritt": 30,
+      "eintritt_text": "ab 30 €",
+      "musik": [],
+      "bands": [
+        "Duo Timur & Ruslan Gasratov"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Romantik zum Jahresausklang.",
+      "quelle": "mvp.de VS – Konzerte",
+      "link": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/konzerte/"
+    },
+    {
+      "id": "ev-1e1mtu4",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 47.6960491,
+      "lon": 8.634513,
+      "km": 43,
+      "fahrzeit_min": 53,
+      "titel": "Zwischen Weltmusik und Tradition",
+      "art": "Konzert",
+      "start": "2026-12-06",
+      "ende": "2026-12-06",
+      "ort": "Schaffhausen",
+      "veranstaltungsort": null,
+      "land": "CH",
+      "eintritt": null,
+      "eintritt_text": null,
+      "musik": [
+        "Jazz / Blues"
+      ],
+      "bands": [
+        "Duo En Cuerdas"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Duo En Cuerdas präsentiert Weltmusik, Tango und Flamenco.",
+      "quelle": "MySwitzerland Schaffhausen",
+      "link": "https://www.myswitzerland.com/en-us/experiences/events/events-search/-/schaffhausen/"
+    },
+    {
+      "id": "ev-1drw10d",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "Chansons - Tim Fischer",
+      "art": "Konzert",
+      "start": "2026-12-09",
+      "ende": "2026-12-09",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T2",
+      "land": "DE",
+      "eintritt": 32.2,
+      "eintritt_text": "ab 32,20 €",
+      "musik": [],
+      "bands": [
+        "Tim Fischer"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Ein Abend mit Chansons präsentiert von Tim Fischer.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-3ojg9w",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.063152,
+      "lon": 8.4929618,
+      "km": 3,
+      "fahrzeit_min": 8,
+      "titel": "Ringmasters: It’s Christmas Time!",
+      "art": "Konzert",
+      "start": "2026-12-10",
+      "ende": "2026-12-10",
+      "ort": "Villingen-Schwenningen",
+      "veranstaltungsort": "Franziskaner Konzerthaus",
+      "land": "DE",
+      "eintritt": 20,
+      "eintritt_text": "ab 20 €",
+      "musik": [],
+      "bands": [
+        "Ringmasters"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Weihnachtliches Sonderkonzert.",
+      "quelle": "mvp.de VS – Konzerte",
+      "link": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/konzerte/"
+    },
+    {
+      "id": "ev-1syhjsf",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Konstanz singt - Sing nicht allein. Sing mit allen!",
+      "art": "Konzert",
+      "start": "2026-12-10",
+      "ende": "2026-12-10",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 17,
+      "eintritt_text": "ab 17,50 €",
+      "musik": [],
+      "bands": [],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Gemeinsames Sing-Event im Kulturladen Konstanz.",
+      "quelle": "mvp.de Konstanz (Seite 1)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-1whaikw",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.063152,
+      "lon": 8.4929618,
+      "km": 3,
+      "fahrzeit_min": 8,
+      "titel": "Drunken Swallows - Echos Alter Tage Tour 2026",
+      "art": "Konzert",
+      "start": "2026-12-12",
+      "ende": "2026-12-12",
+      "ort": "Villingen-Schwenningen",
+      "veranstaltungsort": "Jugendhaus Spektrum",
+      "land": "DE",
+      "eintritt": 29,
+      "eintritt_text": "ab 29,37 €",
+      "musik": [
+        "Rock"
+      ],
+      "bands": [
+        "Drunken Swallows"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Rockkonzert im Rahmen der Echos Alter Tage Tour.",
+      "quelle": "mvp.de VS – Konzerte",
+      "link": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/konzerte/"
+    },
+    {
+      "id": "ev-q0rn1d",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.063152,
+      "lon": 8.4929618,
+      "km": 3,
+      "fahrzeit_min": 8,
+      "titel": "KONSTANTIN WECKER - Der Liebe zuliebe",
+      "art": "Konzert",
+      "start": "2026-12-12",
+      "ende": "2026-12-12",
+      "ort": "Villingen-Schwenningen",
+      "veranstaltungsort": "Neue Tonhalle",
+      "land": "DE",
+      "eintritt": 44,
+      "eintritt_text": "ab 44,95 €",
+      "musik": [
+        "Pop"
+      ],
+      "bands": [
+        "Konstantin Wecker"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Konzert von Konstantin Wecker.",
+      "quelle": "mvp.de VS – Konzerte",
+      "link": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/konzerte/"
+    },
+    {
+      "id": "ev-1kct7sh",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "VIVALDI - Die Vier Jahreszeiten | Philharmonie der Solisten | Vladik Otaryan",
+      "art": "Konzert",
+      "start": "2026-12-13",
+      "ende": "2027-03-05",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Konzil",
+      "land": "DE",
+      "eintritt": 48,
+      "eintritt_text": "ab 48,35 €",
+      "musik": [],
+      "bands": [],
+      "mehrtaegig": true,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Aufführung der Vier Jahreszeiten von Vivaldi durch die Philharmonie der Solisten.",
+      "quelle": "mvp.de Konstanz (Seite 1)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-1mtmeo9",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "Die Grabowskis - Die unteren 10000",
+      "art": "Konzert",
+      "start": "2026-12-13",
+      "ende": "2026-12-13",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T2",
+      "land": "DE",
+      "eintritt": 28,
+      "eintritt_text": "ab 28 €",
+      "musik": [
+        "Rock",
+        "Pop"
+      ],
+      "bands": [
+        "Die Grabowskis"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Konzert der Band Die Grabowskis im Theaterhaus.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-19qd0pu",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.063152,
+      "lon": 8.4929618,
+      "km": 3,
+      "fahrzeit_min": 8,
+      "titel": "Giora Feidman - For a Better World",
+      "art": "Konzert",
+      "start": "2026-12-19",
+      "ende": "2026-12-19",
+      "ort": "Villingen-Schwenningen",
+      "veranstaltungsort": "Theater am Ring",
+      "land": "DE",
+      "eintritt": 51,
+      "eintritt_text": "ab 51,95 €",
+      "musik": [
+        "Mittelalter / Folk"
+      ],
+      "bands": [
+        "Giora Feidman Trio"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Konzert mit Giora Feidman.",
+      "quelle": "mvp.de VS – Konzerte",
+      "link": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/konzerte/"
+    },
+    {
+      "id": "ev-1a99ch6",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Silvesterkonzert - Festliche Trompetengala",
+      "art": "Konzert",
+      "start": "2026-12-30",
+      "ende": "2026-12-31",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Münster ULF Konstanz",
+      "land": "DE",
+      "eintritt": 25,
+      "eintritt_text": "ab 25 €",
+      "musik": [],
+      "bands": [],
+      "mehrtaegig": true,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Festliche Trompetengala zum Jahreswechsel mit dem Trompetenensemble Stuttgart.",
+      "quelle": "mvp.de Konstanz (Seite 1)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-8hhrcr",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.063152,
+      "lon": 8.4929618,
+      "km": 3,
+      "fahrzeit_min": 8,
+      "titel": "Neujahrskonzerte 2027",
+      "art": "Konzert",
+      "start": "2027-01-01",
+      "ende": "2027-01-03",
+      "ort": "Villingen-Schwenningen",
+      "veranstaltungsort": "Franziskaner Konzerthaus",
+      "land": "DE",
+      "eintritt": 28,
+      "eintritt_text": "ab 28 €",
+      "musik": [],
+      "bands": [],
+      "mehrtaegig": true,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Neujahrskonzerte mit Musik der Ballsäle.",
+      "quelle": "mvp.de VS – Konzerte",
+      "link": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/konzerte/"
+    },
+    {
+      "id": "ev-72vgfx",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "Erika Stucky´s Queen of F*cking Everything",
+      "art": "Konzert",
+      "start": "2027-01-01",
+      "ende": "2027-01-01",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T2",
+      "land": "DE",
+      "eintritt": 30,
+      "eintritt_text": "ab 30 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "Erika Stucky"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Musikalische Performance von Erika Stucky.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-1hi3oav",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "THE GOSPEL PEOPLE (USA) - Freedom Tour 2027",
+      "art": "Konzert",
+      "start": "2027-01-07",
+      "ende": "2027-01-07",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Lutherkirche",
+      "land": "DE",
+      "eintritt": 36,
+      "eintritt_text": "ab 36 €",
+      "musik": [],
+      "bands": [],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Gospel-Konzert im Rahmen der Freedom Tour 2027.",
       "quelle": "mvp.de Konstanz (Seite 1)",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/"
     },
@@ -335,6 +906,129 @@
       "link": "https://www.mvp.de/konstanz/veranstaltungen/"
     },
     {
+      "id": "ev-4f3z3r",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Sitzkissenkonzert - mit Lemony Rug, Nyla Tiara Love und Another Nguyen",
+      "art": "Konzert",
+      "start": "2027-01-08",
+      "ende": "2027-01-08",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 23,
+      "eintritt_text": "ab 23 €",
+      "musik": [
+        "Pop"
+      ],
+      "bands": [
+        "Lemony Rug",
+        "Nyla Tiara Love",
+        "Another Nguyen"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Konzertabend im Kulturladen Konstanz.",
+      "quelle": "mvp.de Konstanz (Seite 1)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-17wabl4",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "BOWIEdeutsch - Zwei Frauen. Singen Bowie. Auf Deutsch",
+      "art": "Konzert",
+      "start": "2027-01-08",
+      "ende": "2027-01-08",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T4",
+      "land": "DE",
+      "eintritt": 28,
+      "eintritt_text": "ab 28 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "Anina & Anouschka Doinet",
+        "Stereo Sisters"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Zwei Frauen interpretieren Songs von David Bowie auf Deutsch.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-1g5kka8",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.5963819,
+      "lon": 8.8702368,
+      "km": 67,
+      "fahrzeit_min": 58,
+      "titel": "Alexandr Misko - Final Boss Tour",
+      "art": "Konzert",
+      "start": "2027-01-08",
+      "ende": "2027-01-08",
+      "ort": "Herrenberg",
+      "veranstaltungsort": "Mauerwerk",
+      "land": "DE",
+      "eintritt": 26,
+      "eintritt_text": "ab 26 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "Alexandr Misko"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Konzert von Alexandr Misko im Mauerwerk.",
+      "quelle": "mvp.de Tübingen – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/tuebingen/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-r14h7h",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "Fernseher aus, Sternschnuppen an!",
+      "art": "Konzert",
+      "start": "2027-01-12",
+      "ende": "2027-01-12",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T1",
+      "land": "DE",
+      "eintritt": 37.5,
+      "eintritt_text": "ab 37,50 €",
+      "musik": [
+        "Rock",
+        "Pop"
+      ],
+      "bands": [
+        "Alexander Scheer",
+        "Andreas Dresen & Band"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Musikalischer Abend mit Alexander Scheer und Andreas Dresen & Band.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
       "id": "ev-u0bp04",
       "erfasst_am": "2026-12-03T21:30:32.122Z",
       "lat": 47.659216,
@@ -348,7 +1042,7 @@
       "ort": "Konstanz",
       "veranstaltungsort": "Kulturladen Konstanz",
       "land": "DE",
-      "eintritt": 27.4,
+      "eintritt": 27,
       "eintritt_text": "ab 27,40 €",
       "musik": [
         "Pop",
@@ -360,7 +1054,7 @@
       "mehrtaegig": false,
       "camping": false,
       "kinder": null,
-      "beschreibung": "RasgaRasga tritt im Rahmen ihrer XX-Jubiläumstour im Kulturladen Konstanz auf.",
+      "beschreibung": "Jubiläumskonzert der Band RasgaRasga.",
       "quelle": "mvp.de Konstanz (Seite 1)",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/"
     },
@@ -378,7 +1072,7 @@
       "ort": "Konstanz",
       "veranstaltungsort": "Kulturladen Konstanz",
       "land": "DE",
-      "eintritt": 19.7,
+      "eintritt": 19,
       "eintritt_text": "ab 19,70 €",
       "musik": [
         "Pop",
@@ -390,9 +1084,38 @@
       "mehrtaegig": false,
       "camping": false,
       "kinder": null,
-      "beschreibung": "Das Duo Ich & Herr Meyer spielt ein Konzert im Kulturladen Konstanz.",
+      "beschreibung": "Konzert von Ich & Herr Meyer.",
       "quelle": "mvp.de Konstanz (Seite 1)",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-dug4cy",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.07506,
+      "lon": 8.6362987,
+      "km": 13,
+      "fahrzeit_min": 21,
+      "titel": "Thomas Scheytt - Piano Solo",
+      "art": "Konzert",
+      "start": "2027-01-17",
+      "ende": "2027-01-17",
+      "ort": "Trossingen",
+      "veranstaltungsort": "Kulturspeicher im Klavierhaus Hermann",
+      "land": "DE",
+      "eintritt": 17,
+      "eintritt_text": "ab 17 €",
+      "musik": [
+        "Jazz / Blues"
+      ],
+      "bands": [
+        "Thomas Scheytt"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Blues & Boogie Woogie Klavierkonzert.",
+      "quelle": "mvp.de VS – Konzerte",
+      "link": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/konzerte/"
     },
     {
       "id": "ev-190i9h4",
@@ -410,7 +1133,9 @@
       "land": "DE",
       "eintritt": 23,
       "eintritt_text": "ab 23 €",
-      "musik": [],
+      "musik": [
+        "Rock"
+      ],
       "bands": [
         "Changing Tides",
         "Castiel"
@@ -418,9 +1143,66 @@
       "mehrtaegig": false,
       "camping": false,
       "kinder": null,
-      "beschreibung": "Changing Tides und Castiel kommen im Rahmen der Frozen Crown Tour 2027 in den Kulturladen.",
+      "beschreibung": "Metal-Konzert im Kulturladen Konstanz.",
       "quelle": "mvp.de Konstanz (Seite 1)",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-181y86d",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Cobario - Strings On Fire",
+      "art": "Konzert",
+      "start": "2027-01-27",
+      "ende": "2027-01-27",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 31,
+      "eintritt_text": "ab 31,80 €",
+      "musik": [],
+      "bands": [
+        "Cobario"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Konzert mit Cobario.",
+      "quelle": "mvp.de Konstanz (Seite 1)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-wfhiw5",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "Mitteleuropapperlapapp",
+      "art": "Konzert",
+      "start": "2027-01-29",
+      "ende": "2027-01-29",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T4",
+      "land": "DE",
+      "eintritt": 22,
+      "eintritt_text": "ab 22 €",
+      "musik": [
+        "Pop"
+      ],
+      "bands": [
+        "Timo Brunke",
+        "Hölderlin Spoken Word Band"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Spoken Word und Musik mit Timo Brunke und Band.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
     },
     {
       "id": "ev-8rt3",
@@ -436,10 +1218,10 @@
       "ort": "Konstanz",
       "veranstaltungsort": "Kulturladen Konstanz",
       "land": "DE",
-      "eintritt": 25.2,
+      "eintritt": 25,
       "eintritt_text": "ab 25,20 €",
       "musik": [
-        "Pop"
+        "Rock"
       ],
       "bands": [
         "The Headlines"
@@ -447,7 +1229,7 @@
       "mehrtaegig": false,
       "camping": false,
       "kinder": null,
-      "beschreibung": "The Headlines spielen im Rahmen ihrer Antidote Tour 2027 im Kulturladen Konstanz.",
+      "beschreibung": "Konzert der Band The Headlines.",
       "quelle": "mvp.de Konstanz (Seite 1)",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/"
     },
@@ -468,8 +1250,8 @@
       "eintritt": 23,
       "eintritt_text": "ab 23 €",
       "musik": [
-        "Pop",
-        "Rock"
+        "Rock",
+        "Pop"
       ],
       "bands": [
         "Hinterlandgang"
@@ -477,9 +1259,38 @@
       "mehrtaegig": false,
       "camping": false,
       "kinder": null,
-      "beschreibung": "Die Hinterlandgang tritt mit ihrem Programm 'Keine Mitläufer' im Kulturladen Konstanz auf.",
+      "beschreibung": "Konzert der Hinterlandgang.",
       "quelle": "mvp.de Konstanz (Seite 1)",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-tkljq5",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "VIDA - Ocaso amarillo",
+      "art": "Konzert",
+      "start": "2027-02-19",
+      "ende": "2027-02-19",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T1",
+      "land": "DE",
+      "eintritt": 47.65,
+      "eintritt_text": "ab 47,65 €",
+      "musik": [
+        "Pop"
+      ],
+      "bands": [
+        "Company: El Sonido de mi Tierra"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Musikalische Darbietung von El Sonido de mi Tierra.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
     },
     {
       "id": "ev-cxi11a",
@@ -495,16 +1306,18 @@
       "ort": "Konstanz",
       "veranstaltungsort": "Kulturladen Konstanz",
       "land": "DE",
-      "eintritt": 19.7,
+      "eintritt": 19,
       "eintritt_text": "ab 19,70 €",
-      "musik": [],
+      "musik": [
+        "Mittelalter / Folk"
+      ],
       "bands": [
         "Nikis Kindermusik"
       ],
       "mehrtaegig": false,
       "camping": false,
       "kinder": true,
-      "beschreibung": "Kinderkonzert mit Nikis Kindermusik im Rahmen der SUPERSTERN Tour.",
+      "beschreibung": "Kindermusik-Konzert.",
       "quelle": "mvp.de Konstanz (Seite 1)",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/"
     },
@@ -522,7 +1335,7 @@
       "ort": "Konstanz",
       "veranstaltungsort": "Kulturladen Konstanz",
       "land": "DE",
-      "eintritt": 30.15,
+      "eintritt": 30,
       "eintritt_text": "ab 30,15 €",
       "musik": [
         "Pop",
@@ -534,9 +1347,36 @@
       "mehrtaegig": false,
       "camping": false,
       "kinder": null,
-      "beschreibung": "To Athena präsentiert ihre Tour im Kulturladen Konstanz.",
+      "beschreibung": "Konzert von To Athena.",
       "quelle": "mvp.de Konstanz (Seite 1)",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-1szahk8",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.063152,
+      "lon": 8.4929618,
+      "km": 3,
+      "fahrzeit_min": 8,
+      "titel": "(S)Trong 2gether-K-Pop – Die Tour 2027",
+      "art": "Konzert",
+      "start": "2027-02-24",
+      "ende": "2027-02-24",
+      "ort": "Villingen-Schwenningen",
+      "veranstaltungsort": "Neckarhalle",
+      "land": "DE",
+      "eintritt": 33,
+      "eintritt_text": "ab 33 €",
+      "musik": [
+        "Pop"
+      ],
+      "bands": [],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "K-Pop Tournee.",
+      "quelle": "mvp.de VS – Konzerte",
+      "link": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/konzerte/"
     },
     {
       "id": "ev-4czi92",
@@ -552,11 +1392,11 @@
       "ort": "Konstanz",
       "veranstaltungsort": "Kulturladen Konstanz",
       "land": "DE",
-      "eintritt": 41.05,
+      "eintritt": 41,
       "eintritt_text": "ab 41,05 €",
       "musik": [
-        "Pop",
-        "Rock"
+        "Rock",
+        "Pop"
       ],
       "bands": [
         "The Busters"
@@ -564,7 +1404,7 @@
       "mehrtaegig": false,
       "camping": false,
       "kinder": null,
-      "beschreibung": "The Busters spielen im Rahmen ihrer 'FETTE FIERZICH'-Tour im Kulturladen.",
+      "beschreibung": "Konzert der Band The Busters.",
       "quelle": "mvp.de Konstanz (Seite 1)",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/"
     },
@@ -582,11 +1422,11 @@
       "ort": "Konstanz",
       "veranstaltungsort": "Kulturladen Konstanz",
       "land": "DE",
-      "eintritt": null,
-      "eintritt_text": null,
+      "eintritt": 35,
+      "eintritt_text": "ab 35,20 €",
       "musik": [
-        "Pop",
-        "Rock"
+        "Rock",
+        "Pop"
       ],
       "bands": [
         "Dominik Hartz"
@@ -594,9 +1434,97 @@
       "mehrtaegig": false,
       "camping": false,
       "kinder": null,
-      "beschreibung": "Dominik Hartz ist mit seiner verstr!ckt Tour 2027 in Konstanz zu Gast.",
+      "beschreibung": "Konzert von Dominik Hartz.",
       "quelle": "mvp.de Konstanz (Seite 1)",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/"
+    },
+    {
+      "id": "ev-8e6fmq",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.063152,
+      "lon": 8.4929618,
+      "km": 3,
+      "fahrzeit_min": 8,
+      "titel": "Simon & Garfunkel Through The Years",
+      "art": "Konzert",
+      "start": "2027-03-06",
+      "ende": "2027-03-06",
+      "ort": "Villingen-Schwenningen",
+      "veranstaltungsort": "Neckarhalle",
+      "land": "DE",
+      "eintritt": 50,
+      "eintritt_text": "ab 50,70 €",
+      "musik": [
+        "Pop"
+      ],
+      "bands": [
+        "Bookends"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Tribute-Show zu Simon & Garfunkel.",
+      "quelle": "mvp.de VS – Konzerte",
+      "link": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/konzerte/"
+    },
+    {
+      "id": "ev-9u9njl",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.063152,
+      "lon": 8.4929618,
+      "km": 3,
+      "fahrzeit_min": 8,
+      "titel": "Cornamusa - World of Pipe Rock and Irish Dance",
+      "art": "Konzert",
+      "start": "2027-03-12",
+      "ende": "2027-03-12",
+      "ort": "Villingen-Schwenningen",
+      "veranstaltungsort": "Neckarhalle | Stadthalle VS-Schwenningen",
+      "land": "DE",
+      "eintritt": 63,
+      "eintritt_text": "ab 63,70 €",
+      "musik": [
+        "Mittelalter / Folk"
+      ],
+      "bands": [
+        "Cornamusa"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Pipe Rock und Irish Dance Show.",
+      "quelle": "mvp.de VS – Konzerte",
+      "link": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/konzerte/"
+    },
+    {
+      "id": "ev-qe5267",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.5397247,
+      "lon": 9.2831201,
+      "km": 81,
+      "fahrzeit_min": 87,
+      "titel": "Viva la Vida - A Tribute to Coldplay",
+      "art": "Konzert",
+      "start": "2027-03-13",
+      "ende": "2027-03-13",
+      "ort": "Metzingen",
+      "veranstaltungsort": "Stadthalle",
+      "land": "DE",
+      "eintritt": 30,
+      "eintritt_text": "ab 30 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "Viva la Vida"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Tribute-Show für die Band Coldplay.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
     },
     {
       "id": "ev-cirk9y",
@@ -612,21 +1540,164 @@
       "ort": "Konstanz",
       "veranstaltungsort": "Kulturladen Konstanz",
       "land": "DE",
-      "eintritt": 32.9,
+      "eintritt": 32,
       "eintritt_text": "ab 32,90 €",
+      "musik": [
+        "Rock",
+        "Pop"
+      ],
+      "bands": [
+        "Voodoo Jürgens",
+        "die Ansa Panier"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Konzert von Voodoo Jürgens.",
+      "quelle": "mvp.de Konstanz (Seite 2)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
+    },
+    {
+      "id": "ev-1erahvw",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "Laith Al-Deen - 2 vor Weihnachten",
+      "art": "Konzert",
+      "start": "2027-03-18",
+      "ende": "2027-03-18",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T3",
+      "land": "DE",
+      "eintritt": 40.4,
+      "eintritt_text": "ab 40,40 €",
+      "musik": [
+        "Pop"
+      ],
+      "bands": [
+        "Laith Al-Deen"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Konzert von Laith Al-Deen.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-189yz0e",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.063152,
+      "lon": 8.4929618,
+      "km": 3,
+      "fahrzeit_min": 8,
+      "titel": "Paul Potts - 20. Bühnenjubiläum",
+      "art": "Konzert",
+      "start": "2027-03-21",
+      "ende": "2027-03-21",
+      "ort": "Villingen-Schwenningen",
+      "veranstaltungsort": "Franziskaner Konzerthaus",
+      "land": "DE",
+      "eintritt": 41,
+      "eintritt_text": "ab 41,50 €",
+      "musik": [],
+      "bands": [
+        "Paul Potts"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Jubiläumskonzert von Paul Potts.",
+      "quelle": "mvp.de VS – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-10vbero",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Matthäuspassion",
+      "art": "Konzert",
+      "start": "2027-03-21",
+      "ende": "2027-03-21",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Münster",
+      "land": "DE",
+      "eintritt": 35,
+      "eintritt_text": "ab 35 €",
+      "musik": [],
+      "bands": [
+        "Vokalensemble Konstanz"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Aufführung der Matthäuspassion.",
+      "quelle": "mvp.de Konstanz (Seite 2)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
+    },
+    {
+      "id": "ev-1pjnwyl",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "Jools Holland & band",
+      "art": "Konzert",
+      "start": "2027-03-23",
+      "ende": "2027-03-23",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T2",
+      "land": "DE",
+      "eintritt": 35.7,
+      "eintritt_text": "ab 35,70 €",
+      "musik": [
+        "Jazz / Blues"
+      ],
+      "bands": [
+        "Jools Holland & band"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Konzert von Jools Holland & band.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-1wps7gu",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "Sophie Hunger & Ensemble - Frühjahrstour",
+      "art": "Konzert",
+      "start": "2027-03-28",
+      "ende": "2027-03-28",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T1",
+      "land": "DE",
+      "eintritt": 51.4,
+      "eintritt_text": "ab 51,40 €",
       "musik": [
         "Pop",
         "Rock"
       ],
       "bands": [
-        "Voodoo Jürgens & die Ansa Panier"
+        "Sophie Hunger & Ensemble"
       ],
       "mehrtaegig": false,
       "camping": false,
       "kinder": null,
-      "beschreibung": "Voodoo Jürgens & die Ansa Panier treten live im Kulturladen Konstanz auf.",
-      "quelle": "mvp.de Konstanz (Seite 2)",
-      "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
+      "beschreibung": "Konzert im Rahmen der Frühjahrstour.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
     },
     {
       "id": "ev-j2n6pu",
@@ -642,11 +1713,11 @@
       "ort": "Konstanz",
       "veranstaltungsort": "Kulturladen Konstanz",
       "land": "DE",
-      "eintritt": 31.9,
+      "eintritt": 31,
       "eintritt_text": "ab 31,90 €",
       "musik": [
-        "Pop",
-        "Rock"
+        "Rock",
+        "Pop"
       ],
       "bands": [
         "herbst"
@@ -654,7 +1725,7 @@
       "mehrtaegig": false,
       "camping": false,
       "kinder": null,
-      "beschreibung": "Konzert von herbst im Rahmen der tourdrama 2027 im Kulturladen.",
+      "beschreibung": "Konzert der Band herbst.",
       "quelle": "mvp.de Konstanz (Seite 2)",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
     },
@@ -672,11 +1743,11 @@
       "ort": "Konstanz",
       "veranstaltungsort": "Kulturladen Konstanz",
       "land": "DE",
-      "eintritt": 27.4,
+      "eintritt": 27,
       "eintritt_text": "ab 27,40 €",
       "musik": [
-        "Pop",
-        "Rock"
+        "Rock",
+        "Pop"
       ],
       "bands": [
         "Make A Move"
@@ -684,7 +1755,7 @@
       "mehrtaegig": false,
       "camping": false,
       "kinder": null,
-      "beschreibung": "Make A Move tritt live im Kulturladen Konstanz auf.",
+      "beschreibung": "Konzert von Make A Move.",
       "quelle": "mvp.de Konstanz (Seite 2)",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
     },
@@ -702,11 +1773,11 @@
       "ort": "Konstanz",
       "veranstaltungsort": "Kulturladen Konstanz",
       "land": "DE",
-      "eintritt": 39.95,
+      "eintritt": 39,
       "eintritt_text": "ab 39,95 €",
       "musik": [
-        "Pop",
-        "Rock"
+        "Rock",
+        "Pop"
       ],
       "bands": [
         "RAUM27"
@@ -714,7 +1785,7 @@
       "mehrtaegig": false,
       "camping": false,
       "kinder": null,
-      "beschreibung": "RAUM27 spielt ein Live-Konzert im Kulturladen Konstanz.",
+      "beschreibung": "Konzert von RAUM27.",
       "quelle": "mvp.de Konstanz (Seite 2)",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
     },
@@ -730,12 +1801,13 @@
       "start": "2027-04-13",
       "ende": "2027-04-13",
       "ort": "Konstanz",
-      "veranstaltungsort": "Bodenseeforum, KONSTANZ",
+      "veranstaltungsort": "Bodenseeforum",
       "land": "DE",
       "eintritt": 42,
       "eintritt_text": "ab 42 €",
       "musik": [
-        "Rock"
+        "Rock",
+        "Pop"
       ],
       "bands": [
         "One Vision Band"
@@ -743,7 +1815,93 @@
       "mehrtaegig": false,
       "camping": false,
       "kinder": null,
-      "beschreibung": "Eine Queen-Tribute-Show mit der One Vision Band im Bodenseeforum.",
+      "beschreibung": "Queen Tribute Show.",
+      "quelle": "mvp.de Konstanz (Seite 2)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
+    },
+    {
+      "id": "ev-13s18r0",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "SÖHNE MANNHEIMS - UNKAPUTT // BEST OF-TOUR 2027",
+      "art": "Konzert",
+      "start": "2027-04-14",
+      "ende": "2027-04-14",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T1",
+      "land": "DE",
+      "eintritt": 64.95,
+      "eintritt_text": "ab 64,95 €",
+      "musik": [
+        "Pop"
+      ],
+      "bands": [
+        "Söhne Mannheims"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Best-of-Tour der Söhne Mannheims.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-3ri6ry",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.07506,
+      "lon": 8.6362987,
+      "km": 13,
+      "fahrzeit_min": 21,
+      "titel": "Stuttgarter Philharmoniker & Soul Diamonds",
+      "art": "Konzert",
+      "start": "2027-04-16",
+      "ende": "2027-04-16",
+      "ort": "Trossingen",
+      "veranstaltungsort": "Dr.-Ernst-Hohner-Konzerthaus",
+      "land": "DE",
+      "eintritt": 18,
+      "eintritt_text": "ab 18,60 €",
+      "musik": [],
+      "bands": [
+        "Stuttgarter Philharmoniker",
+        "Soul Diamonds"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Gemeinsames Konzert.",
+      "quelle": "mvp.de VS – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-2atp9i",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "HGich.T Live + Acid Aftershow - 30 JAHRE TOUR",
+      "art": "Konzert",
+      "start": "2027-04-16",
+      "ende": "2027-04-16",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 31,
+      "eintritt_text": "ab 31,80 €",
+      "musik": [
+        "Elektro"
+      ],
+      "bands": [
+        "HGich.T"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Konzert von HGich.T.",
       "quelle": "mvp.de Konstanz (Seite 2)",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
     },
@@ -761,11 +1919,11 @@
       "ort": "Konstanz",
       "veranstaltungsort": "Kulturladen Konstanz",
       "land": "DE",
-      "eintritt": 40.5,
+      "eintritt": 40,
       "eintritt_text": "ab 40,50 €",
       "musik": [
-        "Pop",
-        "Rock"
+        "Rock",
+        "Pop"
       ],
       "bands": [
         "Fortuna Ehrenfeld"
@@ -773,9 +1931,39 @@
       "mehrtaegig": false,
       "camping": false,
       "kinder": null,
-      "beschreibung": "Fortuna Ehrenfeld feiert ihr 10-jähriges Jubiläum mit einem Konzert im Kulturladen.",
+      "beschreibung": "Jubiläumskonzert von Fortuna Ehrenfeld.",
       "quelle": "mvp.de Konstanz (Seite 2)",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
+    },
+    {
+      "id": "ev-1b60k24",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "CELEBRATING MEAT LOAF - 50 Years Bat Out Of Hell Album",
+      "art": "Konzert",
+      "start": "2027-04-22",
+      "ende": "2027-04-22",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T1",
+      "land": "DE",
+      "eintritt": 46.9,
+      "eintritt_text": "ab 46,90 €",
+      "musik": [
+        "Rock"
+      ],
+      "bands": [
+        "The Neverland Express",
+        "Andrew Polec"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Jubiläumsshow zum 50-jährigen Bestehen des Albums Bat Out Of Hell.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
     },
     {
       "id": "ev-151u8c0",
@@ -785,17 +1973,17 @@
       "km": 69,
       "fahrzeit_min": 56,
       "titel": "Bergitta Victor Trio - New Chapter Tour",
-      "art": "Festival",
+      "art": "Konzert",
       "start": "2027-04-23",
       "ende": "2027-04-23",
       "ort": "Uhldingen-Mühlhofen",
-      "veranstaltungsort": "Alte Fabrik Mühlhofen, Uhldingen-Mühlhofen",
+      "veranstaltungsort": "Alte Fabrik Mühlhofen",
       "land": "DE",
       "eintritt": 18,
       "eintritt_text": "ab 18 €",
       "musik": [
-        "Pop",
-        "Rock"
+        "Rock",
+        "Pop"
       ],
       "bands": [
         "Bergitta Victor Trio"
@@ -803,9 +1991,38 @@
       "mehrtaegig": false,
       "camping": false,
       "kinder": null,
-      "beschreibung": "Das Bergitta Victor Trio tritt im Rahmen der New Chapter Tour in der Alten Fabrik Mühlhofen auf.",
+      "beschreibung": "Konzert des Bergitta Victor Trios.",
       "quelle": "mvp.de Konstanz – Feste/Festivals/Märkte",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-mweakk",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "DOTA & das klitzekleine Orchester - Unplugged",
+      "art": "Konzert",
+      "start": "2027-04-23",
+      "ende": "2027-04-23",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T1",
+      "land": "DE",
+      "eintritt": 46.3,
+      "eintritt_text": "ab 46,30 €",
+      "musik": [
+        "Pop"
+      ],
+      "bands": [
+        "Dota & das klitzekleine Orchester"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Unplugged-Konzert von Dota & das klitzekleine Orchester.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
     },
     {
       "id": "ev-jnc74t",
@@ -821,11 +2038,11 @@
       "ort": "Konstanz",
       "veranstaltungsort": "Kulturladen Konstanz",
       "land": "DE",
-      "eintritt": 19.7,
+      "eintritt": 19,
       "eintritt_text": "ab 19,70 €",
       "musik": [
-        "Pop",
-        "Rock"
+        "Rock",
+        "Pop"
       ],
       "bands": [
         "Larifari"
@@ -833,9 +2050,244 @@
       "mehrtaegig": false,
       "camping": false,
       "kinder": true,
-      "beschreibung": "Ein Familienkonzert mit Larifari im Kulturladen Konstanz.",
+      "beschreibung": "Familienkonzert von Larifari.",
       "quelle": "mvp.de Konstanz (Seite 2)",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
+    },
+    {
+      "id": "ev-1lb2e75",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Münsterkonzert - Jugendkantorei Konstanz",
+      "art": "Konzert",
+      "start": "2027-04-25",
+      "ende": "2027-04-25",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Münster",
+      "land": "DE",
+      "eintritt": 12,
+      "eintritt_text": "ab 12 €",
+      "musik": [],
+      "bands": [
+        "Jugendkantorei Konstanz"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Konzert der Jugendkantorei Konstanz.",
+      "quelle": "mvp.de Konstanz (Seite 2)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
+    },
+    {
+      "id": "ev-wo1nen",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 47.659216,
+      "lon": 9.1750718,
+      "km": 70,
+      "fahrzeit_min": 63,
+      "titel": "Jamaram Meets Jahcoustix - Support: Yuli - Welcome To Arunga Tour 2027",
+      "art": "Konzert",
+      "start": "2027-04-29",
+      "ende": "2027-04-29",
+      "ort": "Konstanz",
+      "veranstaltungsort": "Kulturladen Konstanz",
+      "land": "DE",
+      "eintritt": 34,
+      "eintritt_text": "ab 34 €",
+      "musik": [],
+      "bands": [
+        "Jamaram",
+        "Jahcoustix",
+        "Yuli"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Konzert im Kulturladen Konstanz.",
+      "quelle": "mvp.de Konstanz (Seite 2)",
+      "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
+    },
+    {
+      "id": "ev-whz3ph",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.1678244,
+      "lon": 8.626979,
+      "km": 17,
+      "fahrzeit_min": 28,
+      "titel": "Ian Paice & Purpendicular",
+      "art": "Konzert",
+      "start": "2027-05-01",
+      "ende": "2027-05-01",
+      "ort": "Rottweil",
+      "veranstaltungsort": "Alte Stallhalle",
+      "land": "DE",
+      "eintritt": 40,
+      "eintritt_text": "ab 40 €",
+      "musik": [
+        "Rock"
+      ],
+      "bands": [
+        "Ian Paice",
+        "Purpendicular"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Konzert im Rahmen des 39. Jazzfest Rottweil.",
+      "quelle": "mvp.de VS – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-1unmas9",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.5203263,
+      "lon": 9.053596,
+      "km": 67,
+      "fahrzeit_min": 69,
+      "titel": "Leslie Mandoki - Sehnsucht nach Freiheit – Club Sessions",
+      "art": "Konzert",
+      "start": "2027-05-01",
+      "ende": "2027-05-01",
+      "ort": "Tübingen",
+      "veranstaltungsort": "Sudhaus, Großer Saal",
+      "land": "DE",
+      "eintritt": 46.9,
+      "eintritt_text": "ab 46,90 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "Leslie Mandoki"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Club Sessions von Leslie Mandoki.",
+      "quelle": "mvp.de Tübingen – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/tuebingen/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-1dyt8yf",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "Auf ein Lied, Wolle!",
+      "art": "Konzert",
+      "start": "2027-05-02",
+      "ende": "2027-05-02",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T2",
+      "land": "DE",
+      "eintritt": 32.5,
+      "eintritt_text": "ab 32,50 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "Cherry Gehring und Band"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Musikalischer Abend mit Cherry Gehring und Band.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-lozbvi",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "TOMMY EMMANUEL CGP - Living In The Light Tour",
+      "art": "Konzert",
+      "start": "2027-05-02",
+      "ende": "2027-05-02",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T1",
+      "land": "DE",
+      "eintritt": 49.9,
+      "eintritt_text": "ab 49,90 €",
+      "musik": [
+        "Pop",
+        "Rock"
+      ],
+      "bands": [
+        "Tommy Emmanuel",
+        "Trey Hensley"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Konzert von Tommy Emmanuel im Rahmen seiner Living In The Light Tour.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-60ero7",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.1678244,
+      "lon": 8.626979,
+      "km": 17,
+      "fahrzeit_min": 28,
+      "titel": "Global Kryner",
+      "art": "Konzert",
+      "start": "2027-05-05",
+      "ende": "2027-05-05",
+      "ort": "Rottweil",
+      "veranstaltungsort": "Alte Stallhalle",
+      "land": "DE",
+      "eintritt": 34,
+      "eintritt_text": "ab 34 €",
+      "musik": [
+        "Pop"
+      ],
+      "bands": [
+        "Global Kryner"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Konzert im Rahmen des 39. Jazzfest Rottweil.",
+      "quelle": "mvp.de VS – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-u1typo",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "MONO INC. - Symphonic Tour 2027",
+      "art": "Konzert",
+      "start": "2027-05-06",
+      "ende": "2027-05-06",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T1",
+      "land": "DE",
+      "eintritt": 56.95,
+      "eintritt_text": "ab 56,95 €",
+      "musik": [
+        "Rock"
+      ],
+      "bands": [
+        "Mono Inc."
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Symphonic Tour 2027 von Mono Inc.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
     },
     {
       "id": "ev-14957kf",
@@ -862,9 +2314,129 @@
       "mehrtaegig": false,
       "camping": false,
       "kinder": null,
-      "beschreibung": "Die Jazzrausch Bigband präsentiert ihr Programm 'Euphoria' im Kulturladen Konstanz.",
+      "beschreibung": "Konzert der Jazzrausch Bigband.",
       "quelle": "mvp.de Konstanz (Seite 2)",
       "link": "https://www.mvp.de/konstanz/veranstaltungen/?from=40"
+    },
+    {
+      "id": "ev-jw2az",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.1678244,
+      "lon": 8.626979,
+      "km": 17,
+      "fahrzeit_min": 28,
+      "titel": "Al Di Meola Acoustic Trio",
+      "art": "Konzert",
+      "start": "2027-05-08",
+      "ende": "2027-05-08",
+      "ort": "Rottweil",
+      "veranstaltungsort": "Alte Stallhalle",
+      "land": "DE",
+      "eintritt": 44,
+      "eintritt_text": "ab 44 €",
+      "musik": [
+        "Jazz / Blues"
+      ],
+      "bands": [
+        "Al Di Meola Acoustic Trio"
+      ],
+      "mehrtaegig": false,
+      "camping": null,
+      "kinder": null,
+      "beschreibung": "Konzert im Rahmen des 39. Jazzfest Rottweil.",
+      "quelle": "mvp.de VS – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/villingen-schwenningen/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-l63ekc",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "Quadro Nuevo - 30 Years around the World",
+      "art": "Konzert",
+      "start": "2027-05-12",
+      "ende": "2027-05-12",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T1",
+      "land": "DE",
+      "eintritt": 46.5,
+      "eintritt_text": "ab 46,50 €",
+      "musik": [
+        "Jazz / Blues"
+      ],
+      "bands": [
+        "Quadro Nuevo"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Jubiläumskonzert 30 Jahre Quadro Nuevo.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-1wcmqh8",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "Electric Light Orchestra & Cutting Crew - Experience",
+      "art": "Konzert",
+      "start": "2027-05-15",
+      "ende": "2027-05-15",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T1",
+      "land": "DE",
+      "eintritt": 42.9,
+      "eintritt_text": "ab 42,90 €",
+      "musik": [
+        "Rock",
+        "Pop"
+      ],
+      "bands": [
+        "Electric Light Orchestra",
+        "Cutting Crew",
+        "Phil Bates"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Konzert mit Electric Light Orchestra & Cutting Crew Experience.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
+    },
+    {
+      "id": "ev-aajyhy",
+      "erfasst_am": "2026-12-04T07:35:45.485Z",
+      "lat": 48.7784485,
+      "lon": 9.1800132,
+      "km": 96,
+      "fahrzeit_min": 87,
+      "titel": "The Musical Box - ....and then there was PHIL...",
+      "art": "Konzert",
+      "start": "2027-06-02",
+      "ende": "2027-06-02",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Theaterhaus - T1",
+      "land": "DE",
+      "eintritt": 65.7,
+      "eintritt_text": "ab 65,70 €",
+      "musik": [
+        "Rock",
+        "Pop"
+      ],
+      "bands": [
+        "The Musical Box"
+      ],
+      "mehrtaegig": false,
+      "camping": false,
+      "kinder": null,
+      "beschreibung": "Konzert von The Musical Box.",
+      "quelle": "mvp.de Stuttgart – Feste/Festivals/Märkte",
+      "link": "https://www.mvp.de/stuttgart/veranstaltungen/feste-festivals-maerkte/"
     }
   ]
 }
