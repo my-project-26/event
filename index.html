@@ -238,6 +238,7 @@
   </div>
 
   <div class="quick" id="quick" role="group" aria-label="Zeitraum">
+    <button data-zeit="heute">Heute</button>
     <button data-zeit="dieses-we">Dieses Wochenende</button>
     <button data-zeit="naechstes-we">Nächstes Wochenende</button>
     <button data-zeit="30-tage">Nächste 30 Tage</button>
@@ -459,6 +460,7 @@
       var r = weekendRange(state.zeit === "dieses-we" ? 0 : 1);
       return { from: r.from < today ? today : r.from, to: r.to };
     }
+    if (state.zeit === "heute") return { from: today, to: today };
     if (state.zeit === "30-tage") return { from: today, to: addDays(today, 30) };
     return { from: today, to: null };
   }
@@ -494,6 +496,9 @@
     if (state.zeit === "dieses-we" || state.zeit === "naechstes-we") {
       var r = weekendRange(state.zeit === "dieses-we" ? 0 : 1);
       if (!overlaps(e, r.from, r.to)) return "no";
+      if (e.nicht_taeglich) maybe = true;
+    } else if (state.zeit === "heute") {
+      if (!overlaps(e, today, today)) return "no";
       if (e.nicht_taeglich) maybe = true;
     } else if (state.zeit === "30-tage") {
       if (!overlaps(e, today, addDays(today, 30))) return "no";
