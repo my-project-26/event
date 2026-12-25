@@ -80,6 +80,24 @@
     color: #fff;
   }
 
+  .datum {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .datum svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .datum input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; font-size: 16px; cursor: pointer; }
+  .datum:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .datum.aktiv { background: var(--accent); border-color: var(--accent); color: #fff; }
+
   .wer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
   .wer button {
     border: 1px solid var(--line);
@@ -243,6 +261,7 @@
     <button data-zeit="naechstes-we">Nächstes Wochenende</button>
     <button data-zeit="30-tage">Nächste 30 Tage</button>
     <button data-zeit="alle">Alle</button>
+    <label class="datum" id="datumFeld"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.500 10h17M8 2.800v4M16 2.800v4"/></svg><span id="datumText">Datum wählen</span><input type="date" id="datum" aria-label="Bestimmtes Datum wählen"></label>
   </div>
 
   <details class="filters" id="filters">
@@ -320,7 +339,7 @@
   var ARTEN = ["Stadtfest", "Dorffest", "Festival", "Konzert", "Jahrmarkt / Volksfest", "Lichter & Shows", "Markt", "Spezial / Brauchtum", "Familie & Kinder", "Bühne & Kino", "Ausflug & Führung", "Genuss", "Sport & Eis", "Ausstellung"];
   var MUSIK_DEFAULT = ["Cover / Party", "Rock", "Mittelalter / Folk", "Schlager", "Blasmusik", "Pop"];
   var LAENDER = { DE: "Deutschland", CH: "Schweiz", AT: "Österreich" };
-  var RADIEN = [50, 100, 150, 200];
+  var RADIEN = [10, 50, 100, 150, 200];
   var SEASONS = [
     { key: "fruehling", label: "Frühling", months: [3, 4, 5] },
     { key: "sommer", label: "Sommer", months: [6, 7, 8] },
@@ -364,6 +383,7 @@
     return {
       wer: load("eventfinder_wer", "alle"),
       zeit: "alle",
+      tag: "",
       radius: defaultRadius(),
       arten: new Set(),
       musik: new Set(),
@@ -461,6 +481,7 @@
       return { from: r.from < today ? today : r.from, to: r.to };
     }
     if (state.zeit === "heute") return { from: today, to: today };
+    if (state.zeit === "tag") { var g = parseDate(state.tag); return { from: g, to: g }; }
     if (state.zeit === "30-tage") return { from: today, to: addDays(today, 30) };
     return { from: today, to: null };
   }
@@ -499,6 +520,10 @@
       if (e.nicht_taeglich) maybe = true;
     } else if (state.zeit === "heute") {
       if (!overlaps(e, today, today)) return "no";
+      if (e.nicht_taeglich) maybe = true;
+    } else if (state.zeit === "tag") {
+      var tag = parseDate(state.tag);
+      if (!overlaps(e, tag, tag)) return "no";
       if (e.nicht_taeglich) maybe = true;
     } else if (state.zeit === "30-tage") {
       if (!overlaps(e, today, addDays(today, 30))) return "no";
@@ -704,6 +729,12 @@
     btns.forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-zeit") === state.zeit ? "true" : "false");
     });
+    var amTag = state.zeit === "tag", feld = document.getElementById("datum"), h = startOfToday();
+    if (!amTag) state.tag = "";
+    if (feld.value !== state.tag) feld.value = state.tag;
+    feld.min = h.getFullYear() + "-" + String(h.getMonth() + 1).padStart(2, "0") + "-" + String(h.getDate()).padStart(2, "0");
+    document.getElementById("datumText").textContent = amTag ? fmtDate(parseDate(state.tag), true) : "Datum wählen";
+    document.getElementById("datumFeld").classList.toggle("aktiv", amTag);
   }
 
   function buildAll() {
@@ -711,7 +742,7 @@
       function () { return state.zeit; },
       function (v) { state.zeit = (state.zeit === v) ? "alle" : v; });
 
-    buildSingleChips("radiusChips", RADIEN.map(function (r) { return { key: r, label: r + " km" }; }),
+    buildSingleChips("radiusChips", RADIEN.map(function (r) { return { key: r, label: r === 10 ? "10 km (Stadt)" : r + " km" }; }),
       function () { return state.radius; },
       function (v) { state.radius = v; });
 
@@ -750,6 +781,18 @@
     var b = ev.target.closest("button");
     if (!b) return;
     state.zeit = b.getAttribute("data-zeit");
+    sichtbar = SEITE;
+    buildAll();
+    render();
+  });
+
+  // Bestimmtes Datum: Kalender öffnen, Auswahl übernehmen, leeres Feld hebt den Filter auf
+  document.getElementById("datum").addEventListener("click", function (ev) {
+    try { ev.target.showPicker(); } catch (e) { /* der Browser öffnet den Kalender selbst */ }
+  });
+  document.getElementById("datum").addEventListener("change", function (ev) {
+    state.tag = ev.target.value;
+    state.zeit = state.tag ? "tag" : "alle";
     sichtbar = SEITE;
     buildAll();
     render();
