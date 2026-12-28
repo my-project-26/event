@@ -1,0 +1,23 @@
+{
+  "events": [
+    {
+      "id": "extra-powerage-2026-12-30",
+      "erfasst_am": "2026-12-28T18:00:00.000Z",
+      "titel": "POWERAGE – AC/DC Tribute Band",
+      "start": "2026-12-30",
+      "ende": "2026-12-30",
+      "zeit": "20:00 Uhr",
+      "ort": "Grünkraut",
+      "veranstaltungsort": "Pfarrstadel, Kirchweg 21",
+      "land": "DE",
+      "lat": 47.746,
+      "lon": 9.655,
+      "km": 96,
+      "art": "Konzert",
+      "musik": ["Rock", "Cover / Party"],
+      "beschreibung": "AC/DC Tribute Band",
+      "quelle": "powerage-acdc.de",
+      "link": "https://www.powerage-acdc.de/coverband-dates.html"
+    }
+  ]
+}

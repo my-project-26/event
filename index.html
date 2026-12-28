@@ -98,7 +98,10 @@
   .datum:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
   .datum.aktiv { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  .wer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .wer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+  @media (max-width: 599px) { .wer { grid-template-columns: repeat(2, 1fr); } }
+  .coverwahl { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .coverwahl[hidden] { display: none; }
   .wer button {
     border: 1px solid var(--line);
     background: var(--card);
@@ -253,12 +256,16 @@
     <button data-wer="alle">Alles<small>kein Filter</small></button>
     <button data-wer="paar">Zu zweit<small>für Paare</small></button>
     <button data-wer="kinder">Mit Kindern<small>5 bis 10 Jahre</small></button>
+    <button data-wer="cover">Coverbands<small>Cover &amp; Tribute live</small></button>
   </div>
+
+  <div class="coverwahl" id="coverwahl" role="group" aria-label="Coverbands eingrenzen" hidden></div>
 
   <div class="quick" id="quick" role="group" aria-label="Zeitraum">
     <button data-zeit="heute">Heute</button>
     <button data-zeit="dieses-we">Dieses Wochenende</button>
     <button data-zeit="naechstes-we">Nächstes Wochenende</button>
+    <button data-zeit="10-tage">Nächste 10 Tage</button>
     <button data-zeit="30-tage">Nächste 30 Tage</button>
     <button data-zeit="alle">Alle</button>
     <label class="datum" id="datumFeld"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.500 10h17M8 2.800v4M16 2.800v4"/></svg><span id="datumText">Datum wählen</span><input type="date" id="datum" aria-label="Bestimmtes Datum wählen"></label>
@@ -360,6 +367,21 @@
   ];
   var WOCHENTAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 
+  // Coverbands erkennen: am Wortlaut oder am Namen der Band. Neue Bands einfach bei COVER_NAMEN ergänzen
+  var COVER_WORTE = /\bcover(s|band|bands|rock|show)?\b|tribute?\b|performed by|performing the music/i;
+  var COVER_NAMEN = /stahlzeit|full moon fever|hole full of love|abba gold|best of pink floyd|the rock legend|celebrating meat loaf|purpendicular|the musical box|one vision band|bounce unplugged/i;
+  var COVER_NICHT = /string quartet|streichquartett|kerzenschein|lichterglanz|einaudi|tribute concert for|keine cover/i;
+  var COVER_ROCK = /rammstein|stahlzeit|ac\/?dc|metallica|queen|bon jovi|dire straits|pink floyd|clapton|eagles|meat loaf|purpendicular|musical box|rock legend|full moon fever/i;
+  function erkenneCover(e) {
+    var text = [e.titel, e.beschreibung, (e.bands || []).join(" ")].join(" ");
+    var konzert = e.art === "Konzert" || e.art === "Festival";
+    e._cover = konzert && !COVER_NICHT.test(text) && (COVER_WORTE.test(text) || COVER_NAMEN.test(text));
+    if (!e._cover) return;
+    e.musik = (e.musik || []).slice();
+    if (e.musik.indexOf("Cover / Party") === -1) e.musik.push("Cover / Party");
+    if (COVER_ROCK.test(text) && e.musik.indexOf("Rock") === -1) e.musik.push("Rock");
+  }
+
   // ---------- Speicher (Favoriten, letzter Besuch) ----------
   function load(key, fallback) {
     try {
@@ -382,6 +404,7 @@
   function defaultState() {
     return {
       wer: load("eventfinder_wer", "alle"),
+      nurRock: load("eventfinder_nurrock", false),
       zeit: "alle",
       tag: "",
       radius: defaultRadius(),
@@ -482,6 +505,7 @@
     }
     if (state.zeit === "heute") return { from: today, to: today };
     if (state.zeit === "tag") { var g = parseDate(state.tag); return { from: g, to: g }; }
+    if (state.zeit === "10-tage") return { from: today, to: addDays(today, 10) };
     if (state.zeit === "30-tage") return { from: today, to: addDays(today, 30) };
     return { from: today, to: null };
   }
@@ -511,6 +535,15 @@
       if (w !== true) maybe = true;
     }
 
+    // Rubrik Coverbands: sicher erkannte Bands zuerst, andere Rockkonzerte nur als "vielleicht"
+    if (state.wer === "cover") {
+      var rock = (e.musik || []).indexOf("Rock") !== -1;
+      if (e._cover) {
+        if (state.nurRock && !rock) return "no";
+      } else if (e.art === "Konzert" && rock && e.musik.indexOf("Klassik") === -1) maybe = true;
+      else return "no";
+    }
+
     if (e._ende < today) return "no";
 
     // Zeitraum
@@ -525,6 +558,8 @@
       var tag = parseDate(state.tag);
       if (!overlaps(e, tag, tag)) return "no";
       if (e.nicht_taeglich) maybe = true;
+    } else if (state.zeit === "10-tage") {
+      if (!overlaps(e, today, addDays(today, 10))) return "no";
     } else if (state.zeit === "30-tage") {
       if (!overlaps(e, today, addDays(today, 30))) return "no";
     } else if (seasonOf(state.zeit)) {
@@ -669,12 +704,12 @@
       if (yes.length) html += '<div class="list">' + yes.slice(0, sichtbar).map(function (e) { return cardHtml(e, false); }).join("") + '</div>';
       if (yes.length > sichtbar) html += '<button class="mehr" id="mehr" type="button">Weitere ' + Math.min(SEITE, yes.length - sichtbar) + ' anzeigen</button>';
       if (maybe.length && yes.length <= sichtbar) {
-        html += '<h2 class="section-title">Vielleicht passend<small>Hier fehlt eine Angabe, nach der du filterst (z. B. Eintritt oder ob es für Kinder passt), oder das Event findet nicht an jedem Tag statt.</small></h2>';
+        html += '<h2 class="section-title">' + (state.wer === "cover" ? "Weitere Rockkonzerte<small>Hier steht nicht dabei, ob die Band covert. Ein Blick auf die Quelle lohnt sich.</small></h2>" : 'Vielleicht passend<small>Hier fehlt eine Angabe, nach der du filterst (z. B. Eintritt oder ob es für Kinder passt), oder das Event findet nicht an jedem Tag statt.</small></h2>');
         html += '<div class="list">' + maybe.slice(0, SEITE).map(function (e) { return cardHtml(e, true); }).join("") + '</div>';
       }
     }
     document.getElementById("results").innerHTML = html;
-    document.getElementById("count").textContent = yes.length + (yes.length === 1 ? " Event" : " Events") + (maybe.length ? " + " + maybe.length + " vielleicht" : "");
+    document.getElementById("count").textContent = yes.length + (yes.length === 1 ? " Event" : " Events") + (maybe.length ? " + " + maybe.length + (state.wer === "cover" ? " weitere Rockkonzerte" : " vielleicht") : "");
     updateHint();
   }
 
@@ -722,6 +757,11 @@
   }
 
   function syncQuick() {
+    var cw = document.getElementById("coverwahl");
+    cw.hidden = state.wer !== "cover";
+    buildSingleChips("coverwahl", [{ key: false, label: "Alle Coverbands" }, { key: true, label: "Nur Rock" }],
+      function () { return state.nurRock; },
+      function (v) { state.nurRock = v; save("eventfinder_nurrock", v); sichtbar = SEITE; });
     document.querySelectorAll("#wer button").forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-wer") === state.wer ? "true" : "false");
     });
@@ -810,6 +850,7 @@
 
   document.getElementById("reset").addEventListener("click", function () {
     save("eventfinder_wer", "alle");
+    save("eventfinder_nurrock", false);
     state = defaultState();
     sichtbar = SEITE;
     buildAll();
@@ -838,11 +879,19 @@
       return r.json();
     })
     .then(function (data) {
+      // Von Hand ergänzte Termine. Fehlt die Datei, läuft die App ohne sie weiter
+      return fetch("extra.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .catch(function () { return {}; })
+        .then(function (x) { data.events = (data.events || []).concat(x.events || []); return data; });
+    })
+    .then(function (data) {
       meta = data.meta || {};
       events = (data.events || []).filter(function (e) { return e && e.start; }).map(function (e) {
         e._start = parseDate(e.start);
         e._ende = parseDate(e.ende || e.start);
         e._zeit = e.zeit || null;
+        erkenneCover(e);
         if (e.termine && e.termine.length) {
           e._tage = [{ d: e._start, z: e.zeit || null }].concat(e.termine.map(function (t) {
             var p = String(t).split("|");
