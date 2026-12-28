@@ -223,6 +223,161 @@
       "beschreibung": "Queen Tribute Show",
       "quelle": "regioactive.de",
       "link": "https://www.regioactive.de/konzert/forever-queen-performed-by-alive-friedrichshafen-graf-zeppelin-haus-2027-01-24-tickets-Lpx741hrsb"
+    },
+    {
+      "id": "extra-voelkerball-2027-01-15",
+      "erfasst_am": "2026-12-28T20:30:00.000Z",
+      "titel": "Völkerball – A Tribute to Rammstein",
+      "start": "2027-01-15",
+      "ende": "2027-01-15",
+      "zeit": "20:00 Uhr",
+      "ort": "Memmingen",
+      "veranstaltungsort": "Kaminwerk",
+      "land": "DE",
+      "lat": 47.985,
+      "lon": 10.17,
+      "km": 128,
+      "art": "Konzert",
+      "musik": [
+        "Rock",
+        "Cover / Party"
+      ],
+      "beschreibung": "Rammstein Tribute Band, „Zeig Dich“ Tour 2027",
+      "quelle": "headlinemusic.de",
+      "link": "https://headlinemusic.de/band/voelkerball/"
+    },
+    {
+      "id": "extra-dirtysaints-2027-01-30",
+      "erfasst_am": "2026-12-28T20:30:00.000Z",
+      "titel": "Dirty Saints beim Hexenball",
+      "start": "2027-01-30",
+      "ende": "2027-01-30",
+      "zeit": "20:45–01:00 Uhr",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Bürgerhaus Möhringen",
+      "land": "DE",
+      "lat": 48.725,
+      "lon": 9.149,
+      "km": 90,
+      "art": "Konzert",
+      "musik": [
+        "Rock",
+        "Cover / Party",
+        "Schlager"
+      ],
+      "beschreibung": "Coverband mit Rock, Pop und Schlager",
+      "quelle": "dirty-saints.de",
+      "link": "https://www.dirty-saints.de/konzerte"
+    },
+    {
+      "id": "extra-powerage-2027-02-13",
+      "erfasst_am": "2026-12-28T20:30:00.000Z",
+      "titel": "POWERAGE – AC/DC Tribute Band",
+      "start": "2027-02-13",
+      "ende": "2027-02-13",
+      "zeit": "21:00 Uhr",
+      "ort": "Ravensburg",
+      "veranstaltungsort": "Speicher 9",
+      "land": "DE",
+      "lat": 47.782,
+      "lon": 9.612,
+      "km": 91,
+      "art": "Konzert",
+      "musik": [
+        "Rock",
+        "Cover / Party"
+      ],
+      "beschreibung": "AC/DC Tribute Band",
+      "quelle": "powerage-acdc.de",
+      "link": "https://www.powerage-acdc.de/coverband-dates.html"
+    },
+    {
+      "id": "extra-powerage-2027-03-06",
+      "erfasst_am": "2026-12-28T20:30:00.000Z",
+      "titel": "POWERAGE – AC/DC Tribute Band",
+      "start": "2027-03-06",
+      "ende": "2027-03-06",
+      "zeit": "20:00 Uhr",
+      "ort": "Friedrichshafen",
+      "veranstaltungsort": "Bahnhof Fischbach",
+      "land": "DE",
+      "lat": 47.668,
+      "lon": 9.407,
+      "km": 83,
+      "art": "Konzert",
+      "musik": [
+        "Rock",
+        "Cover / Party"
+      ],
+      "beschreibung": "AC/DC Tribute Band",
+      "quelle": "powerage-acdc.de",
+      "link": "https://www.powerage-acdc.de/coverband-dates.html"
+    },
+    {
+      "id": "extra-noway-2027-03-13",
+      "erfasst_am": "2026-12-28T20:30:00.000Z",
+      "titel": "NoWay – Rocknacht der MF Wildsäu",
+      "start": "2027-03-13",
+      "ende": "2027-03-13",
+      "zeit": null,
+      "ort": "Klettgau",
+      "veranstaltungsort": "Gemeindehalle Erzingen, 79771 Klettgau",
+      "land": "DE",
+      "lat": 47.661,
+      "lon": 8.427,
+      "km": 44,
+      "art": "Konzert",
+      "musik": [
+        "Rock",
+        "Cover / Party"
+      ],
+      "beschreibung": "Hardrock-Coverband von der Schwäbischen Alb",
+      "quelle": "noway-rockt.de",
+      "link": "https://www.noway-rockt.de/"
+    },
+    {
+      "id": "extra-haggefugg-2027-04-01",
+      "erfasst_am": "2026-12-28T20:30:00.000Z",
+      "titel": "Haggefugg – Wahnsinn, Rock & Dudelsack Tour 2027",
+      "start": "2027-04-01",
+      "ende": "2027-04-01",
+      "zeit": "19:15 Uhr",
+      "ort": "Stuttgart",
+      "veranstaltungsort": "Im Wizemann",
+      "land": "DE",
+      "lat": 48.815,
+      "lon": 9.205,
+      "km": 100,
+      "art": "Konzert",
+      "musik": [
+        "Rock",
+        "Mittelalter / Folk"
+      ],
+      "beschreibung": "Mittelalterrock aus Köln",
+      "quelle": "haggefugg.de",
+      "link": "https://www.haggefugg.de/tour-2027"
+    },
+    {
+      "id": "extra-noway-2027-05-01",
+      "erfasst_am": "2026-12-28T20:30:00.000Z",
+      "titel": "NoWay – Bernlocher Maifest",
+      "start": "2027-05-01",
+      "ende": "2027-05-01",
+      "zeit": null,
+      "ort": "Hohenstein",
+      "veranstaltungsort": "Festzelt Bernloch, 72531 Hohenstein",
+      "land": "DE",
+      "lat": 48.352,
+      "lon": 9.337,
+      "km": 73,
+      "art": "Konzert",
+      "musik": [
+        "Rock",
+        "Cover / Party"
+      ],
+      "beschreibung": "Hardrock-Coverband von der Schwäbischen Alb",
+      "quelle": "noway-rockt.de",
+      "link": "https://www.noway-rockt.de/"
     }
   ]
 }
