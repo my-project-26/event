@@ -100,6 +100,9 @@
 
   .wer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
   @media (max-width: 599px) { .wer { grid-template-columns: repeat(2, 1fr); } }
+  .gebiet { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .gebiet select { flex: 1; min-width: 210px; max-width: 420px; border-radius: 999px; padding: 8px 14px; font-size: 16px; }
+  .gebiet select.aktiv { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
   .coverwahl { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
   .coverwahl[hidden] { display: none; }
   .wer button {
@@ -252,6 +255,11 @@
 <main>
   <div id="banner" class="banner" hidden></div>
 
+  <div class="gebiet" role="group" aria-label="Gebiet">
+    <button type="button" class="chip" id="nurVillingen" aria-pressed="false">Nur Villingen-Schwenningen</button>
+    <select id="gebiet" aria-label="Postleitzahlengebiet wählen"></select>
+  </div>
+
   <div class="wer" id="wer" role="group" aria-label="Für wen">
     <button data-wer="alle">Alles<small>kein Filter</small></button>
     <button data-wer="paar">Zu zweit<small>für Paare</small></button>
@@ -280,7 +288,7 @@
         <div class="chips" id="seasonChips"></div>
       </div>
 
-      <div class="group">
+      <div class="group" id="radiusGruppe">
         <h3>Entfernung (Luftlinie ab 78050)</h3>
         <div class="chips" id="radiusChips"></div>
       </div>
@@ -347,6 +355,28 @@
   var MUSIK_DEFAULT = ["Cover / Party", "Rock", "Mittelalter / Folk", "Schlager", "Blasmusik", "Pop"];
   var LAENDER = { DE: "Deutschland", CH: "Schweiz", AT: "Österreich" };
   var RADIEN = [10, 50, 100, 150, 200];
+  // Die 15 PLZ-Gebiete von Baden-Württemberg
+  var GEBIETE = [
+    ["78", "Villingen, Konstanz, Tuttlingen"], ["79", "Freiburg, Lörrach"], ["77", "Offenburg, Lahr"], ["72", "Tübingen, Reutlingen, Balingen"],
+    ["88", "Bodensee, Ravensburg, Biberach"], ["70", "Stuttgart"], ["71", "Böblingen, Ludwigsburg"], ["73", "Esslingen, Göppingen, Aalen"],
+    ["74", "Heilbronn, Schwäbisch Hall"], ["75", "Pforzheim, Calw"], ["76", "Karlsruhe, Baden-Baden"], ["68", "Mannheim"],
+    ["69", "Heidelberg"], ["89", "Ulm, Heidenheim"], ["97", "Bad Mergentheim, Wertheim"]
+  ];
+  // Nächstgelegene Postleitzahl zu den Koordinaten eines Termins, je Ort nur einmal berechnet
+  var plzMerker = {};
+  function plzGebiet(e, punkte) {
+    if (e.land && e.land !== "DE") return null;
+    if (e.lat == null || e.lon == null) return null;
+    var k = e.lat + "|" + e.lon;
+    if (k in plzMerker) return plzMerker[k];
+    var c = Math.cos(e.lat * Math.PI / 180), best = null, min = 0.05;
+    for (var i = 0; i < punkte.length; i++) {
+      var a = punkte[i][0] - e.lat, b = (punkte[i][1] - e.lon) * c, d = a * a + b * b;
+      if (d < min) { min = d; best = String(punkte[i][2]); }
+    }
+    return (plzMerker[k] = best);
+  }
+
   var SEASONS = [
     { key: "fruehling", label: "Frühling", months: [3, 4, 5] },
     { key: "sommer", label: "Sommer", months: [6, 7, 8] },
@@ -369,9 +399,9 @@
 
   // Coverbands erkennen: am Wortlaut oder am Namen der Band. Neue Bands einfach bei COVER_NAMEN ergänzen
   var COVER_WORTE = /\bcover(s|band|bands|rock|show)?\b|tribute?\b|performed by|performing the music/i;
-  var COVER_NAMEN = /stahlzeit|full moon fever|hole full of love|abba gold|best of pink floyd|the rock legend|celebrating meat loaf|purpendicular|the musical box|one vision band|bounce unplugged/i;
+  var COVER_NAMEN = /stahlzeit|full moon fever|hole full of love|abba gold|best of pink floyd|the rock legend|celebrating meat loaf|purpendicular|the musical box|one vision band|bounce unplugged|still in tune|bluesilk/i;
   var COVER_NICHT = /string quartet|streichquartett|kerzenschein|lichterglanz|einaudi|tribute concert for|keine cover/i;
-  var COVER_ROCK = /rammstein|stahlzeit|ac\/?dc|metallica|queen|bon jovi|dire straits|pink floyd|clapton|eagles|meat loaf|purpendicular|musical box|rock legend|full moon fever/i;
+  var COVER_ROCK = /rammstein|stahlzeit|ac\/?dc|metallica|queen|bon jovi|dire straits|pink floyd|clapton|eagles|meat loaf|purpendicular|musical box|rock legend|full moon fever|still in tune/i;
   function erkenneCover(e) {
     var text = [e.titel, e.beschreibung, (e.bands || []).join(" ")].join(" ");
     var konzert = e.art === "Konzert" || e.art === "Festival";
@@ -405,6 +435,7 @@
     return {
       wer: load("eventfinder_wer", "alle"),
       nurRock: load("eventfinder_nurrock", false),
+      gebiet: load("eventfinder_gebiet", "alle"),
       zeit: "alle",
       tag: "",
       radius: defaultRadius(),
@@ -566,8 +597,14 @@
       if (!inSeason(e, seasonOf(state.zeit))) return "no";
     }
 
+    // Gebiet: ist eins gewählt, zählt es statt der Entfernung
+    if (state.gebiet === "vs") {
+      if (!/villingen|schwenningen/i.test(e.ort || "")) return "no";
+    } else if (state.gebiet !== "alle") {
+      if (e._plz !== state.gebiet) return "no";
+    }
     // Entfernung
-    if (e.km == null) maybe = true;
+    else if (e.km == null) maybe = true;
     else if (e.km > state.radius) return "no";
 
     // Art
@@ -650,7 +687,7 @@
     if (e.land && e.land !== "DE") badges.push('<span class="badge">' + esc(LAENDER[e.land] || e.land) + '</span>');
 
     var metaParts = [esc(e.ort) + (e.veranstaltungsort ? ", " + esc(e.veranstaltungsort) : "")];
-    if (e.km != null) metaParts.push(e.km + " km");
+    if (e.km != null) metaParts.push(e.km + " km" + (state.gebiet === "alle" || state.gebiet === "vs" || state.gebiet === "78" ? "" : " ab Villingen"));
     var fz = fmtFahrzeit(e.fahrzeit_min);
     if (fz) metaParts.push(fz + " Fahrt");
 
@@ -699,7 +736,7 @@
 
     var html = "";
     if (!yes.length && !maybe.length) {
-      html = '<div class="empty">Keine Events für diese Auswahl. Probier einen größeren Radius oder einen anderen Zeitraum.</div>';
+      html = '<div class="empty">Keine Events für diese Auswahl. Probier ein anderes Gebiet, einen größeren Radius oder einen anderen Zeitraum.</div>';
     } else {
       if (yes.length) html += '<div class="list">' + yes.slice(0, sichtbar).map(function (e) { return cardHtml(e, false); }).join("") + '</div>';
       if (yes.length > sichtbar) html += '<button class="mehr" id="mehr" type="button">Weitere ' + Math.min(SEITE, yes.length - sichtbar) + ' anzeigen</button>';
@@ -716,7 +753,7 @@
   function updateHint() {
     var n = state.arten.size + state.musik.size + state.laender.size + state.extras.size +
       (state.eintritt !== "alle" ? 1 : 0) + (state.suche ? 1 : 0) + (seasonOf(state.zeit) ? 1 : 0);
-    document.getElementById("filterHint").textContent = "bis " + state.radius + " km" + (n ? " · " + n + " Filter aktiv" : "");
+    document.getElementById("filterHint").textContent = (state.gebiet === "alle" ? "bis " + state.radius + " km" : state.gebiet === "vs" ? "Villingen-Schwenningen" : "PLZ " + state.gebiet) + (n ? " · " + n + " Filter aktiv" : "");
   }
 
   // ---------- Chips ----------
@@ -769,6 +806,20 @@
     btns.forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-zeit") === state.zeit ? "true" : "false");
     });
+    // Gebietsauswahl mit Anzahl der kommenden Termine
+    var sel = document.getElementById("gebiet"), zahl = {}, heute = startOfToday();
+    events.forEach(function (e) {
+      var ende = e._tage ? e._tage[e._tage.length - 1].d : e._ende;
+      if (e._plz && ende >= heute) zahl[e._plz] = (zahl[e._plz] || 0) + 1;
+    });
+    sel.innerHTML = '<option value="alle">Alle PLZ-Gebiete</option>' + GEBIETE.map(function (g) {
+      var z = zahl[g[0]] || 0;
+      return '<option value="' + g[0] + '"' + (z || !events.length ? "" : " disabled") + '>' + g[0] + " – " + g[1] + (events.length ? (z ? " (" + z + ")" : " (folgt)") : "") + '</option>';
+    }).join("");
+    sel.value = state.gebiet === "vs" ? "alle" : state.gebiet;
+    sel.classList.toggle("aktiv", state.gebiet !== "alle" && state.gebiet !== "vs");
+    document.getElementById("nurVillingen").setAttribute("aria-pressed", state.gebiet === "vs" ? "true" : "false");
+    document.getElementById("radiusGruppe").hidden = state.gebiet !== "alle";
     var amTag = state.zeit === "tag", feld = document.getElementById("datum"), h = startOfToday();
     if (!amTag) state.tag = "";
     if (feld.value !== state.tag) feld.value = state.tag;
@@ -817,6 +868,16 @@
     render();
   });
 
+  function setzeGebiet(v) {
+    state.gebiet = v;
+    save("eventfinder_gebiet", v);
+    sichtbar = SEITE;
+    buildAll();
+    render();
+  }
+  document.getElementById("gebiet").addEventListener("change", function (ev) { setzeGebiet(ev.target.value); });
+  document.getElementById("nurVillingen").addEventListener("click", function () { setzeGebiet(state.gebiet === "vs" ? "alle" : "vs"); });
+
   document.getElementById("quick").addEventListener("click", function (ev) {
     var b = ev.target.closest("button");
     if (!b) return;
@@ -851,6 +912,7 @@
   document.getElementById("reset").addEventListener("click", function () {
     save("eventfinder_wer", "alle");
     save("eventfinder_nurrock", false);
+    save("eventfinder_gebiet", "alle");
     state = defaultState();
     sichtbar = SEITE;
     buildAll();
@@ -880,10 +942,14 @@
     })
     .then(function (data) {
       // Von Hand ergänzte Termine. Fehlt die Datei, läuft die App ohne sie weiter
-      return fetch("extra.json?t=" + Date.now(), { cache: "no-store" })
-        .then(function (r) { return r.ok ? r.json() : {}; })
-        .catch(function () { return {}; })
-        .then(function (x) { data.events = (data.events || []).concat(x.events || []); return data; });
+      function hole(url, opt) {
+        return fetch(url, opt).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+      }
+      return Promise.all([hole("extra.json?t=" + Date.now(), { cache: "no-store" }), hole("plz.json")]).then(function (x) {
+        data.events = (data.events || []).concat(x[0].events || []);
+        data.punkte = x[1].punkte || [];
+        return data;
+      });
     })
     .then(function (data) {
       meta = data.meta || {};
@@ -892,6 +958,7 @@
         e._ende = parseDate(e.ende || e.start);
         e._zeit = e.zeit || null;
         erkenneCover(e);
+        e._plz = plzGebiet(e, data.punkte);
         if (e.termine && e.termine.length) {
           e._tage = [{ d: e._start, z: e.zeit || null }].concat(e.termine.map(function (t) {
             var p = String(t).split("|");

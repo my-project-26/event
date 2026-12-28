@@ -14,10 +14,215 @@
       "lon": 9.655,
       "km": 96,
       "art": "Konzert",
-      "musik": ["Rock", "Cover / Party"],
+      "musik": [
+        "Rock",
+        "Cover / Party"
+      ],
       "beschreibung": "AC/DC Tribute Band",
       "quelle": "powerage-acdc.de",
       "link": "https://www.powerage-acdc.de/coverband-dates.html"
+    },
+    {
+      "id": "extra-4volt-2027-01-08",
+      "erfasst_am": "2026-12-28T20:00:00.000Z",
+      "titel": "4VOLT – Hardrock/Heavy-Metal-Coverband",
+      "start": "2027-01-08",
+      "ende": "2027-01-08",
+      "zeit": "20:00 Uhr",
+      "ort": "Ettenheim",
+      "veranstaltungsort": "Rockcafé Altdorf, Industriestr. 3, 77955 Ettenheim",
+      "land": "DE",
+      "lat": 48.263,
+      "lon": 7.806,
+      "km": 53,
+      "art": "Konzert",
+      "musik": [
+        "Rock",
+        "Cover / Party"
+      ],
+      "beschreibung": "Heavy Metal der 80er und 90er",
+      "quelle": "Rockcafé Altdorf",
+      "link": "https://rockcafe-altdorf.de/programm/konzert-im-rockcafe-46/"
+    },
+    {
+      "id": "extra-godart-2027-01-09",
+      "erfasst_am": "2026-12-28T20:00:00.000Z",
+      "titel": "GODART feat. Jutta König",
+      "start": "2027-01-09",
+      "ende": "2027-01-09",
+      "zeit": "21:00 Uhr",
+      "ort": "Radolfzell",
+      "veranstaltungsort": "s'Bokle, Robert-Gerwig-Str. 12, 78315 Radolfzell",
+      "land": "DE",
+      "lat": 47.739,
+      "lon": 8.975,
+      "km": 53,
+      "art": "Konzert",
+      "musik": [
+        "Rock"
+      ],
+      "beschreibung": "Vom Singer-Songwriter bis zum harten Rock",
+      "quelle": "s'Bokle",
+      "link": "https://bokle.de/godart-koenig/",
+      "eintritt": 10,
+      "eintritt_text": "Vorverkauf 8 € plus Gebühr, Abendkasse 10 €"
+    },
+    {
+      "id": "extra-covernostra-2027-01-15",
+      "erfasst_am": "2026-12-28T20:00:00.000Z",
+      "titel": "Covernostra – The finest of Rock and Pop Songs",
+      "start": "2027-01-15",
+      "ende": "2027-01-15",
+      "zeit": "20:00 Uhr",
+      "ort": "Ettenheim",
+      "veranstaltungsort": "Rockcafé Altdorf, Industriestr. 3, 77955 Ettenheim",
+      "land": "DE",
+      "lat": 48.263,
+      "lon": 7.806,
+      "km": 53,
+      "art": "Konzert",
+      "musik": [
+        "Rock",
+        "Cover / Party",
+        "Pop"
+      ],
+      "beschreibung": "Coverband mit Rock- und Popsongs aus fünf Jahrzehnten",
+      "quelle": "Rockcafé Altdorf",
+      "link": "https://rockcafe-altdorf.de/programmvorschau/"
+    },
+    {
+      "id": "extra-acdx-2027-01-22",
+      "erfasst_am": "2026-12-28T20:00:00.000Z",
+      "titel": "AC/DX – AC/DC Rock-Show",
+      "start": "2027-01-22",
+      "ende": "2027-01-22",
+      "zeit": "20:00 Uhr",
+      "ort": "Bad Säckingen",
+      "veranstaltungsort": "Gloria-Theater",
+      "land": "DE",
+      "lat": 47.553,
+      "lon": 7.947,
+      "km": 68,
+      "art": "Konzert",
+      "musik": [
+        "Rock",
+        "Cover / Party"
+      ],
+      "beschreibung": "AC/DC Tribute Band",
+      "quelle": "partyamigo.de",
+      "link": "https://www.partyamigo.de/events/ac-dc-rock-show/"
+    },
+    {
+      "id": "extra-bluesilk-2027-01-22",
+      "erfasst_am": "2026-12-28T20:00:00.000Z",
+      "titel": "BlueSilk – Bluesrock-Klassiker",
+      "start": "2027-01-22",
+      "ende": "2027-01-22",
+      "zeit": "20:00 Uhr",
+      "ort": "Ettenheim",
+      "veranstaltungsort": "Rockcafé Altdorf, Industriestr. 3, 77955 Ettenheim",
+      "land": "DE",
+      "lat": 48.263,
+      "lon": 7.806,
+      "km": 53,
+      "art": "Konzert",
+      "musik": [
+        "Rock",
+        "Cover / Party",
+        "Jazz / Blues"
+      ],
+      "beschreibung": "Coverband aus Freiburg mit Blues und Bluesrock",
+      "quelle": "Oazis",
+      "link": "https://oazis.app/en/whats-on/lahr-schwarzwald/music"
+    },
+    {
+      "id": "extra-queen-2027-01-22",
+      "erfasst_am": "2026-12-28T20:00:00.000Z",
+      "titel": "Forever Queen – performed by Queen Alive",
+      "start": "2027-01-22",
+      "ende": "2027-01-22",
+      "zeit": "20:00 Uhr",
+      "ort": "Bad Waldsee",
+      "veranstaltungsort": "Durlesbachhalle",
+      "land": "DE",
+      "lat": 47.921,
+      "lon": 9.752,
+      "km": 97,
+      "art": "Konzert",
+      "musik": [
+        "Rock",
+        "Cover / Party"
+      ],
+      "beschreibung": "Queen Tribute Show",
+      "quelle": "regioactive.de",
+      "link": "https://www.regioactive.de/queen-alive/tour-termine-tickets"
+    },
+    {
+      "id": "extra-patterson-2027-01-22",
+      "erfasst_am": "2026-12-28T20:00:00.000Z",
+      "titel": "Kevin Patterson & Patrick Graf",
+      "start": "2027-01-22",
+      "ende": "2027-01-22",
+      "zeit": "20:30 Uhr",
+      "ort": "Radolfzell",
+      "veranstaltungsort": "s'Bokle, Robert-Gerwig-Str. 12, 78315 Radolfzell",
+      "land": "DE",
+      "lat": 47.739,
+      "lon": 8.975,
+      "km": 53,
+      "art": "Konzert",
+      "musik": [
+        "Rock",
+        "Mittelalter / Folk"
+      ],
+      "beschreibung": "Folk, Rock, Country und Blues",
+      "quelle": "s'Bokle",
+      "link": "https://bokle.de/kevin-patterson-22-01-2027/",
+      "eintritt": 0,
+      "eintritt_text": "Eintritt frei, Hutspende"
+    },
+    {
+      "id": "extra-drud-2027-01-23",
+      "erfasst_am": "2026-12-28T20:00:00.000Z",
+      "titel": "Black Metal Night: DRUD, SIGNVM:KARG, ANHEIM",
+      "start": "2027-01-23",
+      "ende": "2027-01-23",
+      "zeit": "20:00 Uhr",
+      "ort": "Radolfzell",
+      "veranstaltungsort": "s'Bokle, Robert-Gerwig-Str. 12, 78315 Radolfzell",
+      "land": "DE",
+      "lat": 47.739,
+      "lon": 8.975,
+      "km": 53,
+      "art": "Konzert",
+      "musik": [
+        "Rock"
+      ],
+      "beschreibung": "DRUD kommt aus Villingen-Schwenningen",
+      "quelle": "s'Bokle",
+      "link": "https://bokle.de/blackmetal27/"
+    },
+    {
+      "id": "extra-queen-2027-01-24",
+      "erfasst_am": "2026-12-28T20:00:00.000Z",
+      "titel": "Forever Queen – performed by Queen Alive",
+      "start": "2027-01-24",
+      "ende": "2027-01-24",
+      "zeit": "19:00 Uhr",
+      "ort": "Friedrichshafen",
+      "veranstaltungsort": "Graf-Zeppelin-Haus, Olgastraße 20, 88045 Friedrichshafen",
+      "land": "DE",
+      "lat": 47.6505,
+      "lon": 9.4735,
+      "km": 88,
+      "art": "Konzert",
+      "musik": [
+        "Rock",
+        "Cover / Party"
+      ],
+      "beschreibung": "Queen Tribute Show",
+      "quelle": "regioactive.de",
+      "link": "https://www.regioactive.de/konzert/forever-queen-performed-by-alive-friedrichshafen-graf-zeppelin-haus-2027-01-24-tickets-Lpx741hrsb"
     }
   ]
 }
