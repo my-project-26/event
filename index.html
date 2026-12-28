@@ -402,14 +402,24 @@
   var COVER_NAMEN = /stahlzeit|full moon fever|hole full of love|abba gold|best of pink floyd|the rock legend|celebrating meat loaf|purpendicular|the musical box|one vision band|bounce unplugged|still in tune|bluesilk/i;
   var COVER_NICHT = /string quartet|streichquartett|kerzenschein|lichterglanz|einaudi|tribute concert for|keine cover/i;
   var COVER_ROCK = /rammstein|stahlzeit|ac\/?dc|metallica|queen|bon jovi|dire straits|pink floyd|clapton|eagles|meat loaf|purpendicular|musical box|rock legend|full moon fever|still in tune/i;
+  // Große Namensliste aus bands.json, gesucht wird nur im Titel
+  var LISTE_ROCK = null, LISTE_COVER = null;
+  function bandListe(namen) {
+    if (!namen || !namen.length) return null;
+    var teile = namen.map(function (n) { return n.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&"); });
+    return new RegExp("(^|[^a-z0-9äöüß])(" + teile.join("|") + ")(?![a-z0-9äöüß])", "i");
+  }
   function erkenneCover(e) {
     var text = [e.titel, e.beschreibung, (e.bands || []).join(" ")].join(" ");
     var konzert = e.art === "Konzert" || e.art === "Festival";
-    e._cover = konzert && !COVER_NICHT.test(text) && (COVER_WORTE.test(text) || COVER_NAMEN.test(text));
+    var titel = e.titel || "";
+    var listeRock = !!LISTE_ROCK && LISTE_ROCK.test(titel);
+    var liste = listeRock || (!!LISTE_COVER && LISTE_COVER.test(titel));
+    e._cover = konzert && !COVER_NICHT.test(text) && (COVER_WORTE.test(text) || COVER_NAMEN.test(text) || liste);
     if (!e._cover) return;
     e.musik = (e.musik || []).slice();
     if (e.musik.indexOf("Cover / Party") === -1) e.musik.push("Cover / Party");
-    if (COVER_ROCK.test(text) && e.musik.indexOf("Rock") === -1) e.musik.push("Rock");
+    if ((listeRock || COVER_ROCK.test(text)) && e.musik.indexOf("Rock") === -1) e.musik.push("Rock");
   }
 
   // ---------- Speicher (Favoriten, letzter Besuch) ----------
@@ -945,9 +955,11 @@
       function hole(url, opt) {
         return fetch(url, opt).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
       }
-      return Promise.all([hole("extra.json?t=" + Date.now(), { cache: "no-store" }), hole("plz.json")]).then(function (x) {
+      return Promise.all([hole("extra.json?t=" + Date.now(), { cache: "no-store" }), hole("plz.json"), hole("bands.json?t=" + Date.now(), { cache: "no-store" })]).then(function (x) {
         data.events = (data.events || []).concat(x[0].events || []);
         data.punkte = x[1].punkte || [];
+        LISTE_ROCK = bandListe(x[2].rock);
+        LISTE_COVER = bandListe(x[2].cover);
         return data;
       });
     })
