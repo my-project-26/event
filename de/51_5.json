@@ -1,0 +1,5 @@
+{"events":[
+{"id":"de-1w5796mzf","titel":"Ronker","ort":"Gz Sittard / Niederlande","l":"k","start":"2027-01-17","veranstaltungsort":"VOLT","lat":51.0013,"lon":5.8726,"eintritt":13.4,"eintritt_text":"ab 13,40 €","art":"Konzert","kinder":false,"link":"https://www.mvp.de/nordrhein-westfalen/veranstaltungen/ronker-gz-sittard-niederlande/"},
+{"id":"de-1f7hqtezt","titel":"Up The Irons - Iron Maiden tribute","ort":"Roermond (Nl)","l":"k","start":"2027-01-22","veranstaltungsort":"Azijnfabriek","lat":51.1904,"lon":5.9875,"eintritt":21.65,"eintritt_text":"ab 21,65 €","art":"Konzert","musik":["Rock","Cover / Party"],"kinder":false,"link":"https://www.mvp.de/nordrhein-westfalen/veranstaltungen/up-the-irons-iron-maiden-tribute-roermond-nl/"},
+{"id":"de-g69ni0a9","titel":"Tim Ripper Owens","ort":"Roermond","l":"k","start":"2027-02-16","veranstaltungsort":"ECI Cultuurfabriek","lat":51.1893,"lon":5.9807,"eintritt":35.25,"eintritt_text":"ab 35,25 €","art":"Konzert","musik":["Rock"],"kinder":false,"link":"https://www.mvp.de/nordrhein-westfalen/veranstaltungen/tim-ripper-owens-roermond/"}
+]}
