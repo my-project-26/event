@@ -39,6 +39,8 @@
   .tage button b { font: 700 22px/1.05 BarlowSC, Barlow, sans-serif; }
   .tage button.we { background: #2f8270; }
   .tage button[aria-pressed="true"] { background: #fff; color: var(--gruen); }
+  .tage button.kw { flex-basis: 74px; }
+  .tage button.kw b { font-size: 19px; }
   .tage .monat { flex: none; align-self: center; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; font-weight: 600; padding: 0 2px; }
   .suchfeld { width: 100%; height: 46px; border: 0; border-radius: 12px; padding: 0 14px; background: #fff; margin-top: 10px; -webkit-appearance: none; appearance: none; }
 
@@ -200,10 +202,14 @@
   function abstand(a, b) { return Math.round((alsDatum(b) - alsDatum(a)) / 86400000); }
   function kurz(s) { var d = alsDatum(s); return WT[d.getDay()] + " " + d.getDate() + ". " + MON[d.getMonth()] + (d.getFullYear() !== alsDatum(heute).getFullYear() && abstand(heute, s) > 180 ? " " + d.getFullYear() : ""); }
   function lang(s) { var d = alsDatum(s); return (s === heute ? "Heute, " + WT[d.getDay()] : s === plus(heute, 1) ? "Morgen, " + WT[d.getDay()] : WTL[d.getDay()] + ",") + " " + d.getDate() + ". " + MON[d.getMonth()]; }
-  function wochenende() {
-    var t = alsDatum(heute).getDay();
-    var fr = plus(heute, t === 0 ? -2 : t === 6 ? -1 : 5 - t);
-    return { von: fr < heute ? heute : fr, bis: plus(fr, 2) };
+  // Wochenende = Freitag bis Sonntag
+  function freitag(t) { var w = alsDatum(t).getDay(); return plus(t, w === 0 ? -2 : w === 6 ? -1 : 5 - w); }
+  function wochenende() { return { von: s.we < heute ? heute : s.we, bis: plus(s.we, 2) }; }
+  function kw(t) {                     // Kalenderwoche nach ISO: der Donnerstag entscheidet
+    var d = alsDatum(t), w = (d.getDay() + 6) % 7;
+    d.setDate(d.getDate() - w + 3);
+    var erster = new Date(d.getFullYear(), 0, 4, 12);
+    return 1 + Math.round(((d - erster) / 86400000 - 3 + (erster.getDay() + 6) % 7) / 7);
   }
   var heute = alsText(new Date());
 
@@ -214,10 +220,11 @@
   var gemerkt = new Set(laden("favs", [])), letzterBesuch = laden("lastVisit", null);
   var MENGE = 80;
   var s = {
-    ort: location.hash === "#norwegen" ? "no" : laden("ort", laden("region", "vs")), bereich: "tage", sicht: "tag", tag: heute,
-    wer: laden("wer", "alle"), weit: laden("umkreis", 50), was: "", rock: laden("nurrock", false), sort: laden("sort", "normal"), wort: "", offen: "", menge: MENGE
+    ort: location.hash === "#norwegen" ? "no" : laden("ort", laden("region", "vs")), bereich: "tage", sicht: "tag", tag: heute, we: freitag(heute),
+    wer: laden("wer", "alle"), weit: laden("umkreis", 50), was: "", rock: laden("nurrock", false), sort: laden("sort", "datum"), wort: "", offen: "", menge: MENGE
   };
   if (!ORTE[s.ort]) s.ort = "vs";
+  if (["datum", "stadt", "km"].indexOf(s.sort) === -1) s.sort = "datum";
   if (!WER.some(function (w) { return w[0] === s.wer; })) s.wer = "alle";
   if (!WEIT.some(function (w) { return w[0] === s.weit; })) s.weit = 50;
 
@@ -390,7 +397,7 @@
       if (e._lang) { if (p === 2 && nah && laeuft(e, von, bis)) dauer.push(e); return; }
       var tage = e._tage.filter(function (t) { return t.d >= von && (!bis || t.d <= bis); });
       if (!tage.length) {
-        if (p === 2 && nah && bis) e._tage.forEach(function (t) { if (t.d > bis && (!naechster || t.d < naechster)) naechster = t.d; });
+        if (p === 2 && nah && bis) e._tage.forEach(function (t) { if (s.sicht === "we" && [0, 5, 6].indexOf(alsDatum(t.d).getDay()) === -1) return; if (t.d > bis && (!naechster || t.d < naechster)) naechster = t.d; });
         return;
       }
       if (!nah) { if (p === 2) weiter++; return; }
@@ -403,11 +410,14 @@
   function zeigTermine() {
     var r = ergebnis(), h = "";
     var wahlbar = s.sicht !== "tag" || s.ort === "alle";
-    if (wahlbar && s.sort === "km") h = nachKm(r.ja);
-    else if (s.sicht === "tag") {
+    // An einem einzelnen Tag gibt es kein "nach Datum", dort zählt die Stadt
+    var art = s.sort === "km" && wahlbar ? "km" : s.ort === "alle" && (s.sort === "stadt" || s.sicht === "tag") ? "stadt" : "datum";
+    if (art === "km") h = nachKm(r.ja);
+    else if (s.sicht === "tag" || art === "stadt") {
       var O = ORTE[s.ort], G = s.ort === "alle" ? NAHE.map(function (n) { return ["Rund um " + n[0], []]; }).concat([["Weitere Orte", []]])
         : [[O.titel || "In " + (s.ort === "vs" ? "Villingen-Schwenningen" : O.name), []], ["Bis 25 km", []], ["Bis 50 km", []], ["Bis 100 km", []], ["Weiter weg", []]];
-      r.ja.sort(function (a, b) { var x = uhr(a.t.z).padStart(5, "0"), y = uhr(b.t.z).padStart(5, "0"); if (x === "00000") x = "99"; if (y === "00000") y = "99"; return x < y ? -1 : x > y ? 1 : (km(a.e) || 0) - (km(b.e) || 0); });
+      if (s.sicht !== "tag") nachTag(r.ja);
+      else r.ja.sort(function (a, b) { var x = uhr(a.t.z).padStart(5, "0"), y = uhr(b.t.z).padStart(5, "0"); if (x === "00000") x = "99"; if (y === "00000") y = "99"; return x < y ? -1 : x > y ? 1 : (km(a.e) || 0) - (km(b.e) || 0); });
       r.ja.forEach(function (p) {
         if (s.ort === "alle") { var n = "Rund um " + naheStadt(p.e); (G.filter(function (g) { return g[0] === n; })[0] || G[G.length - 1])[1].push(p); return; }
         var m = km(p.e);
@@ -415,14 +425,20 @@
       });
       G.forEach(function (g) {
         if (!g[1].length) return;
-        h += '<h2 class="gruppe"><span>' + esc(g[0]) + "</span><span>" + g[1].length + "</span></h2>" + g[1].map(function (p) { return zeile(p.e, p.t.d, p.t.z, false); }).join("");
+        h += '<h2 class="gruppe"><span>' + esc(g[0]) + "</span><span>" + g[1].length + "</span></h2>" + g[1].slice(0, s.sicht === "alle" ? s.menge : 9999).map(function (p) { return zeile(p.e, p.t.d, p.t.z, s.sicht !== "tag"); }).join("") +
+          (s.sicht === "alle" && g[1].length > s.menge ? '<button type="button" class="knopf breit" data-mehr>Weitere Termine zeigen</button>' : "");
       });
     } else h = gruppiert(nachTag(r.ja));
     if (!r.ja.length) {
-      h = '<div class="leer"><b>' + (s.sicht === "alle" ? "Nichts Passendes gefunden" : s.sicht === "we" ? "Nichts Passendes am Wochenende" : "Nichts Passendes an diesem Tag") + "</b>" +
-        (r.naechster ? '<p>Der nächste passende Termin ist am ' + esc(kurz(r.naechster)) + '.</p><button type="button" class="knopf breit" data-tag="' + r.naechster + '">Zum ' + esc(kurz(r.naechster)) + "</button>" : "<p>Probier einen größeren Umkreis oder „Alle Städte“.</p>") + "</div>";
+      h = '<div class="leer"><b>' + (s.sicht === "alle" ? "Nichts Passendes gefunden" : s.sicht === "we" ? "Nichts Passendes an diesem Wochenende" : "Nichts Passendes an diesem Tag") + "</b>" +
+        (r.naechster ? '<p>Der nächste passende Termin ist am ' + esc(kurz(r.naechster)) + '.</p><button type="button" class="knopf breit" data-' + (s.sicht === "we" ? "we" : "tag") + '="' + r.naechster + '">Zum ' + esc(kurz(r.naechster)) + "</button>" : "<p>Probier einen größeren Umkreis oder „Alle Städte“.</p>") + "</div>";
     }
-    if (wahlbar && r.ja.length > 1) h = '<div class="ordnung" role="group" aria-label="Sortieren"><span>Nach</span><button type="button" data-sort="normal" aria-pressed="' + (s.sort !== "km") + '">' + (s.sicht === "tag" ? "Stadt" : "Datum") + '</button><button type="button" data-sort="km" aria-pressed="' + (s.sort === "km") + '">Entfernung' + (s.ort === "alle" ? " ab Villingen" : "") + "</button></div>" + h;
+    if (wahlbar && r.ja.length > 1) {
+      var W = (s.sicht === "tag" ? [] : [["datum", "Datum"]]).concat(s.ort === "alle" ? [["stadt", "Stadt"]] : [], [["km", s.ort === "alle" ? "km ab Villingen" : "Entfernung"]]);
+      h = '<div class="ordnung" role="group" aria-label="Sortieren"><span>Nach</span>' + W.map(function (w) {
+        return '<button type="button" data-sort="' + w[0] + '" aria-pressed="' + (art === w[0]) + '">' + w[1] + "</button>";
+      }).join("") + "</div>" + h;
+    }
     if (r.weiter && s.weit < 9999 && s.ort !== "alle") {
       var i = 0; while (WEIT[i][0] !== s.weit) i++;
       h += '<button type="button" class="knopf breit" data-weiter="' + WEIT[i + 1][0] + '">Weiter weg gibt es noch ' + r.weiter + "</button>";
@@ -467,6 +483,20 @@
     $("liste").innerHTML = P.length ? gruppiert(nachTag(P)) : '<div class="leer"><b>Noch nichts gemerkt</b><p>Tippe auf einen Termin und dann auf „Merken“.</p></div>';
   }
 
+  function wochenLeiste() {
+    var h = "", start = freitag(heute), n = Math.max(30, Math.ceil(abstand(start, s.we) / 7) + 3);
+    for (var i = 0; i < n; i++) {
+      var f = plus(start, 7 * i), a = alsDatum(f), b = alsDatum(plus(f, 2));
+      h += '<button type="button" class="kw" data-we="' + f + '" aria-pressed="' + (f === s.we) + '" aria-label="Kalenderwoche ' + kw(f) + ", " + kurz(f) + " bis " + kurz(plus(f, 2)) + '">KW ' + kw(f) + "<b>" + a.getDate() + ".–" + b.getDate() + ".</b>" + MON[b.getMonth()].slice(0, 3) + "</button>";
+    }
+    zeichneLeiste(h);
+  }
+  function zeichneLeiste(h) {
+    var l = $("tage");
+    l.innerHTML = h;
+    var an = l.querySelector('[aria-pressed="true"]');
+    if (an) l.scrollLeft = Math.max(0, an.offsetLeft - l.offsetLeft - 74);
+  }
   function tageLeiste() {
     var n = Math.max(60, abstand(heute, s.tag) + 8), h = "", monat = -1;
     for (var i = 0; i < n; i++) {
@@ -474,10 +504,7 @@
       if (d.getMonth() !== monat) { if (monat !== -1) h += '<span class="monat">' + MON[d.getMonth()].slice(0, 3) + "</span>"; monat = d.getMonth(); }
       h += '<button type="button" data-tag="' + t + '" class="' + (w === 0 || w === 6 ? "we" : "") + '" aria-pressed="' + (t === s.tag) + '" aria-label="' + lang(t) + '">' + (i === 0 ? "Heute" : WT[w]) + "<b>" + d.getDate() + "</b></button>";
     }
-    var l = $("tage");
-    l.innerHTML = h;
-    var an = l.querySelector('[aria-pressed="true"]');
-    if (an) l.scrollLeft = Math.max(0, an.offsetLeft - l.offsetLeft - 74);
+    zeichneLeiste(h);
   }
   function fragen() {
     function f(titel, k, liste) {
@@ -498,7 +525,8 @@
     document.querySelectorAll("#nav button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.bereich === s.bereich)); });
     document.querySelectorAll("#sicht button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.sicht === s.sicht)); });
     $("sicht").hidden = $("kalender").hidden = !T;
-    $("tage").hidden = !(T && s.sicht === "tag");
+    $("tage").hidden = !T || s.sicht === "alle";
+    $("tage").setAttribute("aria-label", s.sicht === "we" ? "Wochenende wählen" : "Tag wählen");
     $("suche").hidden = s.bereich !== "suche";
     $("auswahl").hidden = !T;
     $("seite").style.visibility = T ? "" : "hidden";
@@ -508,6 +536,7 @@
     $("satz").textContent = [ORTE[s.ort].name + (s.ort === "alle" || s.weit === 9999 ? "" : s.weit === 0 ? " (nur Stadt)" : " + " + s.weit + " km"), s.wer === "alle" ? "" : name(WER, s.wer), s.was === "cover" && s.rock ? "Rock-Coverbands" : s.was ? name(WAS, s.was) : "alles"].filter(Boolean).join(" · ");
     fragen();
     if (leisteNeu && T && s.sicht === "tag") tageLeiste();
+    if (leisteNeu && T && s.sicht === "we") wochenLeiste();
     if (!DATEN[region()]) { $("liste").innerHTML = '<div class="leer"><p>Termine werden geladen …</p></div>'; $("fertig").textContent = "Termine zeigen"; if (T && s.sicht === "tag") $("titel").textContent = lang(s.tag); return; }
     var st = DATEN[region()].meta.aktualisiert, d = st ? new Date(st) : null;
     $("stand").textContent = d && !isNaN(d) ? "Stand " + d.getDate() + ". " + MON[d.getMonth()] + ", " + d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0") + " Uhr." : "";
@@ -536,15 +565,17 @@
     if (neu) neu.focus({ preventScroll: true });
   }
   ["fragen", "seite"].forEach(function (id) { $(id).addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) setze(b); }); });
+  function zuWe(t) { s.we = freitag(t); s.offen = ""; zeig(true); hoch(); }
   function zuTag(t) { s.tag = t; s.sicht = "tag"; s.offen = ""; zeig(true); hoch(); }
   $("tage").addEventListener("click", function (ev) {
     var b = ev.target.closest("button"); if (!b) return;
-    s.tag = b.dataset.tag; s.offen = "";
+    if (b.dataset.we) s.we = b.dataset.we; else s.tag = b.dataset.tag;
+    s.offen = "";
     this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
     zeig(false); hoch();
   });
   $("datum").addEventListener("click", function () { try { this.showPicker(); } catch (e) { /* der Browser öffnet selbst */ } });
-  $("datum").addEventListener("change", function () { if (this.value && this.value >= heute) zuTag(this.value); });
+  $("datum").addEventListener("change", function () { if (!this.value || this.value < heute) return; if (s.sicht === "we") zuWe(this.value); else zuTag(this.value); });
   $("sicht").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; s.sicht = b.dataset.sicht; s.offen = ""; s.menge = MENGE; zeig(true); hoch(); });
   $("nav").addEventListener("click", function (ev) {
     var b = ev.target.closest("button"); if (!b) return;
@@ -572,7 +603,8 @@
     } else if (b.dataset.sort) {
       s.sort = b.dataset.sort; s.menge = MENGE; s.offen = ""; merke("sort", s.sort); zeig(false);
       var g = document.querySelector('[data-sort="' + s.sort + '"]'); if (g) g.focus({ preventScroll: true });
-    } else if (b.dataset.tag) zuTag(b.dataset.tag);
+    } else if (b.dataset.we) zuWe(b.dataset.we);
+    else if (b.dataset.tag) zuTag(b.dataset.tag);
     else if (b.dataset.weiter) { s.weit = +b.dataset.weiter; merke("umkreis", s.weit); zeig(false); }
     else if ("mehr" in b.dataset) { s.menge += MENGE; zeig(false); }
   });
@@ -580,7 +612,7 @@
   document.addEventListener("visibilitychange", function () {
     var t = alsText(new Date());
     if (document.hidden || t === heute) return;
-    heute = t; if (s.tag < heute) s.tag = heute; zeig(true);
+    heute = t; if (s.tag < heute) s.tag = heute; if (plus(s.we, 2) < heute) s.we = freitag(heute); zeig(true);
   });
 
   start(region());
