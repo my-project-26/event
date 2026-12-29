@@ -242,20 +242,28 @@
     color: var(--muted);
   }
   footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 30px; }
+  .region { display: flex; gap: 6px; margin: 12px 0 0; padding: 4px; background: rgba(255,255,255,0.16); border-radius: 12px; width: fit-content; }
+  .region button { font: inherit; font-weight: 600; border: 0; border-radius: 9px; padding: 9px 18px; min-height: 40px; color: inherit; background: transparent; cursor: pointer; }
+  .region button[aria-pressed="true"] { background: #fff; color: #1f2937; }
+  .gebiet[hidden] { display: none; }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
     <h1>Event-Finder</h1>
-    <p>Feste, Konzerte, Märkte &amp; Erlebnisse rund um Villingen-Schwenningen</p>
+    <p id="untertitel">Feste, Konzerte, Märkte &amp; Erlebnisse rund um Villingen-Schwenningen</p>
+    <div class="region" id="region" role="group" aria-label="Region">
+      <button type="button" data-region="vs" aria-pressed="true">Villingen</button>
+      <button type="button" data-region="no" aria-pressed="false">Norwegen</button>
+    </div>
   </div>
 </header>
 
 <main>
   <div id="banner" class="banner" hidden></div>
 
-  <div class="gebiet" role="group" aria-label="Gebiet">
+  <div class="gebiet" id="gebietZeile" role="group" aria-label="Gebiet">
     <button type="button" class="chip" id="nurVillingen" aria-pressed="false">Nur Villingen-Schwenningen</button>
     <select id="gebiet" aria-label="Postleitzahlengebiet wählen"></select>
   </div>
@@ -289,7 +297,7 @@
       </div>
 
       <div class="group" id="radiusGruppe">
-        <h3>Entfernung (Luftlinie ab 78050)</h3>
+        <h3 id="radiusTitel">Entfernung (Luftlinie ab 78050)</h3>
         <div class="chips" id="radiusChips"></div>
       </div>
 
@@ -308,7 +316,7 @@
         <div class="chips" id="eintrittChips"></div>
       </div>
 
-      <div class="group">
+      <div class="group" id="landGruppe">
         <h3>Land</h3>
         <div class="chips" id="landChips"></div>
       </div>
@@ -350,10 +358,15 @@
   "use strict";
 
   // ---------- Konstanten ----------
-  var HOME_LABEL = "78050 Villingen-Schwenningen";
+  // Zwei Regionen mit eigener Datendatei. Der Startort gilt für Entfernung und Route
+  var REGIONEN = {
+    vs: { datei: "events.json", start: "78050 Villingen-Schwenningen", plz: "78050", land: "DE", rund: "Villingen-Schwenningen", stadt: "10 km (Stadt)" },
+    no: { datei: "events-no.json", start: "3531 Krokkleiva, Norwegen", plz: "3531", land: "NO", rund: "Hønefoss, Hole und Oslo", stadt: "10 km" }
+  };
+  var region = "vs";
   var ARTEN = ["Stadtfest", "Dorffest", "Festival", "Konzert", "Jahrmarkt / Volksfest", "Lichter & Shows", "Markt", "Spezial / Brauchtum", "Familie & Kinder", "Bühne & Kino", "Ausflug & Führung", "Genuss", "Sport & Eis", "Ausstellung"];
   var MUSIK_DEFAULT = ["Cover / Party", "Rock", "Mittelalter / Folk", "Schlager", "Blasmusik", "Pop"];
-  var LAENDER = { DE: "Deutschland", CH: "Schweiz", AT: "Österreich" };
+  var LAENDER = { DE: "Deutschland", CH: "Schweiz", AT: "Österreich", NO: "Norwegen" };
   var RADIEN = [10, 50, 100, 150, 200];
   // Die 15 PLZ-Gebiete von Baden-Württemberg
   var GEBIETE = [
@@ -398,7 +411,7 @@
   var WOCHENTAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 
   // Coverbands erkennen: am Wortlaut oder am Namen der Band. Neue Bands einfach bei COVER_NAMEN ergänzen
-  var COVER_WORTE = /\bcover(s|band|bands|rock|show)?\b|tribute?\b|performed by|performing the music/i;
+  var COVER_WORTE = /\bhyll(est|er)\b|\bcover(s|band|bands|rock|show)?\b|tribute?\b|performed by|performing the music/i;
   var COVER_NAMEN = /stahlzeit|full moon fever|hole full of love|abba gold|best of pink floyd|the rock legend|celebrating meat loaf|purpendicular|the musical box|one vision band|bounce unplugged|still in tune|bluesilk/i;
   var COVER_NICHT = /string quartet|streichquartett|kerzenschein|lichterglanz|einaudi|tribute concert for|keine cover/i;
   var COVER_ROCK = /rammstein|stahlzeit|ac\/?dc|metallica|queen|bon jovi|dire straits|pink floyd|clapton|eagles|meat loaf|purpendicular|musical box|rock legend|full moon fever|still in tune/i;
@@ -435,6 +448,9 @@
 
   var favorites = new Set(load("eventfinder_favs", []));
   var lastVisit = load("eventfinder_lastVisit", null);
+
+  region = location.hash === "#norwegen" ? "no" : load("eventfinder_region", "vs");
+  if (!REGIONEN[region]) region = "vs";
 
   // ---------- Zustand ----------
   function defaultRadius() {
@@ -607,11 +623,12 @@
       if (!inSeason(e, seasonOf(state.zeit))) return "no";
     }
 
-    // Gebiet: ist eins gewählt, zählt es statt der Entfernung
-    if (state.gebiet === "vs") {
+    // Gebiet: ist eins gewählt, zählt es statt der Entfernung (nur in Deutschland)
+    var gebiet = region === "vs" ? state.gebiet : "alle";
+    if (gebiet === "vs") {
       if (!/villingen|schwenningen/i.test(e.ort || "")) return "no";
-    } else if (state.gebiet !== "alle") {
-      if (e._plz !== state.gebiet) return "no";
+    } else if (gebiet !== "alle") {
+      if (e._plz !== gebiet) return "no";
     }
     // Entfernung
     else if (e.km == null) maybe = true;
@@ -694,10 +711,10 @@
     if (e.camping === true) badges.push('<span class="badge info">Camping / Übernachtung</span>');
     if (e.kinder === true) badges.push('<span class="badge">für Kinder' + (e.alter_von != null ? (e.alter_bis != null ? " " + (+e.alter_von) + "–" + (+e.alter_bis) + " J." : " ab " + (+e.alter_von) + " J.") : "") + '</span>');
     if (e.paar === true) badges.push('<span class="badge">zu zweit</span>');
-    if (e.land && e.land !== "DE") badges.push('<span class="badge">' + esc(LAENDER[e.land] || e.land) + '</span>');
+    if (e.land && e.land !== REGIONEN[region].land) badges.push('<span class="badge">' + esc(LAENDER[e.land] || e.land) + '</span>');
 
     var metaParts = [esc(e.ort) + (e.veranstaltungsort ? ", " + esc(e.veranstaltungsort) : "")];
-    if (e.km != null) metaParts.push(e.km + " km" + (state.gebiet === "alle" || state.gebiet === "vs" || state.gebiet === "78" ? "" : " ab Villingen"));
+    if (e.km != null) metaParts.push(e.km + " km" + (region !== "vs" || state.gebiet === "alle" || state.gebiet === "vs" || state.gebiet === "78" ? "" : " ab Villingen"));
     var fz = fmtFahrzeit(e.fahrzeit_min);
     if (fz) metaParts.push(fz + " Fahrt");
 
@@ -708,7 +725,7 @@
 
     var link = safeUrl(e.link);
     var route = (e.lat != null && e.lon != null)
-      ? "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(HOME_LABEL) + "&destination=" + e.lat + "," + e.lon
+      ? "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(REGIONEN[region].start) + "&destination=" + e.lat + "," + e.lon
       : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(e.ort || "");
 
     return '' +
@@ -763,7 +780,7 @@
   function updateHint() {
     var n = state.arten.size + state.musik.size + state.laender.size + state.extras.size +
       (state.eintritt !== "alle" ? 1 : 0) + (state.suche ? 1 : 0) + (seasonOf(state.zeit) ? 1 : 0);
-    document.getElementById("filterHint").textContent = (state.gebiet === "alle" ? "bis " + state.radius + " km" : state.gebiet === "vs" ? "Villingen-Schwenningen" : "PLZ " + state.gebiet) + (n ? " · " + n + " Filter aktiv" : "");
+    document.getElementById("filterHint").textContent = (region !== "vs" || state.gebiet === "alle" ? "bis " + state.radius + " km" : state.gebiet === "vs" ? "Villingen-Schwenningen" : "PLZ " + state.gebiet) + (n ? " · " + n + " Filter aktiv" : "");
   }
 
   // ---------- Chips ----------
@@ -829,7 +846,16 @@
     sel.value = state.gebiet === "vs" ? "alle" : state.gebiet;
     sel.classList.toggle("aktiv", state.gebiet !== "alle" && state.gebiet !== "vs");
     document.getElementById("nurVillingen").setAttribute("aria-pressed", state.gebiet === "vs" ? "true" : "false");
-    document.getElementById("radiusGruppe").hidden = state.gebiet !== "alle";
+    document.getElementById("radiusGruppe").hidden = region === "vs" && state.gebiet !== "alle";
+    // Was nur zu einer Region gehört
+    var R = REGIONEN[region];
+    document.querySelectorAll("#region button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-region") === region ? "true" : "false");
+    });
+    document.getElementById("untertitel").textContent = "Feste, Konzerte, Märkte & Erlebnisse rund um " + R.rund;
+    document.getElementById("radiusTitel").textContent = "Entfernung (Luftlinie ab " + R.plz + ")";
+    document.getElementById("gebietZeile").hidden = region !== "vs";
+    document.getElementById("landGruppe").hidden = region !== "vs";
     var amTag = state.zeit === "tag", feld = document.getElementById("datum"), h = startOfToday();
     if (!amTag) state.tag = "";
     if (feld.value !== state.tag) feld.value = state.tag;
@@ -843,7 +869,7 @@
       function () { return state.zeit; },
       function (v) { state.zeit = (state.zeit === v) ? "alle" : v; });
 
-    buildSingleChips("radiusChips", RADIEN.map(function (r) { return { key: r, label: r === 10 ? "10 km (Stadt)" : r + " km" }; }),
+    buildSingleChips("radiusChips", RADIEN.map(function (r) { return { key: r, label: r === 10 ? REGIONEN[region].stadt : r + " km" }; }),
       function () { return state.radius; },
       function (v) { state.radius = v; });
 
@@ -859,7 +885,7 @@
       function () { return state.eintritt; },
       function (v) { state.eintritt = v; });
 
-    buildSetChips("landChips", Object.keys(LAENDER).map(function (k) { return { key: k, label: LAENDER[k] }; }), state.laender);
+    buildSetChips("landChips", Object.keys(LAENDER).filter(function (k) { return k !== "NO"; }).map(function (k) { return { key: k, label: LAENDER[k] }; }), state.laender);
     buildSetChips("extraChips", EXTRAS, state.extras);
 
     document.getElementById("suche").value = state.suche;
@@ -887,6 +913,19 @@
   }
   document.getElementById("gebiet").addEventListener("change", function (ev) { setzeGebiet(ev.target.value); });
   document.getElementById("nurVillingen").addEventListener("click", function () { setzeGebiet(state.gebiet === "vs" ? "alle" : "vs"); });
+
+  // Region wechseln: andere Datendatei laden. Land und Suche passen dann nicht mehr und werden geleert
+  document.getElementById("region").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button");
+    if (!b || b.getAttribute("data-region") === region) return;
+    region = b.getAttribute("data-region");
+    save("eventfinder_region", region);
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    state.laender = new Set();
+    state.suche = "";
+    sichtbar = SEITE;
+    lade();
+  });
 
   document.getElementById("quick").addEventListener("click", function (ev) {
     var b = ev.target.closest("button");
@@ -945,7 +984,15 @@
   }
 
   // ---------- Laden ----------
-  fetch("events.json?t=" + Date.now(), { cache: "no-store" })
+  var ladeNr = 0;
+  function lade() {
+  var nr = ++ladeNr, inDE = region === "vs";
+  events = []; meta = {};
+  document.getElementById("stand").textContent = "";
+  document.getElementById("count").textContent = "Wird geladen …";
+  document.getElementById("results").innerHTML = "";
+  buildAll();
+  fetch(REGIONEN[region].datei + "?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
@@ -955,7 +1002,7 @@
       function hole(url, opt) {
         return fetch(url, opt).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
       }
-      return Promise.all([hole("extra.json?t=" + Date.now(), { cache: "no-store" }), hole("plz.json"), hole("bands.json?t=" + Date.now(), { cache: "no-store" })]).then(function (x) {
+      return Promise.all([inDE ? hole("extra.json?t=" + Date.now(), { cache: "no-store" }) : {}, inDE ? hole("plz.json") : {}, hole("bands.json?t=" + Date.now(), { cache: "no-store" })]).then(function (x) {
         data.events = (data.events || []).concat(x[0].events || []);
         data.punkte = x[1].punkte || [];
         LISTE_ROCK = bandListe(x[2].rock);
@@ -964,6 +1011,7 @@
       });
     })
     .then(function (data) {
+      if (nr !== ladeNr) return;   // inzwischen wurde die Region gewechselt
       meta = data.meta || {};
       events = (data.events || []).filter(function (e) { return e && e.start; }).map(function (e) {
         e._start = parseDate(e.start);
@@ -998,9 +1046,12 @@
       save("eventfinder_lastVisit", new Date().toISOString());
     })
     .catch(function (err) {
+      if (nr !== ladeNr) return;
       document.getElementById("results").innerHTML =
         '<div class="error">Die Event-Daten konnten nicht geladen werden (' + esc(err.message) + ').<br>Bitte später erneut versuchen.</div>';
     });
+  }
+  lade();
 })();
 </script>
 </body>
