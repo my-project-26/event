@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event-Finder · Feste, Konzerte & Erlebnisse</title>
+<meta name="theme-color" content="#1f2433">
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --card: #ffffff;
+    --ink: #1f2433;
+    --muted: #6b6f7b;
+    --line: #e4dfd6;
+    --accent: #c2410c;
+    --accent-soft: #fde9dc;
+    --ok: #15803d;
+    --ok-soft: #dcfce7;
+    --info: #1d4ed8;
+    --info-soft: #dbeafe;
+    --warn-soft: #fef3c7;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161d;
+      --card: #1e212b;
+      --ink: #eceae6;
+      --muted: #9a9ca5;
+      --line: #2e323e;
+      --accent: #fb923c;
+      --accent-soft: #3a2417;
+      --ok: #4ade80;
+      --ok-soft: #173023;
+      --info: #93c5fd;
+      --info-soft: #1b2740;
+      --warn-soft: #3a3117;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  header {
+    background: #1f2433;
+    color: #fff;
+    padding: 20px 16px 16px;
+  }
+  header .wrap { max-width: 980px; margin: 0 auto; }
+  header h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.01em; }
+  header p { margin: 4px 0 0; color: #c9ccd6; font-size: 0.9rem; }
+  main { max-width: 980px; margin: 0 auto; padding: 12px 16px 60px; }
+
+  .banner {
+    background: var(--warn-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+  }
+
+  .quick { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .quick button, .chip {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .quick button[aria-pressed="true"], .chip[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .datum {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .datum svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .datum input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; font-size: 16px; cursor: pointer; }
+  .datum:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .datum.aktiv { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .wer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+  @media (max-width: 599px) { .wer { grid-template-columns: repeat(2, 1fr); } }
+  .gebiet { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .gebiet select { flex: 1; min-width: 210px; max-width: 420px; border-radius: 999px; padding: 8px 14px; font-size: 16px; }
+  .gebiet select.aktiv { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .coverwahl { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .coverwahl[hidden] { display: none; }
+  .wer button {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: var(--radius);
+    padding: 10px 6px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .wer button small { display: block; font-weight: 400; font-size: 0.78rem; color: var(--muted); }
+  .wer button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .wer button[aria-pressed="true"] small { color: inherit; opacity: 0.75; }
+  .termine { font-size: 0.88rem; color: var(--muted); }
+  .termine summary { cursor: pointer; }
+  .termine p { margin: 4px 0 0; }
+  .mehr { display: block; margin: 16px auto 0; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 9px 18px; font: inherit; cursor: pointer; }
+
+  details.filters {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+  }
+  details.filters summary {
+    padding: 12px 14px;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.filters summary::-webkit-details-marker { display: none; }
+  details.filters summary .hint { font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+  .filter-body { padding: 0 14px 14px; display: grid; gap: 14px; }
+  .group h3 {
+    margin: 0 0 6px;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  select, input[type="search"] {
+    font: inherit;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--ink);
+  }
+  input[type="search"] { flex: 1; min-width: 180px; }
+  .reset {
+    background: none;
+    border: none;
+    color: var(--accent);
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    text-decoration: underline;
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 6px 0 10px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .list { display: grid; gap: 10px; }
+  .section-title {
+    margin: 22px 0 8px;
+    font-size: 1rem;
+  }
+  .section-title small { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    display: grid;
+    gap: 6px;
+  }
+  .card.maybe { opacity: 0.85; border-style: dashed; }
+  .card-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .date { font-size: 0.85rem; color: var(--accent); font-weight: 600; }
+  .card h2 { margin: 2px 0 0; font-size: 1.1rem; line-height: 1.25; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .badge {
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .badge.art { background: var(--accent-soft); border-color: transparent; }
+  .badge.neu { background: var(--ok-soft); color: var(--ok); border-color: transparent; font-weight: 700; }
+  .badge.info { background: var(--info-soft); color: var(--info); border-color: transparent; }
+  .desc { font-size: 0.92rem; }
+  .bands { font-size: 0.9rem; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .actions a {
+    font-size: 0.85rem;
+    color: var(--ink);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+  .star {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--muted);
+    padding: 0 2px;
+  }
+  .star[aria-pressed="true"] { color: #eab308; }
+  .empty, .error {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+  }
+  footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 30px; }
+  .region { display: flex; gap: 6px; margin: 12px 0 0; padding: 4px; background: rgba(255,255,255,0.16); border-radius: 12px; width: fit-content; }
+  .region button { font: inherit; font-weight: 600; border: 0; border-radius: 9px; padding: 9px 18px; min-height: 40px; color: inherit; background: transparent; cursor: pointer; }
+  .region button[aria-pressed="true"] { background: #fff; color: #1f2937; }
+  .gebiet[hidden] { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Event-Finder</h1>
+    <p id="untertitel">Feste, Konzerte, Märkte &amp; Erlebnisse rund um Villingen-Schwenningen</p>
+    <div class="region" id="region" role="group" aria-label="Region">
+      <button type="button" data-region="vs" aria-pressed="true">Villingen</button>
+      <button type="button" data-region="no" aria-pressed="false">Norwegen</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="banner" class="banner" hidden></div>
+
+  <div class="gebiet" id="gebietZeile" role="group" aria-label="Gebiet">
+    <button type="button" class="chip" id="nurVillingen" aria-pressed="false">Nur Villingen-Schwenningen</button>
+    <select id="gebiet" aria-label="Postleitzahlengebiet wählen"></select>
+  </div>
+
+  <div class="wer" id="wer" role="group" aria-label="Für wen">
+    <button data-wer="alle">Alles<small>kein Filter</small></button>
+    <button data-wer="paar">Zu zweit<small>für Paare</small></button>
+    <button data-wer="kinder">Mit Kindern<small>5 bis 10 Jahre</small></button>
+    <button data-wer="cover">Coverbands<small>Cover &amp; Tribute live</small></button>
+  </div>
+
+  <div class="coverwahl" id="coverwahl" role="group" aria-label="Coverbands eingrenzen" hidden></div>
+
+  <div class="quick" id="quick" role="group" aria-label="Zeitraum">
+    <button data-zeit="heute">Heute</button>
+    <button data-zeit="dieses-we">Dieses Wochenende</button>
+    <button data-zeit="naechstes-we">Nächstes Wochenende</button>
+    <button data-zeit="10-tage">Nächste 10 Tage</button>
+    <button data-zeit="30-tage">Nächste 30 Tage</button>
+    <button data-zeit="alle">Alle</button>
+    <label class="datum" id="datumFeld"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.500 10h17M8 2.800v4M16 2.800v4"/></svg><span id="datumText">Datum wählen</span><input type="date" id="datum" aria-label="Bestimmtes Datum wählen"></label>
+  </div>
+
+  <details class="filters" id="filters">
+    <summary>Filter &amp; Sortierung <span class="hint" id="filterHint"></span></summary>
+    <div class="filter-body">
+
+      <div class="group">
+        <h3>Jahreszeit</h3>
+        <div class="chips" id="seasonChips"></div>
+      </div>
+
+      <div class="group" id="radiusGruppe">
+        <h3 id="radiusTitel">Entfernung (Luftlinie ab 78050)</h3>
+        <div class="chips" id="radiusChips"></div>
+      </div>
+
+      <div class="group">
+        <h3>Art</h3>
+        <div class="chips" id="artChips"></div>
+      </div>
+
+      <div class="group">
+        <h3>Musikrichtung</h3>
+        <div class="chips" id="musikChips"></div>
+      </div>
+
+      <div class="group">
+        <h3>Eintritt</h3>
+        <div class="chips" id="eintrittChips"></div>
+      </div>
+
+      <div class="group" id="landGruppe">
+        <h3>Land</h3>
+        <div class="chips" id="landChips"></div>
+      </div>
+
+      <div class="group">
+        <h3>Extras</h3>
+        <div class="chips" id="extraChips"></div>
+      </div>
+
+      <div class="group">
+        <h3>Suche &amp; Sortierung</h3>
+        <div class="row">
+          <input type="search" id="suche" placeholder="Ort, Band, Stichwort …" aria-label="Suche">
+          <select id="sort" aria-label="Sortierung">
+            <option value="datum">Datum</option>
+            <option value="km">Entfernung</option>
+            <option value="fahrzeit">Fahrzeit</option>
+            <option value="eintritt">Eintritt</option>
+          </select>
+        </div>
+      </div>
+
+      <div><button class="reset" id="reset">Alle Filter zurücksetzen</button></div>
+    </div>
+  </details>
+
+  <div class="toolbar">
+    <span id="count"></span>
+    <span id="stand"></span>
+  </div>
+
+  <div id="results"></div>
+
+  <footer>Daten werden automatisch per n8n gesammelt · Angaben ohne Gewähr, bitte immer beim Veranstalter prüfen.</footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Konstanten ----------
+  // Zwei Regionen mit eigener Datendatei. Der Startort gilt für Entfernung und Route
+  var REGIONEN = {
+    vs: { datei: "events.json", start: "78050 Villingen-Schwenningen", plz: "78050", land: "DE", rund: "Villingen-Schwenningen", stadt: "10 km (Stadt)" },
+    no: { datei: "events-no.json", start: "3531 Krokkleiva, Norwegen", plz: "3531", land: "NO", rund: "Hønefoss, Hole und Oslo", stadt: "10 km" }
+  };
+  var region = "vs";
+  var ARTEN = ["Stadtfest", "Dorffest", "Festival", "Konzert", "Jahrmarkt / Volksfest", "Lichter & Shows", "Markt", "Spezial / Brauchtum", "Familie & Kinder", "Bühne & Kino", "Ausflug & Führung", "Genuss", "Sport & Eis", "Ausstellung"];
+  var MUSIK_DEFAULT = ["Cover / Party", "Rock", "Mittelalter / Folk", "Schlager", "Blasmusik", "Pop"];
+  var LAENDER = { DE: "Deutschland", CH: "Schweiz", AT: "Österreich", NO: "Norwegen" };
+  var RADIEN = [10, 50, 100, 150, 200];
+  // Die 15 PLZ-Gebiete von Baden-Württemberg
+  var GEBIETE = [
+    ["78", "Villingen, Konstanz, Tuttlingen"], ["79", "Freiburg, Lörrach"], ["77", "Offenburg, Lahr"], ["72", "Tübingen, Reutlingen, Balingen"],
+    ["88", "Bodensee, Ravensburg, Biberach"], ["70", "Stuttgart"], ["71", "Böblingen, Ludwigsburg"], ["73", "Esslingen, Göppingen, Aalen"],
+    ["74", "Heilbronn, Schwäbisch Hall"], ["75", "Pforzheim, Calw"], ["76", "Karlsruhe, Baden-Baden"], ["68", "Mannheim"],
+    ["69", "Heidelberg"], ["89", "Ulm, Heidenheim"], ["97", "Bad Mergentheim, Wertheim"]
+  ];
+  // Nächstgelegene Postleitzahl zu den Koordinaten eines Termins, je Ort nur einmal berechnet
+  var plzMerker = {};
+  function plzGebiet(e, punkte) {
+    if (e.land && e.land !== "DE") return null;
+    if (e.lat == null || e.lon == null) return null;
+    var k = e.lat + "|" + e.lon;
+    if (k in plzMerker) return plzMerker[k];
+    var c = Math.cos(e.lat * Math.PI / 180), best = null, min = 0.05;
+    for (var i = 0; i < punkte.length; i++) {
+      var a = punkte[i][0] - e.lat, b = (punkte[i][1] - e.lon) * c, d = a * a + b * b;
+      if (d < min) { min = d; best = String(punkte[i][2]); }
+    }
+    return (plzMerker[k] = best);
+  }
+
+  var SEASONS = [
+    { key: "fruehling", label: "Frühling", months: [3, 4, 5] },
+    { key: "sommer", label: "Sommer", months: [6, 7, 8] },
+    { key: "herbst", label: "Herbst", months: [9, 10, 11] },
+    { key: "winter", label: "Winter", months: [12, 1, 2] }
+  ];
+  var EINTRITT = [
+    { key: "alle", label: "Egal" },
+    { key: "frei", label: "Kostenlos" },
+    { key: "bis10", label: "bis 10 €" },
+    { key: "bis25", label: "bis 25 €" },
+    { key: "ueber25", label: "über 25 €" }
+  ];
+  var EXTRAS = [
+    { key: "mehrtaegig", label: "Mehrtägig" },
+    { key: "camping", label: "Camping / Übernachtung" },
+    { key: "fav", label: "★ Nur Gemerkte" }
+  ];
+  var WOCHENTAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+
+  // Coverbands erkennen: am Wortlaut oder am Namen der Band. Neue Bands einfach bei COVER_NAMEN ergänzen
+  var COVER_WORTE = /\bhyll(est|er)\b|\bcover(s|band|bands|rock|show)?\b|tribute?\b|performed by|performing the music/i;
+  var COVER_NAMEN = /stahlzeit|full moon fever|hole full of love|abba gold|best of pink floyd|the rock legend|celebrating meat loaf|purpendicular|the musical box|one vision band|bounce unplugged|still in tune|bluesilk/i;
+  var COVER_NICHT = /string quartet|streichquartett|kerzenschein|lichterglanz|einaudi|tribute concert for|keine cover/i;
+  var COVER_ROCK = /rammstein|stahlzeit|ac\/?dc|metallica|queen|bon jovi|dire straits|pink floyd|clapton|eagles|meat loaf|purpendicular|musical box|rock legend|full moon fever|still in tune/i;
+  // Große Namensliste aus bands.json, gesucht wird nur im Titel
+  var LISTE_ROCK = null, LISTE_COVER = null;
+  function bandListe(namen) {
+    if (!namen || !namen.length) return null;
+    var teile = namen.map(function (n) { return n.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&"); });
+    return new RegExp("(^|[^a-z0-9äöüß])(" + teile.join("|") + ")(?![a-z0-9äöüß])", "i");
+  }
+  function erkenneCover(e) {
+    var text = [e.titel, e.beschreibung, (e.bands || []).join(" ")].join(" ");
+    var konzert = e.art === "Konzert" || e.art === "Festival";
+    var titel = e.titel || "";
+    var listeRock = !!LISTE_ROCK && LISTE_ROCK.test(titel);
+    var liste = listeRock || (!!LISTE_COVER && LISTE_COVER.test(titel));
+    e._cover = konzert && !COVER_NICHT.test(text) && (COVER_WORTE.test(text) || COVER_NAMEN.test(text) || liste);
+    if (!e._cover) return;
+    e.musik = (e.musik || []).slice();
+    if (e.musik.indexOf("Cover / Party") === -1) e.musik.push("Cover / Party");
+    if ((listeRock || COVER_ROCK.test(text)) && e.musik.indexOf("Rock") === -1) e.musik.push("Rock");
+  }
+
+  // ---------- Speicher (Favoriten, letzter Besuch) ----------
+  function load(key, fallback) {
+    try {
+      var v = localStorage.getItem(key);
+      return v === null ? fallback : JSON.parse(v);
+    } catch (e) { return fallback; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* ignorieren */ }
+  }
+
+  var favorites = new Set(load("eventfinder_favs", []));
+  var lastVisit = load("eventfinder_lastVisit", null);
+
+  region = location.hash === "#norwegen" ? "no" : load("eventfinder_region", "vs");
+  if (!REGIONEN[region]) region = "vs";
+
+  // ---------- Zustand ----------
+  function defaultRadius() {
+    var m = new Date().getMonth() + 1;
+    return (m >= 5 && m <= 9) ? 200 : 100;
+  }
+  function defaultState() {
+    return {
+      wer: load("eventfinder_wer", "alle"),
+      nurRock: load("eventfinder_nurrock", false),
+      gebiet: load("eventfinder_gebiet", "alle"),
+      zeit: "alle",
+      tag: "",
+      radius: defaultRadius(),
+      arten: new Set(),
+      musik: new Set(),
+      eintritt: "alle",
+      laender: new Set(),
+      extras: new Set(),
+      suche: "",
+      sort: "datum"
+    };
+  }
+  var SEITE = 60;
+  var sichtbar = SEITE;
+  var state = defaultState();
+  var events = [];
+  var meta = {};
+
+  // ---------- Hilfsfunktionen ----------
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function safeUrl(u) {
+    return /^https?:\/\//i.test(u || "") ? u : null;
+  }
+  function parseDate(s) {
+    var p = String(s).split("-");
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+  function startOfToday() {
+    var d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }
+  function addDays(d, n) {
+    var r = new Date(d);
+    r.setDate(r.getDate() + n);
+    return r;
+  }
+  function fmtDate(d, withYear) {
+    var s = WOCHENTAGE[d.getDay()] + " " + String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + ".";
+    return withYear ? s + d.getFullYear() : s;
+  }
+  function fmtRange(e) {
+    var a = e._start, b = e._ende;
+    if (e.nicht_taeglich) return "Mehrere Termine, " + fmtDate(a, a.getFullYear() !== b.getFullYear()) + " – " + fmtDate(b, true);
+    if (a.getTime() === b.getTime()) return fmtDate(a, true);
+    return fmtDate(a, a.getFullYear() !== b.getFullYear()) + " – " + fmtDate(b, true);
+  }
+  function fmtFahrzeit(min) {
+    if (min == null) return null;
+    var h = Math.floor(min / 60), m = min % 60;
+    return "ca. " + (h ? h + " h " : "") + (m ? m + " min" : (h ? "" : "0 min"));
+  }
+
+  // Wochenende: Freitag bis Sonntag
+  function weekendRange(offsetWeeks) {
+    var t = startOfToday();
+    var day = t.getDay(); // 0 = So
+    var fri;
+    if (day === 0) fri = addDays(t, -2);
+    else if (day === 6) fri = addDays(t, -1);
+    else fri = addDays(t, 5 - day);
+    fri = addDays(fri, 7 * offsetWeeks);
+    return { from: fri, to: addDays(fri, 2) };
+  }
+
+  function seasonOf(key) {
+    for (var i = 0; i < SEASONS.length; i++) if (SEASONS[i].key === key) return SEASONS[i];
+    return null;
+  }
+
+  function overlaps(e, from, to) {
+    return e._start <= to && e._ende >= from;
+  }
+
+  function inSeason(e, season) {
+    // Event trifft mindestens einen Tag in einem Monat der Jahreszeit
+    var d = new Date(Math.max(e._start, startOfToday()));
+    var guard = 0;
+    while (d <= e._ende && guard < 400) {
+      if (season.months.indexOf(d.getMonth() + 1) !== -1) return true;
+      d = addDays(d, 1);
+      guard++;
+    }
+    return false;
+  }
+
+  // ---------- Filterlogik ----------
+  // Einzeltermine eines Events: den ersten nehmen, der im gewählten Zeitraum liegt
+  function zeitfenster() {
+    var today = startOfToday();
+    if (state.zeit === "dieses-we" || state.zeit === "naechstes-we") {
+      var r = weekendRange(state.zeit === "dieses-we" ? 0 : 1);
+      return { from: r.from < today ? today : r.from, to: r.to };
+    }
+    if (state.zeit === "heute") return { from: today, to: today };
+    if (state.zeit === "tag") { var g = parseDate(state.tag); return { from: g, to: g }; }
+    if (state.zeit === "10-tage") return { from: today, to: addDays(today, 10) };
+    if (state.zeit === "30-tage") return { from: today, to: addDays(today, 30) };
+    return { from: today, to: null };
+  }
+  function waehleTermin(e) {
+    if (!e._tage) return;
+    var f = zeitfenster(), s = seasonOf(state.zeit);
+    var kommend = e._tage.filter(function (t) { return t.d >= f.from; });
+    var passend = kommend.filter(function (t) {
+      return (!f.to || t.d <= f.to) && (!s || s.months.indexOf(t.d.getMonth() + 1) !== -1);
+    });
+    var t = passend[0] || kommend[0] || e._tage[e._tage.length - 1];
+    e._start = e._ende = t.d;
+    e._zeit = t.z;
+    e._weitere = kommend.filter(function (x) { return x !== t; });
+  }
+
+  // Ergebnis: "yes" passt, "maybe" Angabe fehlt, "no" passt nicht
+  function match(e) {
+    var maybe = false;
+    var today = startOfToday();
+    waehleTermin(e);
+
+    // Für wen
+    if (state.wer === "paar" || state.wer === "kinder") {
+      var w = e[state.wer];
+      if (w === false) return "no";
+      if (w !== true) maybe = true;
+    }
+
+    // Rubrik Coverbands: sicher erkannte Bands zuerst, andere Rockkonzerte nur als "vielleicht"
+    if (state.wer === "cover") {
+      var rock = (e.musik || []).indexOf("Rock") !== -1;
+      if (e._cover) {
+        if (state.nurRock && !rock) return "no";
+      } else if (e.art === "Konzert" && rock && e.musik.indexOf("Klassik") === -1) maybe = true;
+      else return "no";
+    }
+
+    if (e._ende < today) return "no";
+
+    // Zeitraum
+    if (state.zeit === "dieses-we" || state.zeit === "naechstes-we") {
+      var r = weekendRange(state.zeit === "dieses-we" ? 0 : 1);
+      if (!overlaps(e, r.from, r.to)) return "no";
+      if (e.nicht_taeglich) maybe = true;
+    } else if (state.zeit === "heute") {
+      if (!overlaps(e, today, today)) return "no";
+      if (e.nicht_taeglich) maybe = true;
+    } else if (state.zeit === "tag") {
+      var tag = parseDate(state.tag);
+      if (!overlaps(e, tag, tag)) return "no";
+      if (e.nicht_taeglich) maybe = true;
+    } else if (state.zeit === "10-tage") {
+      if (!overlaps(e, today, addDays(today, 10))) return "no";
+    } else if (state.zeit === "30-tage") {
+      if (!overlaps(e, today, addDays(today, 30))) return "no";
+    } else if (seasonOf(state.zeit)) {
+      if (!inSeason(e, seasonOf(state.zeit))) return "no";
+    }
+
+    // Gebiet: ist eins gewählt, zählt es statt der Entfernung (nur in Deutschland)
+    var gebiet = region === "vs" ? state.gebiet : "alle";
+    if (gebiet === "vs") {
+      if (!/villingen|schwenningen/i.test(e.ort || "")) return "no";
+    } else if (gebiet !== "alle") {
+      if (e._plz !== gebiet) return "no";
+    }
+    // Entfernung
+    else if (e.km == null) maybe = true;
+    else if (e.km > state.radius) return "no";
+
+    // Art
+    if (state.arten.size && !state.arten.has(e.art)) return "no";
+
+    // Land
+    if (state.laender.size) {
+      if (!e.land) maybe = true;
+      else if (!state.laender.has(e.land)) return "no";
+    }
+
+    // Musik
+    if (state.musik.size) {
+      if (e.musik == null) maybe = true;
+      else if (!e.musik.some(function (m) { return state.musik.has(m); })) return "no";
+    }
+
+    // Eintritt
+    if (state.eintritt !== "alle") {
+      if (e.eintritt == null) maybe = true;
+      else {
+        var p = e.eintritt;
+        var ok = (state.eintritt === "frei" && p === 0) ||
+                 (state.eintritt === "bis10" && p <= 10) ||
+                 (state.eintritt === "bis25" && p <= 25) ||
+                 (state.eintritt === "ueber25" && p > 25);
+        if (!ok) return "no";
+      }
+    }
+
+    // Extras
+    if (state.extras.has("mehrtaegig") && !e.mehrtaegig) return "no";
+    if (state.extras.has("camping")) {
+      if (e.camping == null) maybe = true;
+      else if (!e.camping) return "no";
+    }
+    if (state.extras.has("fav") && !favorites.has(e.id)) return "no";
+
+    // Suche
+    if (state.suche) {
+      var q = state.suche.toLowerCase();
+      var hay = [e.titel, e.ort, e.veranstaltungsort, e.art, e.beschreibung, (e.bands || []).join(" "), (e.musik || []).join(" ")].join(" ").toLowerCase();
+      if (hay.indexOf(q) === -1) return "no";
+    }
+
+    return maybe ? "maybe" : "yes";
+  }
+
+  function sortList(list) {
+    var key = state.sort;
+    function nullLast(a, b) {
+      if (a == null && b == null) return 0;
+      if (a == null) return 1;
+      if (b == null) return -1;
+      return a - b;
+    }
+    return list.sort(function (a, b) {
+      var r = 0;
+      if (key === "km") r = nullLast(a.km, b.km);
+      else if (key === "fahrzeit") r = nullLast(a.fahrzeit_min, b.fahrzeit_min);
+      else if (key === "eintritt") r = nullLast(a.eintritt, b.eintritt);
+      if (r) return r;
+      // Laufendes (z. B. Ausstellungen) hinter die Termine des ersten Tages
+      var h = zeitfenster().from.getTime();
+      var x = Math.max(a._start, h) + (a._start < h ? 1 : 0), y = Math.max(b._start, h) + (b._start < h ? 1 : 0);
+      return x - y;
+    });
+  }
+
+  // ---------- Darstellung ----------
+  function cardHtml(e, isMaybe) {
+    var isNew = lastVisit && e.erfasst_am && new Date(e.erfasst_am) > new Date(lastVisit);
+    var fav = favorites.has(e.id);
+    var badges = ['<span class="badge art">' + esc(e.art) + '</span>'];
+    if (isNew) badges.push('<span class="badge neu">NEU</span>');
+    if (e.mehrtaegig) badges.push('<span class="badge info">mehrtägig</span>');
+    if (e.camping === true) badges.push('<span class="badge info">Camping / Übernachtung</span>');
+    if (e.kinder === true) badges.push('<span class="badge">für Kinder' + (e.alter_von != null ? (e.alter_bis != null ? " " + (+e.alter_von) + "–" + (+e.alter_bis) + " J." : " ab " + (+e.alter_von) + " J.") : "") + '</span>');
+    if (e.paar === true) badges.push('<span class="badge">zu zweit</span>');
+    if (e.land && e.land !== REGIONEN[region].land) badges.push('<span class="badge">' + esc(LAENDER[e.land] || e.land) + '</span>');
+
+    var metaParts = [esc(e.ort) + (e.veranstaltungsort ? ", " + esc(e.veranstaltungsort) : "")];
+    if (e.km != null) metaParts.push(e.km + " km" + (region !== "vs" || state.gebiet === "alle" || state.gebiet === "vs" || state.gebiet === "78" ? "" : " ab Villingen"));
+    var fz = fmtFahrzeit(e.fahrzeit_min);
+    if (fz) metaParts.push(fz + " Fahrt");
+
+    var eintritt = e.eintritt === 0 ? "Kostenlos" : (e.eintritt_text || (e.eintritt != null ? e.eintritt + " €" : "Eintritt unbekannt"));
+
+    var musik = (e.musik && e.musik.length) ? e.musik.join(", ") : null;
+    var bands = (e.bands && e.bands.length) ? "Bands: " + e.bands.map(esc).join(", ") : null;
+
+    var link = safeUrl(e.link);
+    var route = (e.lat != null && e.lon != null)
+      ? "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(REGIONEN[region].start) + "&destination=" + e.lat + "," + e.lon
+      : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(e.ort || "");
+
+    return '' +
+      '<article class="card' + (isMaybe ? ' maybe' : '') + '">' +
+        '<div class="card-top">' +
+          '<div>' +
+            '<div class="date">' + esc(fmtRange(e)) + (e._zeit ? " · " + esc(e._zeit) : "") + '</div>' +
+            '<h2>' + esc(e.titel) + '</h2>' +
+          '</div>' +
+          '<button class="star" data-fav="' + esc(e.id) + '" aria-pressed="' + fav + '" aria-label="Merken">' + (fav ? "★" : "☆") + '</button>' +
+        '</div>' +
+        '<div class="meta">' + metaParts.join(" · ") + '</div>' +
+        '<div class="badges">' + badges.join("") + '</div>' +
+        '<div class="meta">' + esc(eintritt) + (musik ? ' · ' + esc(musik) : '') + '</div>' +
+        (bands ? '<div class="bands">' + bands + '</div>' : '') +
+        (e.beschreibung ? '<div class="desc">' + esc(e.beschreibung) + '</div>' : '') +
+        (e._weitere && e._weitere.length ? '<details class="termine"><summary>' + (e._weitere.length === 1 ? "1 weiterer Termin" : e._weitere.length + " weitere Termine") + '</summary><p>' +
+          e._weitere.slice(0, 40).map(function (t) { return fmtDate(t.d, false); }).join(" · ") + (e._weitere.length > 40 ? " …" : "") + '</p></details>' : '') +
+        '<div class="actions">' +
+          (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Quelle: ' + esc(e.quelle || "Link") + ' ↗</a>' : '') +
+          '<a href="' + esc(route) + '" target="_blank" rel="noopener noreferrer">Route ↗</a>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function render() {
+    var yes = [], maybe = [];
+    events.forEach(function (e) {
+      var m = match(e);
+      if (m === "yes") yes.push(e);
+      else if (m === "maybe") maybe.push(e);
+    });
+    sortList(yes);
+    sortList(maybe);
+
+    var html = "";
+    if (!yes.length && !maybe.length) {
+      html = '<div class="empty">Keine Events für diese Auswahl. Probier ein anderes Gebiet, einen größeren Radius oder einen anderen Zeitraum.</div>';
+    } else {
+      if (yes.length) html += '<div class="list">' + yes.slice(0, sichtbar).map(function (e) { return cardHtml(e, false); }).join("") + '</div>';
+      if (yes.length > sichtbar) html += '<button class="mehr" id="mehr" type="button">Weitere ' + Math.min(SEITE, yes.length - sichtbar) + ' anzeigen</button>';
+      if (maybe.length && yes.length <= sichtbar) {
+        html += '<h2 class="section-title">' + (state.wer === "cover" ? "Weitere Rockkonzerte<small>Hier steht nicht dabei, ob die Band covert. Ein Blick auf die Quelle lohnt sich.</small></h2>" : 'Vielleicht passend<small>Hier fehlt eine Angabe, nach der du filterst (z. B. Eintritt oder ob es für Kinder passt), oder das Event findet nicht an jedem Tag statt.</small></h2>');
+        html += '<div class="list">' + maybe.slice(0, SEITE).map(function (e) { return cardHtml(e, true); }).join("") + '</div>';
+      }
+    }
+    document.getElementById("results").innerHTML = html;
+    document.getElementById("count").textContent = yes.length + (yes.length === 1 ? " Event" : " Events") + (maybe.length ? " + " + maybe.length + (state.wer === "cover" ? " weitere Rockkonzerte" : " vielleicht") : "");
+    updateHint();
+  }
+
+  function updateHint() {
+    var n = state.arten.size + state.musik.size + state.laender.size + state.extras.size +
+      (state.eintritt !== "alle" ? 1 : 0) + (state.suche ? 1 : 0) + (seasonOf(state.zeit) ? 1 : 0);
+    document.getElementById("filterHint").textContent = (region !== "vs" || state.gebiet === "alle" ? "bis " + state.radius + " km" : state.gebiet === "vs" ? "Villingen-Schwenningen" : "PLZ " + state.gebiet) + (n ? " · " + n + " Filter aktiv" : "");
+  }
+
+  // ---------- Chips ----------
+  function makeChip(label, pressed, onClick) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = label;
+    b.setAttribute("aria-pressed", pressed ? "true" : "false");
+    b.addEventListener("click", function () { onClick(b); });
+    return b;
+  }
+
+  function buildSetChips(containerId, items, set) {
+    var c = document.getElementById(containerId);
+    c.innerHTML = "";
+    items.forEach(function (it) {
+      var key = typeof it === "string" ? it : it.key;
+      var label = typeof it === "string" ? it : it.label;
+      c.appendChild(makeChip(label, set.has(key), function (b) {
+        if (set.has(key)) set.delete(key); else set.add(key);
+        b.setAttribute("aria-pressed", set.has(key) ? "true" : "false");
+        render();
+      }));
+    });
+  }
+
+  function buildSingleChips(containerId, items, getVal, setVal) {
+    var c = document.getElementById(containerId);
+    c.innerHTML = "";
+    items.forEach(function (it) {
+      c.appendChild(makeChip(it.label, getVal() === it.key, function () {
+        setVal(it.key);
+        buildAll();
+        render();
+      }));
+    });
+  }
+
+  function syncQuick() {
+    var cw = document.getElementById("coverwahl");
+    cw.hidden = state.wer !== "cover";
+    buildSingleChips("coverwahl", [{ key: false, label: "Alle Coverbands" }, { key: true, label: "Nur Rock" }],
+      function () { return state.nurRock; },
+      function (v) { state.nurRock = v; save("eventfinder_nurrock", v); sichtbar = SEITE; });
+    document.querySelectorAll("#wer button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-wer") === state.wer ? "true" : "false");
+    });
+    var btns = document.querySelectorAll("#quick button");
+    btns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-zeit") === state.zeit ? "true" : "false");
+    });
+    // Gebietsauswahl mit Anzahl der kommenden Termine
+    var sel = document.getElementById("gebiet"), zahl = {}, heute = startOfToday();
+    events.forEach(function (e) {
+      var ende = e._tage ? e._tage[e._tage.length - 1].d : e._ende;
+      if (e._plz && ende >= heute) zahl[e._plz] = (zahl[e._plz] || 0) + 1;
+    });
+    sel.innerHTML = '<option value="alle">Alle PLZ-Gebiete</option>' + GEBIETE.map(function (g) {
+      var z = zahl[g[0]] || 0;
+      return '<option value="' + g[0] + '"' + (z || !events.length ? "" : " disabled") + '>' + g[0] + " – " + g[1] + (events.length ? (z ? " (" + z + ")" : " (folgt)") : "") + '</option>';
+    }).join("");
+    sel.value = state.gebiet === "vs" ? "alle" : state.gebiet;
+    sel.classList.toggle("aktiv", state.gebiet !== "alle" && state.gebiet !== "vs");
+    document.getElementById("nurVillingen").setAttribute("aria-pressed", state.gebiet === "vs" ? "true" : "false");
+    document.getElementById("radiusGruppe").hidden = region === "vs" && state.gebiet !== "alle";
+    // Was nur zu einer Region gehört
+    var R = REGIONEN[region];
+    document.querySelectorAll("#region button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-region") === region ? "true" : "false");
+    });
+    document.getElementById("untertitel").textContent = "Feste, Konzerte, Märkte & Erlebnisse rund um " + R.rund;
+    document.getElementById("radiusTitel").textContent = "Entfernung (Luftlinie ab " + R.plz + ")";
+    document.getElementById("gebietZeile").hidden = region !== "vs";
+    document.getElementById("landGruppe").hidden = region !== "vs";
+    var amTag = state.zeit === "tag", feld = document.getElementById("datum"), h = startOfToday();
+    if (!amTag) state.tag = "";
+    if (feld.value !== state.tag) feld.value = state.tag;
+    feld.min = h.getFullYear() + "-" + String(h.getMonth() + 1).padStart(2, "0") + "-" + String(h.getDate()).padStart(2, "0");
+    document.getElementById("datumText").textContent = amTag ? fmtDate(parseDate(state.tag), true) : "Datum wählen";
+    document.getElementById("datumFeld").classList.toggle("aktiv", amTag);
+  }
+
+  function buildAll() {
+    buildSingleChips("seasonChips", SEASONS.map(function (s) { return { key: s.key, label: s.label }; }),
+      function () { return state.zeit; },
+      function (v) { state.zeit = (state.zeit === v) ? "alle" : v; });
+
+    buildSingleChips("radiusChips", RADIEN.map(function (r) { return { key: r, label: r === 10 ? REGIONEN[region].stadt : r + " km" }; }),
+      function () { return state.radius; },
+      function (v) { state.radius = v; });
+
+    buildSetChips("artChips", ARTEN, state.arten);
+
+    var musikAll = MUSIK_DEFAULT.slice();
+    events.forEach(function (e) {
+      (e.musik || []).forEach(function (m) { if (musikAll.indexOf(m) === -1) musikAll.push(m); });
+    });
+    buildSetChips("musikChips", musikAll, state.musik);
+
+    buildSingleChips("eintrittChips", EINTRITT,
+      function () { return state.eintritt; },
+      function (v) { state.eintritt = v; });
+
+    buildSetChips("landChips", Object.keys(LAENDER).filter(function (k) { return k !== "NO"; }).map(function (k) { return { key: k, label: LAENDER[k] }; }), state.laender);
+    buildSetChips("extraChips", EXTRAS, state.extras);
+
+    document.getElementById("suche").value = state.suche;
+    document.getElementById("sort").value = state.sort;
+    syncQuick();
+  }
+
+  // ---------- Events ----------
+  document.getElementById("wer").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button");
+    if (!b) return;
+    state.wer = b.getAttribute("data-wer");
+    save("eventfinder_wer", state.wer);
+    sichtbar = SEITE;
+    buildAll();
+    render();
+  });
+
+  function setzeGebiet(v) {
+    state.gebiet = v;
+    save("eventfinder_gebiet", v);
+    sichtbar = SEITE;
+    buildAll();
+    render();
+  }
+  document.getElementById("gebiet").addEventListener("change", function (ev) { setzeGebiet(ev.target.value); });
+  document.getElementById("nurVillingen").addEventListener("click", function () { setzeGebiet(state.gebiet === "vs" ? "alle" : "vs"); });
+
+  // Region wechseln: andere Datendatei laden. Land und Suche passen dann nicht mehr und werden geleert
+  document.getElementById("region").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button");
+    if (!b || b.getAttribute("data-region") === region) return;
+    region = b.getAttribute("data-region");
+    save("eventfinder_region", region);
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    state.laender = new Set();
+    state.suche = "";
+    sichtbar = SEITE;
+    lade();
+  });
+
+  document.getElementById("quick").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button");
+    if (!b) return;
+    state.zeit = b.getAttribute("data-zeit");
+    sichtbar = SEITE;
+    buildAll();
+    render();
+  });
+
+  // Bestimmtes Datum: Kalender öffnen, Auswahl übernehmen, leeres Feld hebt den Filter auf
+  document.getElementById("datum").addEventListener("click", function (ev) {
+    try { ev.target.showPicker(); } catch (e) { /* der Browser öffnet den Kalender selbst */ }
+  });
+  document.getElementById("datum").addEventListener("change", function (ev) {
+    state.tag = ev.target.value;
+    state.zeit = state.tag ? "tag" : "alle";
+    sichtbar = SEITE;
+    buildAll();
+    render();
+  });
+
+  document.getElementById("suche").addEventListener("input", function (ev) {
+    state.suche = ev.target.value.trim();
+    render();
+  });
+
+  document.getElementById("sort").addEventListener("change", function (ev) {
+    state.sort = ev.target.value;
+    render();
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    save("eventfinder_wer", "alle");
+    save("eventfinder_nurrock", false);
+    save("eventfinder_gebiet", "alle");
+    state = defaultState();
+    sichtbar = SEITE;
+    buildAll();
+    render();
+  });
+
+  document.getElementById("results").addEventListener("click", function (ev) {
+    if (ev.target.id === "mehr") { sichtbar += SEITE; render(); return; }
+    var b = ev.target.closest("button[data-fav]");
+    if (!b) return;
+    var id = b.getAttribute("data-fav");
+    if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+    save("eventfinder_favs", Array.from(favorites));
+    render();
+  });
+
+  // Filter auf großen Bildschirmen standardmäßig offen
+  if (window.matchMedia("(min-width: 800px)").matches) {
+    document.getElementById("filters").open = true;
+  }
+
+  // ---------- Laden ----------
+  var ladeNr = 0;
+  function lade() {
+  var nr = ++ladeNr, inDE = region === "vs";
+  events = []; meta = {};
+  document.getElementById("stand").textContent = "";
+  document.getElementById("count").textContent = "Wird geladen …";
+  document.getElementById("results").innerHTML = "";
+  buildAll();
+  fetch(REGIONEN[region].datei + "?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(function (data) {
+      // Von Hand ergänzte Termine. Fehlt die Datei, läuft die App ohne sie weiter
+      function hole(url, opt) {
+        return fetch(url, opt).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+      }
+      return Promise.all([inDE ? hole("extra.json?t=" + Date.now(), { cache: "no-store" }) : {}, inDE ? hole("plz.json") : {}, hole("bands.json?t=" + Date.now(), { cache: "no-store" })]).then(function (x) {
+        data.events = (data.events || []).concat(x[0].events || []);
+        data.punkte = x[1].punkte || [];
+        LISTE_ROCK = bandListe(x[2].rock);
+        LISTE_COVER = bandListe(x[2].cover);
+        return data;
+      });
+    })
+    .then(function (data) {
+      if (nr !== ladeNr) return;   // inzwischen wurde die Region gewechselt
+      meta = data.meta || {};
+      events = (data.events || []).filter(function (e) { return e && e.start; }).map(function (e) {
+        e._start = parseDate(e.start);
+        e._ende = parseDate(e.ende || e.start);
+        e._zeit = e.zeit || null;
+        erkenneCover(e);
+        e._plz = plzGebiet(e, data.punkte);
+        if (e.termine && e.termine.length) {
+          e._tage = [{ d: e._start, z: e.zeit || null }].concat(e.termine.map(function (t) {
+            var p = String(t).split("|");
+            return { d: parseDate(p[0]), z: p[1] || e.zeit || null };
+          }));
+        }
+        return e;
+      });
+
+      if (meta.beispieldaten) {
+        var bn = document.getElementById("banner");
+        bn.textContent = "Hinweis: Das sind Beispieldaten zum Testen. Echte Events kommen, sobald der n8n-Workflow läuft.";
+        bn.hidden = false;
+      }
+      if (meta.aktualisiert) {
+        var d = new Date(meta.aktualisiert);
+        if (!isNaN(d)) {
+          document.getElementById("stand").textContent = "Stand: " + fmtDate(d, true) + " " +
+            String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+        }
+      }
+
+      buildAll();
+      render();
+      save("eventfinder_lastVisit", new Date().toISOString());
+    })
+    .catch(function (err) {
+      if (nr !== ladeNr) return;
+      document.getElementById("results").innerHTML =
+        '<div class="error">Die Event-Daten konnten nicht geladen werden (' + esc(err.message) + ').<br>Bitte später erneut versuchen.</div>';
+    });
+  }
+  lade();
+})();
+</script>
+</body>
+</html>
