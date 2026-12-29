@@ -62,6 +62,9 @@
   .knopf { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--hell); color: var(--gruen); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; }
   .knopf[aria-pressed="true"] { background: var(--gelb); color: var(--text); }
   .breit { width: 100%; justify-content: center; margin-top: 14px; min-height: 48px; }
+  .ordnung { display: flex; align-items: center; gap: 6px; padding-top: 14px; color: var(--leise); }
+  .ordnung button { white-space: nowrap; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: var(--gruen); font-weight: 600; }
+  .ordnung button[aria-pressed="true"] { background: var(--hell); }
   .falte { margin-top: 16px; border-radius: 12px; background: #eef3f1; }
   .falte > summary { min-height: 52px; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 600; cursor: pointer; list-style: none; }
   .falte > summary::-webkit-details-marker { display: none; }
@@ -143,12 +146,22 @@
   var $ = function (id) { return document.getElementById(id); };
 
   // ---------- Auswahl ----------
-  var REGIONEN = {
-    vs: { name: "Villingen", datei: "events.json", start: "78050 Villingen-Schwenningen", stadt: "In Villingen-Schwenningen", nah: "Nur Stadt", ort: /villingen|schwenningen/i },
-    no: { name: "Norwegen", datei: "events-no.json", start: "3531 Krokkleiva, Norwegen", stadt: "Hole und Hønefoss", nah: "Hole & Hønefoss", ort: /^(hole|krokkleiva|hønefoss|røyse)$/i }
+  // Datendateien
+  var REGIONEN = { vs: { datei: "events.json", heim: "vs" }, no: { datei: "events-no.json", heim: "no" } };
+  // Städte zur Auswahl. Neue Stadt: einfach eine Zeile ergänzen (Koordinaten, Suchwort für "in der Stadt")
+  var ORTE = {
+    alle: { name: "Alle Städte", r: "vs" },
+    vs: { name: "Villingen", r: "vs", lat: 48.0603, lon: 8.4586, stadt: /villingen|schwenningen/i, start: "78050 Villingen-Schwenningen" },
+    singen: { name: "Singen", r: "vs", lat: 47.7596, lon: 8.8403, stadt: /^singen/i, start: "78224 Singen" },
+    konstanz: { name: "Konstanz", r: "vs", lat: 47.6603, lon: 9.1758, stadt: /konstanz|mainau/i, start: "78462 Konstanz" },
+    freiburg: { name: "Freiburg", r: "vs", lat: 47.9961, lon: 7.8494, stadt: /^freiburg/i, start: "79098 Freiburg" },
+    no: { name: "Norwegen (3531)", r: "no", lat: 60.0597, lon: 10.3117, stadt: /^(hole|krokkleiva|hønefoss|røyse)$/i, start: "3531 Krokkleiva, Norwegen", titel: "Hole und Hønefoss", nah: "Hole & Hønefoss" },
+    oslo: { name: "Oslo", r: "no", lat: 59.9139, lon: 10.7522, stadt: /^oslo/i, start: "Oslo, Norwegen" }
   };
+  // Bei "Alle Städte" wird jeder Termin der nächsten größeren Stadt zugeordnet
+  var NAHE = [["Villingen", 48.0603, 8.4586], ["Singen", 47.7596, 8.8403], ["Konstanz", 47.6603, 9.1758], ["Freiburg", 47.9961, 7.8494], ["Offenburg", 48.4735, 7.9441], ["Tübingen", 48.5216, 9.0576], ["Stuttgart", 48.7758, 9.1829], ["Lindau", 47.5460, 9.6844]];
   var WER = [["alle", "Alle"], ["paar", "Zu zweit"], ["kinder", "Mit Kindern"]];
-  var WEIT = [[0, "Nur Stadt"], [30, "30 Min."], [60, "1 Stunde"], [120, "2 Stunden"], [9999, "Egal"]];
+  var WEIT = [[0, "Nur Stadt"], [25, "25 km"], [50, "50 km"], [100, "100 km"], [9999, "Egal"]];
   var WAS = [["", "Alles"], ["konzert", "Konzerte"], ["cover", "Coverbands"], ["buehne", "Bühne & Kino"], ["fest", "Feste & Märkte"], ["familie", "Familie"], ["ausflug", "Ausflüge"], ["genuss", "Essen & Wein"], ["sport", "Sport"]];
   var ARTEN = {
     konzert: ["Konzert"], buehne: ["Bühne & Kino"], familie: ["Familie & Kinder"], genuss: ["Genuss"], sport: ["Sport & Eis"],
@@ -201,16 +214,36 @@
   var gemerkt = new Set(laden("favs", [])), letzterBesuch = laden("lastVisit", null);
   var MENGE = 80;
   var s = {
-    region: location.hash === "#norwegen" ? "no" : laden("region", "vs"), bereich: "tage", sicht: "tag", tag: heute,
-    wer: laden("wer", "alle"), weit: laden("weit", 60), was: "", rock: laden("nurrock", false), wort: "", offen: "", menge: MENGE
+    ort: location.hash === "#norwegen" ? "no" : laden("ort", laden("region", "vs")), bereich: "tage", sicht: "tag", tag: heute,
+    wer: laden("wer", "alle"), weit: laden("umkreis", 50), was: "", rock: laden("nurrock", false), sort: laden("sort", "normal"), wort: "", offen: "", menge: MENGE
   };
-  if (!REGIONEN[s.region]) s.region = "vs";
+  if (!ORTE[s.ort]) s.ort = "vs";
   if (!WER.some(function (w) { return w[0] === s.wer; })) s.wer = "alle";
-  if (!WEIT.some(function (w) { return w[0] === s.weit; })) s.weit = 60;
+  if (!WEIT.some(function (w) { return w[0] === s.weit; })) s.weit = 50;
 
   function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
   function link(u) { return /^https?:\/\//i.test(u || "") ? u : null; }
   function name(l, v) { for (var i = 0; i < l.length; i++) if (l[i][0] === v) return l[i][1]; return ""; }
+
+  function region() { return ORTE[s.ort].r; }
+  function luftlinie(a, b, c, d) {
+    var f = Math.PI / 180, h = Math.pow(Math.sin((c - a) * f / 2), 2) + Math.cos(a * f) * Math.cos(c * f) * Math.pow(Math.sin((d - b) * f / 2), 2);
+    return Math.round(12742 * Math.asin(Math.sqrt(h)));
+  }
+  // Startpunkt für einen Termin: die gewählte Stadt, sonst der Heimatort der Region
+  function von(e) { return ORTE[s.ort].r === e._r && s.ort !== "alle" ? s.ort : REGIONEN[e._r].heim; }
+  function km(e) {
+    var o = von(e);
+    if (!(o in e._km)) e._km[o] = e.lat != null && e.lon != null ? luftlinie(ORTE[o].lat, ORTE[o].lon, e.lat, e.lon) : (o === REGIONEN[e._r].heim && e.km != null ? e.km : null);
+    return e._km[o];
+  }
+  function inStadt(e) { return s.ort !== "alle" && ORTE[s.ort].r === e._r && ORTE[s.ort].stadt.test(e.ort || ""); }
+  function naheStadt(e) {
+    if (e._nahe) return e._nahe;
+    var best = "Weitere Orte", min = 1e9;
+    if (e.lat != null) NAHE.forEach(function (n) { var d = luftlinie(n[1], n[2], e.lat, e.lon); if (d < min) { min = d; best = n[0]; } });
+    return (e._nahe = best);
+  }
 
   // ---------- Daten ----------
   var DATEN = {};      // je Region: { events, meta }
@@ -233,9 +266,7 @@
   function vorbereiten(e, r) {
     e._r = r;
     erkenneCover(e);
-    e._min = e.fahrzeit_min != null ? e.fahrzeit_min : (e.km != null ? Math.round(e.km * 1.35 / 75 * 60 + 10) : null);
-    e._geschaetzt = e.fahrzeit_min == null;
-    e._stadt = REGIONEN[r].ort.test(e.ort || "");
+    e._km = {};
     var ende = e.ende || e.start, tage = abstand(e.start, ende);
     if (tage > 0) {
       e._lang = tage > 4 || !!e.nicht_taeglich;
@@ -253,8 +284,9 @@
 
   // ---------- Filter: 2 passt, 1 vielleicht, 0 nein ----------
   function passtWeit(e) {
-    if (s.weit === 0) return e._stadt;
-    return e._min == null || e._min <= s.weit || (e._stadt && s.weit >= 30);
+    if (s.ort === "alle" || inStadt(e)) return true;
+    var k = km(e);
+    return s.weit !== 0 && (k == null || k <= s.weit);
   }
   function passtSonst(e) {
     if (s.wer !== "alle" && e[s.wer] === false) return 0;
@@ -280,11 +312,12 @@
   }
   function fahrt(m) { return m < 60 ? m + " Min." : Math.floor(m / 60) + " Std." + (m % 60 ? " " + m % 60 + " Min." : ""); }
   function ortKurz(o) { return String(o || "").replace("Freiburg im Breisgau", "Freiburg"); }
-  function zeile(e, tag, z, mitTag) {
+  function zeile(e, tag, z, mitTag, mitKm) {
     var key = e.id + "|" + tag, offen = s.offen === key, fav = gemerkt.has(e.id);
     var neu = letzterBesuch && e.erfasst_am && new Date(e.erfasst_am) > new Date(letzterBesuch);
-    var inStadt = e._stadt && s.bereich === "tage" && s.sicht === "tag" && e._r === "vs";
-    var info = [mitTag ? kurz(tag) : "", uhr(z), inStadt ? (e.veranstaltungsort || e.ort) : ortKurz(e.ort), KURZ[e.art] || e.art].filter(Boolean).map(esc);
+    var haus = inStadt(e) && s.bereich === "tage" && s.sicht === "tag" && e.veranstaltungsort && s.ort !== "no";
+    if (mitKm && s.ort !== "no" && e.veranstaltungsort && ORTE[s.ort === "alle" ? "vs" : s.ort].stadt.test(e.ort || "")) haus = true;
+    var info = [mitTag ? kurz(tag) : "", uhr(z), haus ? e.veranstaltungsort : ortKurz(e.ort), mitKm && km(e) != null && !ORTE[s.ort === "alle" ? "vs" : s.ort].stadt.test(e.ort || "") ? km(e) + " km" : "", KURZ[e.art] || e.art].filter(Boolean).map(esc);
     if (neu) info.push('<span class="neu">neu</span>');
     var h = '<div class="event' + (offen ? " offen" : "") + '"><button type="button" class="zeile" data-auf="' + esc(key) + '" aria-expanded="' + offen + '"><span class="links"><span class="titel">' + esc(e.titel) + '</span><span class="info">' + info.join(" · ") + '</span></span><span class="preis">' + esc(preis(e)) + (fav ? '<span class="st">gemerkt</span>' : "") + "</span></button>";
     if (offen) h += details(e, tag, z, fav);
@@ -292,13 +325,15 @@
   }
   function details(e, tag, z, fav) {
     var teile = [], haus = [e.veranstaltungsort, e.ort].filter(Boolean).join(", ");
-    teile.push("<p>" + esc(haus) + (e._min != null ? "<br>" + (e._geschaetzt ? "etwa " : "") + fahrt(e._min) + " Fahrt" + (e.km != null ? ", " + e.km + " km" : "") : "") + "</p>");
+    var o = von(e), k = km(e), weg = "";
+    if (k != null && s.ort !== "alle") weg = "<br>" + k + " km Luftlinie ab " + esc(ORTE[o].start.replace(/, Norwegen$/, "").replace(/^\d+ /, "")) + (o === REGIONEN[e._r].heim && e.fahrzeit_min != null ? ", " + fahrt(e.fahrzeit_min) + " Fahrt" : "");
+    teile.push("<p>" + esc(haus) + weg + "</p>");
     if (e._lang && !e._tage.length) teile.push("<p>" + esc(kurz(e._von)) + " bis " + esc(kurz(e._bis)) + (e.nicht_taeglich ? ", nicht an jedem Tag" : "") + "</p>");
     teile.push("<p>" + (z ? esc(z) : "Uhrzeit steht beim Veranstalter") + (e.eintritt_text && e.eintritt_text !== preis(e) ? "<br>" + esc(e.eintritt_text) : "") + "</p>");
     if (e.beschreibung) teile.push("<p>" + esc(e.beschreibung) + "</p>");
     var andere = e._tage.filter(function (t) { return t.d >= heute && t.d !== tag; });
     if (andere.length) teile.push("<p>Auch am " + andere.slice(0, 8).map(function (t) { return esc(kurz(t.d)); }).join(", ") + (andere.length > 8 ? " und " + (andere.length - 8) + " weiteren Tagen" : "") + "</p>");
-    var route = e.lat != null && e.lon != null ? "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(REGIONEN[e._r].start) + "&destination=" + e.lat + "," + e.lon
+    var route = e.lat != null && e.lon != null ? "https://www.google.com/maps/dir/?api=1" + (s.ort === "alle" ? "" : "&origin=" + encodeURIComponent(ORTE[o].start)) + "&destination=" + e.lat + "," + e.lon
       : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(haus);
     var q = link(e.link);
     return '<div class="mehr">' + teile.join("") + '<div class="knoepfe"><button type="button" class="knopf" data-fav="' + esc(e.id) + '" aria-pressed="' + fav + '">' + (fav ? "Gemerkt" : "Merken") + "</button>" +
@@ -306,7 +341,7 @@
       '<a class="knopf" href="' + esc(route) + '" target="_blank" rel="noopener noreferrer">Route</a></div></div>';
   }
   function nachTag(paare) {
-    return paare.sort(function (a, b) { return a.t.d < b.t.d ? -1 : a.t.d > b.t.d ? 1 : (a.e._min || 0) - (b.e._min || 0); });
+    return paare.sort(function (a, b) { return a.t.d < b.t.d ? -1 : a.t.d > b.t.d ? 1 : (km(a.e) || 0) - (km(b.e) || 0); });
   }
   function gruppiert(paare) {          // nach Tagen, mit Zwischenüberschrift
     var h = "", letzter = "", zahl = {};
@@ -314,6 +349,26 @@
     paare.slice(0, s.menge).forEach(function (p) {
       if (p.t.d !== letzter) { letzter = p.t.d; h += '<h2 class="gruppe"><span>' + esc(lang(letzter)) + "</span><span>" + zahl[letzter] + "</span></h2>"; }
       h += zeile(p.e, p.t.d, p.t.z, false);
+    });
+    if (paare.length > s.menge) h += '<button type="button" class="knopf breit" data-mehr>Weitere Termine zeigen</button>';
+    return h;
+  }
+  function nachKm(paare) {             // nach Entfernung, mit Ringen als Zwischenüberschrift
+    var heim = s.ort === "alle" ? "vs" : s.ort, O = ORTE[heim], h = "", letzter = "", zahl = {};
+    function ring(e) {
+      if (O.stadt.test(e.ort || "")) return O.titel || "In " + (heim === "vs" ? "Villingen-Schwenningen" : O.name);
+      var k = km(e);
+      return k == null || k > 100 ? "Weiter weg" : k <= 10 ? "Bis 10 km" : k <= 25 ? "Bis 25 km" : k <= 50 ? "Bis 50 km" : "Bis 100 km";
+    }
+    // Erst die Entfernungsstufe, darin nach Datum: heute oben, Juli unten
+    var STUFEN = ["Bis 10 km", "Bis 25 km", "Bis 50 km", "Bis 100 km", "Weiter weg"];
+    paare.forEach(function (p) { p.n = STUFEN.indexOf(ring(p.e)); });
+    paare.sort(function (a, b) { return a.n - b.n || (a.t.d < b.t.d ? -1 : a.t.d > b.t.d ? 1 : (km(a.e) || 0) - (km(b.e) || 0)); });
+    paare.forEach(function (p) { var n = ring(p.e); zahl[n] = (zahl[n] || 0) + 1; });
+    paare.slice(0, s.menge).forEach(function (p) {
+      var n = ring(p.e);
+      if (n !== letzter) { letzter = n; h += '<h2 class="gruppe"><span>' + esc(n) + "</span><span>" + zahl[n] + "</span></h2>"; }
+      h += zeile(p.e, p.t.d, p.t.z, s.sicht !== "tag", true);
     });
     if (paare.length > s.menge) h += '<button type="button" class="knopf breit" data-mehr>Weitere Termine zeigen</button>';
     return h;
@@ -328,7 +383,7 @@
     if (s.sicht === "we") { var w = wochenende(); von = w.von; bis = w.bis; }
     if (s.sicht === "alle") { von = heute; bis = null; }
     var ja = [], rockig = [], dauer = [], weiter = 0, naechster = null;
-    DATEN[s.region].events.forEach(function (e) {
+    DATEN[region()].events.forEach(function (e) {
       var p = passtSonst(e);
       if (!p) return;
       var nah = passtWeit(e);
@@ -342,15 +397,22 @@
       if (s.sicht === "alle") tage = tage.slice(0, 1);
       tage.forEach(function (t) { (p === 2 ? ja : rockig).push({ e: e, t: t }); });
     });
-    return { von: von, bis: bis, ja: ja, rockig: nachTag(rockig), dauer: dauer.sort(function (a, b) { return (a._min || 0) - (b._min || 0); }), weiter: weiter, naechster: naechster };
+    return { von: von, bis: bis, ja: ja, rockig: nachTag(rockig), dauer: dauer.sort(function (a, b) { return (km(a) || 0) - (km(b) || 0); }), weiter: weiter, naechster: naechster };
   }
 
   function zeigTermine() {
     var r = ergebnis(), h = "";
-    if (s.sicht === "tag") {
-      var G = [[REGIONEN[s.region].stadt, []], ["Bis 30 Minuten", []], ["Bis 1 Stunde", []], ["Bis 2 Stunden", []], ["Weiter weg", []]];
-      r.ja.sort(function (a, b) { var x = uhr(a.t.z).padStart(5, "0"), y = uhr(b.t.z).padStart(5, "0"); if (x === "00000") x = "99"; if (y === "00000") y = "99"; return x < y ? -1 : x > y ? 1 : (a.e._min || 0) - (b.e._min || 0); });
-      r.ja.forEach(function (p) { var m = p.e._min; G[p.e._stadt ? 0 : m == null ? 4 : m <= 30 ? 1 : m <= 60 ? 2 : m <= 120 ? 3 : 4][1].push(p); });
+    var wahlbar = s.sicht !== "tag" || s.ort === "alle";
+    if (wahlbar && s.sort === "km") h = nachKm(r.ja);
+    else if (s.sicht === "tag") {
+      var O = ORTE[s.ort], G = s.ort === "alle" ? NAHE.map(function (n) { return ["Rund um " + n[0], []]; }).concat([["Weitere Orte", []]])
+        : [[O.titel || "In " + (s.ort === "vs" ? "Villingen-Schwenningen" : O.name), []], ["Bis 25 km", []], ["Bis 50 km", []], ["Bis 100 km", []], ["Weiter weg", []]];
+      r.ja.sort(function (a, b) { var x = uhr(a.t.z).padStart(5, "0"), y = uhr(b.t.z).padStart(5, "0"); if (x === "00000") x = "99"; if (y === "00000") y = "99"; return x < y ? -1 : x > y ? 1 : (km(a.e) || 0) - (km(b.e) || 0); });
+      r.ja.forEach(function (p) {
+        if (s.ort === "alle") { var n = "Rund um " + naheStadt(p.e); (G.filter(function (g) { return g[0] === n; })[0] || G[G.length - 1])[1].push(p); return; }
+        var m = km(p.e);
+        G[inStadt(p.e) ? 0 : m == null ? 4 : m <= 25 ? 1 : m <= 50 ? 2 : m <= 100 ? 3 : 4][1].push(p);
+      });
       G.forEach(function (g) {
         if (!g[1].length) return;
         h += '<h2 class="gruppe"><span>' + esc(g[0]) + "</span><span>" + g[1].length + "</span></h2>" + g[1].map(function (p) { return zeile(p.e, p.t.d, p.t.z, false); }).join("");
@@ -358,9 +420,10 @@
     } else h = gruppiert(nachTag(r.ja));
     if (!r.ja.length) {
       h = '<div class="leer"><b>' + (s.sicht === "alle" ? "Nichts Passendes gefunden" : s.sicht === "we" ? "Nichts Passendes am Wochenende" : "Nichts Passendes an diesem Tag") + "</b>" +
-        (r.naechster ? '<p>Der nächste passende Termin ist am ' + esc(kurz(r.naechster)) + '.</p><button type="button" class="knopf breit" data-tag="' + r.naechster + '">Zum ' + esc(kurz(r.naechster)) + "</button>" : "<p>Probier einen größeren Umkreis oder eine andere Auswahl.</p>") + "</div>";
+        (r.naechster ? '<p>Der nächste passende Termin ist am ' + esc(kurz(r.naechster)) + '.</p><button type="button" class="knopf breit" data-tag="' + r.naechster + '">Zum ' + esc(kurz(r.naechster)) + "</button>" : "<p>Probier einen größeren Umkreis oder „Alle Städte“.</p>") + "</div>";
     }
-    if (r.weiter && s.weit < 9999) {
+    if (wahlbar && r.ja.length > 1) h = '<div class="ordnung" role="group" aria-label="Sortieren"><span>Nach</span><button type="button" data-sort="normal" aria-pressed="' + (s.sort !== "km") + '">' + (s.sicht === "tag" ? "Stadt" : "Datum") + '</button><button type="button" data-sort="km" aria-pressed="' + (s.sort === "km") + '">Entfernung' + (s.ort === "alle" ? " ab Villingen" : "") + "</button></div>" + h;
+    if (r.weiter && s.weit < 9999 && s.ort !== "alle") {
       var i = 0; while (WEIT[i][0] !== s.weit) i++;
       h += '<button type="button" class="knopf breit" data-weiter="' + WEIT[i + 1][0] + '">Weiter weg gibt es noch ' + r.weiter + "</button>";
     }
@@ -379,10 +442,10 @@
 
   function zeigSuche() {
     var q = s.wort.trim().toLowerCase(), h;
-    if (q.length < 2) h = '<div class="leer"><b>Wonach suchst du?</b><p>Gesucht wird über alle Tage rund um ' + REGIONEN[s.region].name + ".</p></div>";
+    if (q.length < 2) h = '<div class="leer"><b>Wonach suchst du?</b><p>Gesucht wird über alle Tage in ' + (region() === "vs" ? "allen deutschen Städten" : "Norwegen") + ".</p></div>";
     else {
       var worte = q.split(/\s+/), P = [];
-      DATEN[s.region].events.forEach(function (e) {
+      DATEN[region()].events.forEach(function (e) {
         var heu = [e.titel, e.ort, e.veranstaltungsort, e.art, e.beschreibung, (e.musik || []).join(" "), e._cover ? "coverband tribute" : ""].join(" ").toLowerCase();
         if (!worte.every(function (w) { return heu.indexOf(w) !== -1; })) return;
         var t = e._tage.filter(function (x) { return x.d >= heute; })[0] || (!e._tage.length && e._bis >= heute ? { d: e._von < heute ? heute : e._von, z: null } : null);
@@ -422,10 +485,10 @@
         return '<button type="button" data-k="' + k + '" data-v="' + esc(w[0]) + '" aria-pressed="' + (s[k] === w[0]) + '">' + esc(w[1]) + "</button>";
       }).join("") + "</div></fieldset>";
     }
-    var weit = WEIT.map(function (w) { return w[0] === 0 ? [0, REGIONEN[s.region].nah] : w; });
-    var h = f("Mit wem?", "wer", WER) + f("Wie weit fahren?", "weit", weit) + f("Worauf Lust?", "was", WAS) +
-      (s.was === "cover" ? f("Welche Coverbands?", "rock", [[false, "Alle"], [true, "Nur Rock"]]) : "") +
-      f("Wo?", "region", Object.keys(REGIONEN).map(function (r) { return [r, REGIONEN[r].name]; }));
+    var weit = WEIT.map(function (w) { return w[0] === 0 && ORTE[s.ort].nah ? [0, ORTE[s.ort].nah] : w; });
+    var h = f("Wo?", "ort", Object.keys(ORTE).map(function (o) { return [o, ORTE[o].name]; })) +
+      (s.ort === "alle" ? "" : f("Umkreis", "weit", weit)) + f("Mit wem?", "wer", WER) + f("Worauf Lust?", "was", WAS) +
+      (s.was === "cover" ? f("Welche Coverbands?", "rock", [[false, "Alle"], [true, "Nur Rock"]]) : "");
     $("fragen").innerHTML = h;
     $("seite").innerHTML = h;
   }
@@ -442,18 +505,18 @@
     if (!T) $("titel").textContent = s.bereich === "suche" ? "Suche" : "Gemerkt";
     $("datum").min = heute;
     $("datum").value = s.tag;
-    $("satz").textContent = [s.region === "no" ? "Norwegen" : "", name(WER, s.wer), s.weit === 0 ? REGIONEN[s.region].nah : s.weit === 9999 ? "jede Entfernung" : "bis " + name(WEIT, s.weit), s.was === "cover" && s.rock ? "Rock-Coverbands" : s.was ? name(WAS, s.was) : "alles"].filter(Boolean).join(" · ");
+    $("satz").textContent = [ORTE[s.ort].name + (s.ort === "alle" || s.weit === 9999 ? "" : s.weit === 0 ? " (nur Stadt)" : " + " + s.weit + " km"), s.wer === "alle" ? "" : name(WER, s.wer), s.was === "cover" && s.rock ? "Rock-Coverbands" : s.was ? name(WAS, s.was) : "alles"].filter(Boolean).join(" · ");
     fragen();
     if (leisteNeu && T && s.sicht === "tag") tageLeiste();
-    if (!DATEN[s.region]) { $("liste").innerHTML = '<div class="leer"><p>Termine werden geladen …</p></div>'; $("fertig").textContent = "Termine zeigen"; if (T && s.sicht === "tag") $("titel").textContent = lang(s.tag); return; }
-    var st = DATEN[s.region].meta.aktualisiert, d = st ? new Date(st) : null;
+    if (!DATEN[region()]) { $("liste").innerHTML = '<div class="leer"><p>Termine werden geladen …</p></div>'; $("fertig").textContent = "Termine zeigen"; if (T && s.sicht === "tag") $("titel").textContent = lang(s.tag); return; }
+    var st = DATEN[region()].meta.aktualisiert, d = st ? new Date(st) : null;
     $("stand").textContent = d && !isNaN(d) ? "Stand " + d.getDate() + ". " + MON[d.getMonth()] + ", " + d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0") + " Uhr." : "";
     if (T) zeigTermine(); else if (s.bereich === "suche") zeigSuche(); else zeigGemerkt();
   }
   function start(r) {
     zeig(true);
-    ladeRegion(r).then(function () { if (s.region === r || s.bereich === "gemerkt") zeig(false); }).catch(function (e) {
-      if (s.region === r) $("liste").innerHTML = '<div class="leer"><b>Die Termine konnten nicht geladen werden</b><p>' + esc(e.message) + ". Bitte später noch einmal versuchen.</p></div>";
+    ladeRegion(r).then(function () { if (region() === r || s.bereich === "gemerkt") zeig(false); }).catch(function (e) {
+      if (region() === r) $("liste").innerHTML = '<div class="leer"><b>Die Termine konnten nicht geladen werden</b><p>' + esc(e.message) + ". Bitte später noch einmal versuchen.</p></div>";
     });
   }
   function hoch() { window.scrollTo(0, 0); }
@@ -463,9 +526,10 @@
     var k = b.dataset.k, v = b.dataset.v;
     s[k] = k === "weit" ? +v : k === "rock" ? v === "true" : v;
     s.offen = ""; s.menge = MENGE;
-    if (k === "wer" || k === "weit" || k === "region") merke(k, s[k]);
+    if (k === "wer" || k === "ort") merke(k, s[k]);
+    if (k === "weit") merke("umkreis", s.weit);
     if (k === "rock") merke("nurrock", s.rock);
-    if (k === "region") { if (location.hash) history.replaceState(null, "", location.pathname + location.search); start(s.region); }
+    if (k === "ort") { if (location.hash) history.replaceState(null, "", location.pathname + location.search); start(region()); }
     else zeig(false);
     // Die Knöpfe wurden neu gezeichnet: Fokus für die Tastatur wiederherstellen
     var box = $("blatt").open ? $("fragen") : $("seite"), neu = box.querySelector('[data-k="' + k + '"][data-v="' + v + '"]');
@@ -488,7 +552,7 @@
     if (s.bereich === "suche") $("suche").focus();
     if (s.bereich === "gemerkt") Object.keys(REGIONEN).forEach(function (r) { ladeRegion(r).then(function () { if (s.bereich === "gemerkt") zeig(false); }).catch(function () { /* dann nur die geladene Region */ }); });
   });
-  $("suche").addEventListener("input", function () { s.wort = this.value; s.menge = MENGE; s.offen = ""; if (DATEN[s.region]) zeigSuche(); });
+  $("suche").addEventListener("input", function () { s.wort = this.value; s.menge = MENGE; s.offen = ""; if (DATEN[region()]) zeigSuche(); });
   $("auswahl").addEventListener("click", function () { $("blatt").showModal(); });
   $("fertig").addEventListener("click", function () { $("blatt").close(); hoch(); });
   $("blatt").addEventListener("click", function (ev) { if (ev.target === this) this.close(); });
@@ -505,8 +569,11 @@
       var id = b.dataset.fav;
       if (gemerkt.has(id)) gemerkt.delete(id); else gemerkt.add(id);
       merke("favs", Array.from(gemerkt)); zeig(false);
+    } else if (b.dataset.sort) {
+      s.sort = b.dataset.sort; s.menge = MENGE; s.offen = ""; merke("sort", s.sort); zeig(false);
+      var g = document.querySelector('[data-sort="' + s.sort + '"]'); if (g) g.focus({ preventScroll: true });
     } else if (b.dataset.tag) zuTag(b.dataset.tag);
-    else if (b.dataset.weiter) { s.weit = +b.dataset.weiter; merke("weit", s.weit); zeig(false); }
+    else if (b.dataset.weiter) { s.weit = +b.dataset.weiter; merke("umkreis", s.weit); zeig(false); }
     else if ("mehr" in b.dataset) { s.menge += MENGE; zeig(false); }
   });
   // Bleibt die Seite über Mitternacht offen, zählt beim Zurückkommen der neue Tag
@@ -516,7 +583,7 @@
     heute = t; if (s.tag < heute) s.tag = heute; zeig(true);
   });
 
-  start(s.region);
+  start(region());
   merke("lastVisit", new Date().toISOString());
 })();
 </script>
